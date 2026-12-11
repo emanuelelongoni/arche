@@ -45,3 +45,17 @@ annotations:
   packaging:
   - Contradiction, once for each order.
 proves: grp.zoo.a5-missing-subgroup-orders
+requires:
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: Count the elements of the required orders and exclude elements of order
+    fifteen.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Force a subgroup of order twenty to normalise its unique Sylow five-subgroup.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Deduce that a group of order fifteen must be cyclic.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: Force the odd-order elements into a subgroup of order thirty.

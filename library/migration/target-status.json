@@ -1,10 +1,13 @@
 {
   "grp.permutations.an-simple": {
-    "state": "planned",
-    "incoming_atoms": 46,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.permutations",
     "description": "grp.permutations.an-simple",
-    "plan": "migration/source/groups/classification/plan.yaml"
+    "plan": "migration/source/groups/classification/plan.yaml",
+    "successors": [
+      "grp.permutations.an-simple"
+    ]
   },
   "grp.permutations.normal-subgroups-of-sn": {
     "state": "planned",
@@ -1422,10 +1425,14 @@
     "incoming_atoms": 1
   },
   "grp.permutations.false-a4-is-simple": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "A_n is simple for every n >= 4"
+    "description": "A_n is simple for every n >= 4",
+    "successors": [
+      "grp.permutations.false-a4-is-simple",
+      "grp.permutations.false-a4-is-simple.witness"
+    ]
   },
   "grp.permutations.subgroups-of-a5": {
     "state": "planned",

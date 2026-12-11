@@ -1,0 +1,29 @@
+id: grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup
+kind: proof
+cluster: products
+status: draft
+body: |-
+  Regularity makes $k\mapsto k(x_0)$ a bijection, and for $h\in G_{x_0}$ one has $(hkh^{-1})(x_0)=h(k(x_0))$. Normality ensures this is an action on $K$. Transitivity on the other points makes the nonidentity elements of $K$ conjugate under $G_{x_0}$, so they have a common order. Cauchy’s theorem forces that order to be a prime $p$ and rules out any other prime dividing $|K|$. A nontrivial finite $p$-group has a nontrivial centre. Since the centre is characteristic, the same transitivity puts all nonidentity elements in the centre. Thus $K$ is elementary abelian.
+source:
+  path: lessons/groups/products/10-semidirect-families.md
+  first: 1273
+  last: 1300
+references: []
+requires:
+- atom: grp.actions.regular-action
+  capability: apply
+  reason: Use the orbit bijection for the regular subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Restrict conjugations by the stabiliser to automorphisms of K.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Identify the common order of nonidentity elements and exclude other prime divisors.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Choose a nonidentity member of the centre.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Keep all stabiliser conjugates of the chosen member in the centre.
+proves: grp.products.regular-normal-subgroup-stabiliser-action
+scope_review: reconciled

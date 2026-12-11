@@ -35,3 +35,12 @@ annotations:
   packaging:
   - 'Direct: a construction.'
 proves: grp.abelian.embeds-in-divisible
+requires:
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Pass divisibility from the rational vector space to its quotient by the
+    relation subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the original group with the quotient of the free abelian group
+    by its relation kernel.

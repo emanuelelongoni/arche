@@ -1,0 +1,15 @@
+id: grp.permutations.order-of-k-transitive-group
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $G$ be a finite group acting $k$-transitively on an $n$-point set, where $1\le k\le n$. Then $n(n-1)\cdots(n-k+1)$ divides $|G|$, with equality exactly when the action is sharply $k$-transitive.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 668
+  last: 668
+references: []
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Use the action on the ordered tuples and the uniqueness in the sharp condition.

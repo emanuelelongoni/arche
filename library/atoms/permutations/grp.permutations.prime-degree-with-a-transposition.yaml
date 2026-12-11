@@ -1,0 +1,18 @@
+id: grp.permutations.prime-degree-with-a-transposition
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For a prime $p$, every transitive subgroup of $S_p$ that contains a transposition equals $S_p$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 670
+  last: 670
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The subgroup acts on p points by permutations.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action has an orbit of size p.

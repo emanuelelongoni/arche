@@ -67,3 +67,8 @@ annotations:
   packaging:
   - Induction on $n$.
 proves: grp.permutations.order-of-sn
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Multiply the stabiliser order by the number of its cosets to obtain the
+    recursion.

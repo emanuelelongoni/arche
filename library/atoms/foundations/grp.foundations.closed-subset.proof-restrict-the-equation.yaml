@@ -29,3 +29,7 @@ annotations:
   - Direct; strictly, an induction on how the expressions are built, which the proof carries out step
     by step.
 proves: grp.foundations.closed-subset-inherits-equations
+requires:
+- atom: grp.foundations.operation
+  capability: apply
+  reason: Evaluate each operation on the closed subset using its original values.

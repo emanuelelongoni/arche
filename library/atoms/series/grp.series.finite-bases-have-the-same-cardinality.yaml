@@ -13,7 +13,7 @@ relations:
 - relation: specialises
   target: grp.series.dimension-from-jordan-holder
   reason: Isolates the equality between the cardinalities of two bases in Part 2.
-requires: []
-annotations:
-  prerequisite_gap:
-  - Span, basis and linear independence of vectors over an arbitrary field are assumed and have no corresponding concept atom in this catalogue.
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Recognise the objects whose cardinalities are compared.

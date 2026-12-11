@@ -1,0 +1,15 @@
+id: grp.permutations.involution-recurrence
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $t_n$ count the permutations $\sigma\in S_n$ with $\sigma^2=e$. Then $t_1=1$, $t_2=2$, and $t_n=t_{n-1}+(n-1)t_{n-2}$ for $n\ge3$. The number $t_n$ is even for every $n\ge2$.
+source:
+  path: lessons/groups/permutations/02-order-and-cycle-type.md
+  first: 724
+  last: 750
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The count includes the identity and every permutation of order two.

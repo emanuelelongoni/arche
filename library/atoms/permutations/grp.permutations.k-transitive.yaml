@@ -1,0 +1,18 @@
+id: grp.permutations.k-transitive
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  For a set $X$ with at least $k\ge1$ elements, an action is **$k$-transitive** if it is transitive on the ordered $k$-tuples of distinct points. It is **sharply $k$-transitive** if exactly one group element carries any one such tuple to any other.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 666
+  last: 666
+references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The group acts on each coordinate of the tuple.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity requires one orbit on the specified set.

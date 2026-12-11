@@ -1,0 +1,23 @@
+id: grp.free.residually-finite.proof-separate-from-the-trivial-subgroup
+kind: proof
+cluster: free
+status: draft
+body: |-
+  Let $g\ne e$ in the free group $F$. Apply the finite-index completion theorem to the trivial subgroup and $g$. It gives a finite-index subgroup $K$ with $g\notin K$. The action on left cosets of $K$ has finite image. Since $g$ moves the coset $K$ to $gK\ne K$, its image is nonidentity. By the first isomorphism theorem this finite image is a quotient of $F$.
+source:
+  path: lessons/groups/free/14-schreier-index-formula.md
+  first: 303
+  last: 310
+references: []
+requires:
+- atom: grp.free.finite-index-completion
+  capability: apply
+  reason: Choose a finite-index subgroup avoiding the given element.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Let the free group act by left multiplication on the finite coset set.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the finite image of the action homomorphism as a quotient.
+proves: grp.free.residually-finite
+scope_review: reconciled

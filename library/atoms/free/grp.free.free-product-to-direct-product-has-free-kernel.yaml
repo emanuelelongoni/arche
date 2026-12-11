@@ -1,0 +1,18 @@
+id: grp.free.free-product-to-direct-product-has-free-kernel
+kind: statement
+cluster: free
+status: draft
+body: |-
+  The kernel of the natural map $\pi:G\ast H\to G\times H$ is a free group. If both factors are finite, its index is $|G|\,|H|$.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 1099
+  last: 1134
+references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The natural homomorphism sends the factor elements to the corresponding direct factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The finite index equals the order of the target.

@@ -1,0 +1,21 @@
+id: grp.permutations.small-index-in-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  For $n\ge5$, the only proper subgroup of $S_n$ of index less than $n$ is $A_n$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 618
+  last: 618
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The ambient symmetric group acts on n points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The alternating subgroup is the proposed exceptional subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The index counts left cosets.

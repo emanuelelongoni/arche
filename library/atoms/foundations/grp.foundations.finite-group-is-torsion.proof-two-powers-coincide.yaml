@@ -16,7 +16,8 @@ source:
   first: 184
   last: 195
 cited_uses: []
-legacy_target: grp.foundations.finite-group-is-torsion
+proves: grp.foundations.finite-group-is-torsion
+scope_review: reconciled
 references:
 - grp.foundations.distinct-powers
 annotations:
@@ -25,3 +26,14 @@ annotations:
     by $g^{-j}$).'
   packaging:
   - Direct; the pigeonhole principle.
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Multiplying equal powers by the same inverse power produces a positive exponent with value e.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The least positive exponent is bounded by the positive difference of the two indices.
+lean:
+  path: lean/Arche/Lessons/Foundations/OrderOfElement.lean
+  declaration: Arche.Lessons.Foundations.OrderOfElement.finiteGroupHasPositiveExponent
+  scope: The repeated-powers argument produces a positive exponent at most the group cardinality. The bound on element order follows by taking the least positive exponent.

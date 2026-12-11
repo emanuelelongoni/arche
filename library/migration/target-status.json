@@ -212,7 +212,7 @@
   },
   "grp.foundations.symmetric-group-of-set": {
     "state": "planned",
-    "incoming_atoms": 8,
+    "incoming_atoms": 7,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
     "description": "Sym(X), the bijections of a set X under composition; S_n when X = {1, ..., n}, of order n!"
   },
@@ -364,10 +364,13 @@
     "description": "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique"
   },
   "grp.foundations.finite-group-finite-orders": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "every element of a finite group has finite order, at most the order of the group"
+    "description": "every element of a finite group has finite order, at most the order of the group",
+    "successors": [
+      "grp.foundations.finite-group-is-torsion"
+    ]
   },
   "grp.zoo.smallest-hamiltonian-group": {
     "state": "planned",

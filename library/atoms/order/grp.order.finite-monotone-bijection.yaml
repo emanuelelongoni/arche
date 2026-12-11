@@ -5,9 +5,7 @@ status: draft
 body: |-
   **Theorem (order-preserving bijections of a finite poset).** Let $P$ be a finite poset and $f \colon P \to P$ an order-preserving bijection. Then $f$ is an automorphism of $P$.
 
-  More generally, if $P$ and $Q$ are finite posets with the same number of pairs $(x, y)$ satisfying $x \le y$, then every order-preserving bijection from $P$ to $Q$ is an order isomorphism.
-
-  Both hypotheses are used. Without finiteness the theorem fails ([[grp.order.false-monotone-self-bijection-infinite]]); with two different posets of the same size it fails ([[grp.order.false-monotone-bijection-is-isomorphism]]).
+  The hypotheses are essential for this self-map statement. Without finiteness the theorem fails ([[grp.order.false-monotone-self-bijection-infinite]]); with two different posets of the same size it fails ([[grp.order.false-monotone-bijection-is-isomorphism]]).
 source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 234
@@ -20,3 +18,13 @@ relations:
   target: grp.foundations.finite-subgroup-test
   reason: Both have one proof in which the inverse of an element of finite order is a positive power of
     it, and one in which an injective map of a finite set to itself is onto.
+- relation: specialises
+  target: grp.order.finite-monotone-bijection-equal-relation-sizes
+  reason: A poset and itself have the same set of ordered pairs in the order relation.
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Monotonicity is required of the given bijection.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The assertion concerns monotonicity of the inverse.

@@ -37,3 +37,14 @@ annotations:
   packaging:
   - Contradiction.
 proves: grp.zoo.sl2-f3-no-subgroup-of-order-12
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Force the unique involution into a subgroup of order twelve.
+- atom: grp.zoo.eg-a4-as-psl2-f3
+  capability: apply
+  reason: Identify the ambient quotient by the scalar involution with the alternating
+    group of degree four.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Exclude the projected subgroup of order six.

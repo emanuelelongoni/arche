@@ -45,3 +45,11 @@ annotations:
   packaging:
   - Direct. The technique of Step 2 is [[tech.map-into-a-product-by-components]].
 proves: grp.abelian.embeds-in-divisible
+requires:
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: apply
+  reason: Extend the separating homomorphism on a cyclic subgroup to the entire group.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Establish divisibility of the product of the target copies of the rationals
+    modulo the integers.

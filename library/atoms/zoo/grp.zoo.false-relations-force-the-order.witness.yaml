@@ -1,0 +1,15 @@
+id: grp.zoo.false-relations-force-the-order.witness
+kind: witness
+cluster: zoo
+status: draft
+body: |-
+  (a) The trivial group, with $r = s = e$: all three relations hold, for every $n$. (b) For $n \ge 2$, a group $\lbrace e, t \rbrace$ of order $2$, with $r = e$ and $s = t$. (For $n = 1$ its order $2$ equals $2n$, so it is no witness.) (c) For $n = 6$: the group $D_3$ with $r = \rho$ and $s = \sigma$; then $r^6 = (\rho^3)^2 = e$, and the order is $6$, not $12$. (d) Even with exact orders the statement fails for $n = 2$: in the group $\lbrace e, t \rbrace$ take $r = s = t$. Then $r$ has order $2 = n$, $s$ has order $2$ and $srs = t^3 = t = r^{-1}$, but the order is $2$, not $4$.
+
+  *Where the argument fails.* The normal form shows that every element is one of the $2n$ expressions. It does not show that different expressions are different elements. A relation $r^n = e$ says the order of $r$ divides $n$, not that it equals $n$. By part 2 of [[grp.zoo.dn-presentation-rotation-reflection]] the groups satisfying the relations are exactly the images of $D_n$, with orders dividing $2n$; part 3 says what must be added to get $2n$, and part 4 says that for $n \ge 3$ the exact order of $r$ is enough, which is false for $n = 1$ and $n = 2$: witness (a) with $n = 1$ has $r = e$ of order exactly $1 = n$, and witness (d) has $r$ of order exactly $2 = n$.
+source:
+  path: lessons/groups/zoo/04-dihedral-groups.md
+  first: 486
+  last: 494
+refutes: grp.zoo.false-relations-force-the-order
+references:
+- grp.zoo.dn-presentation-rotation-reflection

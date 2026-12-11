@@ -35,3 +35,11 @@ annotations:
   packaging:
   - Direct.
 proves: grp.cosets.centraliser-is-subgroup
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Check identity, products and inverses among the elements commuting with
+    a fixed element.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Take the intersection of element centralisers to centralise a subset.

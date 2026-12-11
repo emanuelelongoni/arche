@@ -35,3 +35,11 @@ annotations:
   packaging:
   - Direct.
 proves: grp.nilpotent.frattini-subgroup-definition-characteristic
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: Apply the absence of an intermediate proper subgroup after pulling back
+    by the inverse automorphism.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Translate invariance of the intersection under every automorphism into characteristicity.

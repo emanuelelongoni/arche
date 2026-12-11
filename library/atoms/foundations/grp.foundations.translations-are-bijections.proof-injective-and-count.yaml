@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* On a finite set, an injective map to itself is onto.
 
-  Let $G$ be finite with $n$ elements. By left cancellation ([[grp.foundations.cancellation]]), $ax = ay$ implies $x = y$, so $\lambda_a$ is injective. Its image therefore has $n$ distinct elements, and it lies inside $G$, which has only $n$ elements. So the image is all of $G$, and $\lambda_a$ is a bijection. Right cancellation gives the same for $\rho_a$. $\blacksquare$
+  Let $G$ be finite with $n$ elements. By left cancellation ([[grp.foundations.cancellation-left]]), $ax = ay$ implies $x = y$, so $\lambda_a$ is injective. Its image therefore has $n$ distinct elements, and it lies inside $G$, which has only $n$ elements. So the image is all of $G$, and $\lambda_a$ is a bijection. Right cancellation ([[grp.foundations.cancellation-right]]) gives the same for $\rho_a$. $\blacksquare$
 source:
   path: lessons/groups/foundations/03-first-consequences.md
   first: 243
@@ -15,11 +15,19 @@ source:
 cited_uses:
 - atom: grp.foundations.cancellation
   citation: '[[grp.foundations.cancellation]].'
-legacy_target: grp.foundations.translations-are-bijections
 references:
-- grp.foundations.cancellation
+- grp.foundations.cancellation-left
+- grp.foundations.cancellation-right
 annotations:
   uses_note:
   - '[[grp.foundations.cancellation]].'
   packaging:
   - 'Direct: an injection between finite sets of the same size.'
+proves: grp.foundations.translations-are-bijections-finite
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancellation proves injectivity of the corresponding translation.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancellation proves injectivity of the corresponding translation.

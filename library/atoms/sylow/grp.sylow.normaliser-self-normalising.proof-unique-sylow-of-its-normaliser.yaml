@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.sylow.normaliser-p-elements]] (part 4), [[grp.sylow.first-facts]] (b) and (c), [[grp.sylow.conjugacy]]
     for the group $H$, [[grp.cosets.normaliser]].'
-legacy_target: grp.sylow.normaliser-self-normalising
+proves: grp.sylow.normaliser-self-normalising
+scope_review: reconciled
 references:
 - grp.cosets.normaliser
 - grp.sylow.conjugacy
@@ -39,3 +40,17 @@ annotations:
     for the group $H$, [[grp.cosets.normaliser]].'
   packaging:
   - Direct, for each inclusion.
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: A normaliser is a stabiliser for conjugation on the subgroups.
+- atom: grp.sylow.normaliser-p-elements
+  capability: apply
+  reason: The original Sylow subgroup is the only one inside its normaliser.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The given Sylow subgroup is still Sylow inside any intermediate subgroup that contains it.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: An ambient element normalising the intermediate subgroup can have its effect on the Sylow subgroup
+    matched by conjugation inside the intermediate subgroup.

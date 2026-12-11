@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.sylow.order-60-several-sylow-5]]. That theorem''s proof uses the theorems on orders
     $12$, $15$ and $30$ and the Sylow theorems, none of which rests on the simplicity of $A_5$, so the
     argument is not circular.'
-legacy_target: grp.permutations.a5-simple
+proves: grp.permutations.a5-simple
+scope_review: reconciled
 references:
 - grp.permutations.classes-of-a5
 - grp.sylow.eg-a5
@@ -32,3 +33,10 @@ annotations:
     not circular.'
   packaging:
   - Direct.
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group on five points has order sixty and contains every 5-cycle.
+- atom: grp.sylow.order-60-several-sylow-5
+  capability: apply
+  reason: Two distinct subgroups of order five force simplicity for a group of order sixty.

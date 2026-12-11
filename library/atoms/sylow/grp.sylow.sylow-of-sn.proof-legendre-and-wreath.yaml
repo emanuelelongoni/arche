@@ -19,7 +19,7 @@ body: |-
 
   *Step 3: the order of $W_k$.* A triangular map determines its data, since $f_j(x_1, \dots, x_{j-1})$ is the $j$-th digit of $g(x)$ minus $x_j$. The function $f_j$ is any map from a set of $p^{j-1}$ elements to $\mathbb{Z}/p$, so there are $p^{p^{j-1}}$ choices for it. Hence $|W_k| = \prod_{j=1}^{k} p^{p^{j-1}} = p^{1 + p + \dots + p^{k-1}}$. By Step 1 for $n = p^k$, whose only non-zero digit is $a_k = 1$, the largest power of $p$ dividing $(p^k)!$ is $p^{1 + p + \dots + p^{k-1}}$. So $W_k$ is a Sylow $p$-subgroup of $S_{p^k}$ by part (c) of [[grp.sylow.first-facts]].
 
-  *Step 4: part 3.* Write a point as $(t, y)$, where $t = x_1$ is its block and $y = (x_2, \dots, x_k)$. A triangular map $g$ sends $(t, y)$ to $(t + f_1, h_t(y))$, where $h_t(y_1, \dots, y_{k-1}) = (y_1 + f_2(t),\ y_2 + f_3(t, y_1),\ \dots)$ is a triangular map on $k - 1$ digits, an element of $W_{k-1}$. Conversely, given $u \in \mathbb{Z}/p$ and elements $h_0, \dots, h_{p-1}$ of $W_{k-1}$, the map $(t, y) \mapsto (t + u, h_t(y))$ is triangular: take $f_1 = u$ and let $f_{j+1}(t, y_1, \dots, y_{j-1})$ be the shift that $h_t$ adds to its $j$-th digit. So $W_k$ is exactly the set of such maps, and there are $p \cdot |W_{k-1}|^p$ of them. For the generators: let $c$ be the shift $(t, y) \mapsto (t + 1, y)$, and for $h \in W_{k-1}$ let $h^{(0)}$ act as $h$ on block $0$ and fix the other blocks. Then $c^t h^{(0)} c^{-t}$ acts as $h$ on block $t$ and fixes the others, so products of these give every map $(t, y) \mapsto (t, h_t(y))$, and composing with a power of $c$ gives every element of $W_k$.
+  *Step 4: part 3.* Write a point as $(t, y)$, where $t = x_1$ is its block and $y = (x_2, \dots, x_k)$. A triangular map $g$ sends $(t, y)$ to $(t + f_1, h_t(y))$, where $h_t(y_1, \dots, y_{k-1}) = (y_1 + f_2(t),\ y_2 + f_3(t, y_1),\ \dots)$ is a triangular map on $k - 1$ digits, an element of $W_{k-1}$. Conversely, given $u \in \mathbb{Z}/p$ and elements $h_0, \dots, h_{p-1}$ of $W_{k-1}$, the map $(t, y) \mapsto (t + u, h_t(y))$ is triangular: take $f_1 = u$ and let $f_{j+1}(t, y_1, \dots, y_{j-1})$ be the shift that $h_t$ adds to its $j$-th digit. So $W_k$ is exactly the set of such maps, and there are $p \cdot |W_{k-1}|^p$ of them. For the generators: let $c$ be the shift $(t, y) \mapsto (t + 1, y)$, and for $h \in W_{k-1}$ let $h^{(0)}$ act as $h$ on block $0$ and fix the other blocks. Then $c^t h^{(0)} c^{-t}$ acts as $h$ on block $t$ and fixes the others, so products of these give every map $(t, y) \mapsto (t, h_t(y))$, and composing with a power of $c$ gives every element of $W_k$. The independent maps within the blocks form the direct product $W_{k-1}^p$, and conjugation by $c$ shifts its factors cyclically. This gives the stated wreath product and its iteration from $W_1=C_p$.
 
   *Step 5: part 4.* Copies of the groups $W_j$ acting on disjoint blocks commute with one another, and an element of the group $P$ they generate is the product of its restrictions to the blocks, each of which lies in the copy on that block. So $P$ is the direct product of the copies and, by Step 3 and Step 1,
 
@@ -43,7 +43,8 @@ cited_uses:
 - atom: grp.sylow.first-facts
   citation: '[[grp.sylow.first-facts]], [[grp.sylow.conjugacy]], [[grp.permutations.conjugacy-is-cycle-type]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.sylow-of-sn
+proves: grp.sylow.sylow-of-sn
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.permutations.conjugacy-is-cycle-type
@@ -55,3 +56,15 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a double count for part 1, then a construction checked against it.'
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Full prime-power order certifies that the triangular subgroup and each block construction are
+    Sylow.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Relabelling the blocks by a conjugating permutation gives every Sylow subgroup of the symmetric
+    group.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Subgroups acting on disjoint blocks commute and intersect the product of the other factors trivially.

@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Every element is a product of powers of itself whose orders are prime powers; each such power lies in some Sylow subgroup.
 
-  *Proof.* Let $g \in G$ have order $t = q_1^{e_1} \cdots q_r^{e_r}$, with distinct primes $q_j$ and $e_j \ge 1$ (if $t = 1$, $g = e$ is the empty product). Put $t_j = t / q_j^{e_j}$. No prime divides all of $t_1, \dots, t_r$ (the prime $q_j$ does not divide $t_j$, and a prime other than the $q_j$ divides none), so $\gcd(t_1, \dots, t_r) = 1$ and there are integers $u_1, \dots, u_r$ with $u_1 t_1 + \dots + u_r t_r = 1$. Put $g_j = g^{u_j t_j}$. Then
+  *Proof.* Let $g \in G$ have order $t = q_1^{e_1} \cdots q_r^{e_r}$, with distinct primes $q_j$ and $e_j \ge 1$. If $t=1$, the identity is the empty product. Otherwise put $t_j = t / q_j^{e_j}$. No prime divides all of $t_1, \dots, t_r$ (the prime $q_j$ does not divide $t_j$, and a prime other than the $q_j$ divides none), so $\gcd(t_1, \dots, t_r) = 1$ and there are integers $u_1, \dots, u_r$ with $u_1 t_1 + \dots + u_r t_r = 1$. Put $g_j = g^{u_j t_j}$. Then
 
   $$g = g^{u_1 t_1 + \dots + u_r t_r} = g_1 g_2 \cdots g_r ,$$
 
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.foundations.order-of-element]], [[grp.sylow.first-facts]] (a).'
 - atom: grp.sylow.first-facts
   citation: '[[grp.foundations.order-of-element]], [[grp.sylow.first-facts]] (a).'
-legacy_target: grp.sylow.generated-by-sylow
+proves: grp.sylow.generated-by-all-sylows
+scope_review: reconciled
 references:
 - grp.abelian.primary-decomposition
 - grp.foundations.order-of-element
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.foundations.order-of-element]], [[grp.sylow.first-facts]] (a).'
   packaging:
   - Direct.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Taking a suitable power of an element leaves a factor of prime-power order.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Each cyclic subgroup of prime-power order lies in some Sylow subgroup.

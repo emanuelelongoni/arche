@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* Counting makes one of $P_3$, $P_5$ normal; their product has order $15$, so it is cyclic and of index $2$; in a cyclic group each subgroup is the only one of its order, which makes it characteristic, and so normal in $G$.
 
-  By Case 2 of the opening pair, $n_3 = 1$ or $n_5 = 1$. Let $N$ be the normal one of the two and $M$ a Sylow subgroup for the other prime; $N \cap M = \lbrace e \rbrace$ since $3$ and $5$ are coprime. So $H = NM$ is a subgroup ([[grp.cosets.product-is-subgroup]]) of order $15$ ([[grp.cosets.product-formula]]). It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Since $3 \nmid 5 - 1$, every group of order $15$ is cyclic ([[grp.sylow.order-pq]]), so $H$ is cyclic.
+  By [[grp.sylow.counting]], $n_3\in\{1,10\}$ and $n_5\in\{1,6\}$. If both counts exceed one, then [[grp.sylow.elements-of-order-p]] gives $10(3-1)+6(5-1)=44$ distinct elements of order three or five, more than $|G|$. Thus $n_3=1$ or $n_5=1$. Let $N$ be the normal one of the two and $M$ a Sylow subgroup for the other prime; $N \cap M = \lbrace e \rbrace$ since $3$ and $5$ are coprime. So $H = NM$ is a subgroup ([[grp.cosets.product-is-subgroup]]) of order $15$ ([[grp.cosets.product-formula]]). It has index $2$, so it is normal ([[grp.cosets.index-two-normal]]). Since $3 \nmid 5 - 1$, every group of order $15$ is cyclic ([[grp.sylow.order-pq]]), so $H$ is cyclic.
 
   A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]). Let $H_3$ and $H_5$ be the subgroups of $H$ of orders $3$ and $5$. An automorphism of $H$ carries $H_3$ to a subgroup of $H$ of order $3$, which can only be $H_3$; so $H_3$ is characteristic in $H$, and since $H$ is normal in $G$, $H_3$ is normal in $G$ ([[grp.homs.characteristic-subgroup]]). It has order $3$, so it is a Sylow $3$-subgroup of $G$, and $n_3 = 1$. In the same way $n_5 = 1$. So $H = P_3 P_5$.
 
@@ -52,7 +52,8 @@ cited_uses:
   citation: '[[grp.sylow.elements-of-order-p]] (in the opening pair), [[grp.cosets.product-is-subgroup]],
     [[grp.cosets.product-formula]], [[grp.cosets.index-two-normal]], [[grp.sylow.order-pq]], [[grp.foundations.subgroups-of-cyclic]],
     [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
-legacy_target: grp.sylow.order-30
+proves: grp.sylow.order-30
+scope_review: reconciled
 references:
 - grp.cosets.index-two-contains-squares
 - grp.cosets.index-two-normal
@@ -71,3 +72,35 @@ annotations:
     [[grp.homs.characteristic-subgroup]], [[grp.cosets.index-two-contains-squares]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The only possible nontrivial counts for p equal to three and five would lead to too many prime-order
+    elements.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Each Sylow subgroup of prime order contributes that prime minus one elements disjointly.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A unique Sylow 3- or 5-subgroup is normal.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: The product with the normal Sylow subgroup is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product has order fifteen since the two orders are coprime.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup of order fifteen is normal.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Every group of order fifteen is cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order fifteen has unique subgroups of orders three and five.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: The unique subgroups of the normal cyclic subgroup are characteristic there and normal in G.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index two contains each element of odd order.

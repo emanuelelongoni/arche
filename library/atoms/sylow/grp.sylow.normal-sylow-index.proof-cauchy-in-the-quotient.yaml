@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
 - atom: grp.homs.correspondence
   citation: '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.normal-sylow-index
+proves: grp.sylow.normal-sylow-index
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -32,3 +33,13 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.actions.cauchy]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]].'
   packaging:
   - Contradiction.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If p divides the quotient order, the quotient has a subgroup of order p.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of that subgroup properly contains the given Sylow subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the preimage is p times the order of the kernel and so is a power of p.

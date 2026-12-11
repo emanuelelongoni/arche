@@ -39,7 +39,8 @@ cited_uses:
 - atom: grp.permutations.sign
   citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.homs.kernel-normal]],
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.twice-odd-order
+proves: grp.sylow.twice-odd-order
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
@@ -53,3 +54,19 @@ annotations:
     [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An involution exists in the group of even order.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: The action by left multiplication is a permutation representation on the group elements.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The involution is represented by an odd number of transpositions, so the sign map is onto.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of the sign representation has index two.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The kernel and every subgroup of index two have odd order, bounding their element orders.

@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
 - atom: grp.sylow.normal-iff-unique
   citation: '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
-legacy_target: grp.sylow.normal-sylow-of-normal-subgroup
+proves: grp.sylow.normal-sylow-of-normal-subgroup
+scope_review: reconciled
 references:
 - grp.homs.characteristic-subgroup
 - grp.sylow.first-facts
@@ -29,3 +30,13 @@ annotations:
   - '[[grp.sylow.normal-iff-unique]], [[grp.sylow.first-facts]] (b), [[grp.homs.characteristic-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The given normal Sylow subgroup is the only Sylow subgroup of N.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Every automorphism of N leaves its unique Sylow subgroup invariant.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: A characteristic subgroup of a normal subgroup is normal in the ambient group.

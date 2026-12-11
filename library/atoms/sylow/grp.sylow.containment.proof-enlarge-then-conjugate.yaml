@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.sylow.conjugacy
   citation: (F1), [[grp.sylow.conjugacy]].
-legacy_target: grp.sylow.containment
+proves: grp.sylow.containment
+scope_review: reconciled
 references:
 - grp.sylow.conjugacy
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - (F1), [[grp.sylow.conjugacy]].
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: The given p-subgroup lies in a maximal p-subgroup.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: That maximal p-subgroup is conjugate to the one specified in the theorem.

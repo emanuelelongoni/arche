@@ -19,7 +19,8 @@ cited_uses:
   citation: '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
 - atom: grp.sylow.maximal-has-full-order
   citation: '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
-legacy_target: grp.sylow.containment
+proves: grp.sylow.containment
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.fixed-point-congruence
@@ -29,3 +30,14 @@ annotations:
   - '[[grp.sylow.maximal-has-full-order]], [[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The specified Sylow subgroup has index prime to p.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The given p-subgroup acts on the left cosets of the Sylow subgroup, and fixing a coset means
+    it lies in the conjugate stabiliser.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The coset count prime to p forces a fixed coset.

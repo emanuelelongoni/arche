@@ -33,7 +33,8 @@ cited_uses:
 - atom: grp.sylow.order-pq
   citation: '[[grp.actions.cauchy]], [[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.order-pq]],
     [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
-legacy_target: grp.sylow.order-30
+proves: grp.sylow.order-30
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.foundations.subgroups-of-cyclic
@@ -47,3 +48,26 @@ annotations:
     [[grp.foundations.subgroups-of-cyclic]], [[grp.sylow.normal-iff-unique]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: An element of order two exists.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Left multiplication gives the regular permutation representation on thirty elements.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The element of order two acts by fifteen transpositions, so the sign homomorphism has nontrivial
+    image.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The kernel has order fifteen and is cyclic.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Every subgroup of odd order has trivial image in the quotient of order two.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The kernel contains exactly one subgroup of each of the orders three and five.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two odd Sylow subgroups in the kernel have product of order fifteen.

@@ -15,7 +15,7 @@ body: |-
 
   Conjugation by $g$ restricts to an automorphism of $N$, as in Proof A of the Frattini argument, so $gQg^{-1} \in \operatorname{Syl}_p(N)$ by [[grp.sylow.first-facts]] (b) in $N$.
 
-  *(c).* Exactly as in Proof A.
+  *(c).* Set $Q=P\cap N$. As $N$ is normal, $N_G(P)\le N_G(Q)$. By [[grp.sylow.frattini-argument]], $n_p(N)=[G:N_G(Q)]$. By [[grp.sylow.counting]], $n_p(G)=[G:N_G(P)]$. Multiplying indices gives $n_p(G)=n_p(N)[N_G(Q):N_G(P)]$.
 
 
 
@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.sylow.frattini-argument
   citation: '[[grp.sylow.first-facts]] (a) and (b), [[grp.sylow.conjugacy]], [[grp.cosets.normal-subgroup]];
     for (c), [[grp.sylow.frattini-argument]].'
-legacy_target: grp.sylow.sylow-of-normal-subgroup
+proves: grp.sylow.sylow-of-normal-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.sylow.conjugacy
@@ -49,3 +50,21 @@ annotations:
     (c), [[grp.sylow.frattini-argument]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A Sylow subgroup of N can be enlarged to a maximal p-subgroup of G, and automorphisms of N preserve
+    them.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Every Sylow subgroup of G is conjugate to one whose intersection with N is Sylow in N.
+- atom: grp.sylow.frattini-argument
+  capability: apply
+  reason: The orbit of the intersection in G consists of all Sylow subgroups of N.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The orbit of P counts all Sylow subgroups of G, so the inclusion of normalisers proves the stated
+    ratio.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The factorisation through the two normalisers gives the quotient of their orbit sizes.

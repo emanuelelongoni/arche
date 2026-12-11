@@ -9,7 +9,7 @@ body: |-
 
   *A lemma.* Let $G$ act on a set $X$, let $K \le G$ be a subgroup whose action on $X$ is transitive, and let $x \in X$. Then $G = K G_x$. Indeed, let $g \in G$. The point $g \cdot x$ lies in $X$, which is the orbit $K \cdot x$, so $g \cdot x = k \cdot x$ for some $k \in K$. Then $(k^{-1} g) \cdot x = k^{-1} \cdot (g \cdot x) = x$, so $k^{-1} g \in G_x$, and $g = k (k^{-1} g) \in K G_x$. The lemma needs no finiteness and no normality: only that $K$ is transitive on a set on which $G$ acts.
 
-  *The theorem.* As in the first step of Proof A, $G$ acts on $X = \operatorname{Syl}_p(N)$ by conjugation, because $N$ is normal. The subgroup $K = N$ acts transitively on $X$, by the conjugacy theorem in $N$. The stabiliser of $P$ is $N_G(P)$. The lemma gives $G = N \, N_G(P)$; taking inverses gives $G = N_G(P) \, N$, which is (a). Part (b) is the orbit–stabiliser theorem for the transitive action of $G$ on $X$, and (c) follows from (a) by the product formula, both exactly as in Proof A.
+  *The theorem.* As in the first step of Proof A, $G$ acts on $X = \operatorname{Syl}_p(N)$ by conjugation, because $N$ is normal. The subgroup $K = N$ acts transitively on $X$, by the conjugacy theorem in $N$. The stabiliser of $P$ is $N_G(P)$. The lemma gives $G = N \, N_G(P)$; taking inverses gives $G = N_G(P) \, N$, which is (a). Orbit–stabiliser gives $|X|=[G:N_G(P)]$, which is (b). The product formula applied to $G=N\,N_G(P)$ gives $[G:N]=[N_G(P):N\cap N_G(P)]$, which is (c).
 
 
 
@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.sylow.first-facts
   citation: '[[grp.sylow.first-facts]] (b), [[grp.sylow.conjugacy]] for the group $N$, [[grp.cosets.normal-subgroup]],
     [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
-legacy_target: grp.sylow.frattini-argument
+proves: grp.sylow.frattini-argument
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser
 - grp.cosets.lagrange
@@ -53,3 +54,16 @@ annotations:
     [[grp.actions.orbit-stabiliser]], [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, through a lemma about actions.
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Automorphisms of the normal subgroup permute its Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The normal subgroup acts transitively on its own Sylow subgroups.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The number of Sylow subgroups of the normal subgroup is the index of the ambient stabiliser.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The transitive factorisation gives the equality of the indices.

@@ -53,7 +53,8 @@ cited_uses:
   citation: '[[grp.actions.n-factorial]], [[grp.actions.coset-action]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
     [[grp.permutations.sign]], [[grp.permutations.alternating-group]], [[grp.cosets.lagrange]], [[grp.sylow.sylow-count-factorial]],
     [[grp.sylow.conjugacy]].'
-legacy_target: grp.sylow.simple-embeds-in-alternating
+proves: grp.sylow.simple-embeds-in-alternating
+scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.n-factorial
@@ -72,3 +73,26 @@ annotations:
   packaging:
   - 'Direct, twice: each time a kernel is shown to be $\lbrace e \rbrace$ or $G$ by simplicity, and the
     wrong one is excluded.'
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The coset action has kernel inside the given proper subgroup.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The Sylow conjugation action is transitive with a normal kernel.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The sign of either permutation action has normal kernel.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The index of that kernel is at most two, and a faithful action identifies G with its image.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Composing the permutation representation with the sign gives the homomorphism to a group of
+    order two.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The trivial sign puts the image in the alternating group of order n!/2.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the embedded group divides the order of the alternating group.

@@ -9,7 +9,7 @@ body: |-
 
   Write $|G| = p^n m$ with $p \nmid m$; since $p^k$ divides $|G|$, $k \le n$. Let $\Omega_k$ be the set of subsets of $G$ of size $p^k$, translated by $G$. By [[grp.sylow.binomial-congruence]], $|\Omega_k| = \binom{p^n m}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}}$, and since $p \nmid m$, $p^{n-k+1}$ does not divide $|\Omega_k|$.
 
-  For $S \in \Omega_k$, the stabiliser of $S$ has order $p^j$ with $j \le k$ by part 2 of [[grp.sylow.stabiliser-of-a-subset]], so by [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $S$ has $p^{n-j} m$ elements. Suppose no stabiliser had order $p^k$. Then every orbit would have $j \le k - 1$, so its size would be a multiple of $p^{n-k+1}$, and so would $|\Omega_k|$, the sum of the orbit sizes ([[grp.actions.orbits-partition]]). That is false. So some $S \in \Omega_k$ has a stabiliser of order $p^k$. $\blacksquare$
+  For $S \in \Omega_k$, the stabiliser of $S$ has order $p^j$ with $j \le k$ by part 2 of [[grp.sylow.stabiliser-of-a-subset]], so by [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $S$ has $p^{n-j} m$ elements. Suppose no stabiliser had order $p^k$. Then every orbit would have $j \le k - 1$, so its size would be a multiple of $p^{n-k+1}$, and so would $|\Omega_k|$, the sum of the orbit sizes ([[grp.actions.orbits-partition]]). That is false. So some $S \in \Omega_k$ has a stabiliser of order $p^k$. Applying the argument within any subgroup of order $p^n$ gives a subgroup of order $p^k$ inside that subgroup as well. $\blacksquare$
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 333
@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.sylow.stabiliser-of-a-subset
   citation: '[[grp.sylow.binomial-congruence]] (the congruence modulo $p^{n-k+1}$, from its Proof A),
     [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser]].'
-legacy_target: grp.sylow.prime-power-subgroups
+proves: grp.sylow.prime-power-subgroups
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -39,3 +40,16 @@ annotations:
     [[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-finite-count]].'
   packaging:
   - Contradiction, on the sum of the orbit sizes; the case $k = n$ is Proof A of existence.
+requires:
+- atom: grp.sylow.binomial-congruence
+  capability: apply
+  reason: The exact p-part of the count of subsets of size p to the k is p to the n minus k.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: A subset stabiliser has order at most p to the k and dividing that power.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A smaller stabiliser makes the orbit size divisible by one more p than the total subset count.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbit sizes sum to the subset count, forcing a maximally sized stabiliser.

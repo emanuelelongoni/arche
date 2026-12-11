@@ -33,3 +33,10 @@ annotations:
   packaging:
   - 'Direct: compare two counts.'
 proves: grp.actions.transitive-subgroup-factorisation-finite
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Count the subgroup orbit by the size of its stabiliser.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Compare the size of the product with the order of the whole group.

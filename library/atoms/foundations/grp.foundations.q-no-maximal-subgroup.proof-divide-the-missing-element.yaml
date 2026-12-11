@@ -35,3 +35,12 @@ annotations:
   packaging:
   - Contradiction.
 proves: grp.foundations.q-no-maximal-subgroup
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: Adjoining any rational outside the proposed maximal subgroup must generate
+    the whole group.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Write the integer multiples returning to the subgroup as the multiples of
+    one positive integer.

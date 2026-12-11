@@ -26,3 +26,11 @@ annotations:
   packaging:
   - Contradiction.
 proves: grp.zoo.a5-missing-subgroup-orders
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Act on cosets to obtain the permutation representation of degree at most
+    four.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: Use simplicity to exclude a proper nontrivial kernel.

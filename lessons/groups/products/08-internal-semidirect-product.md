@@ -702,7 +702,7 @@ By the finite criterion, a complement of $N$ is a subgroup of order $|G|/|N|$ me
 
 (a) $G = C_4$ and $N = \lbrace 0, 2 \rbrace$: the quotient is cyclic of order $2$, and the only subgroup of order $2$ is $N$ itself ([[grp.products.false-quotient-lifts-to-subgroup]]). An infinite witness: $G = \mathbb{Z}$ and $N = 2\mathbb{Z}$; a complement would be a subgroup of order $2$, and $\mathbb{Z}$ has no element of finite order other than $0$.
 
-(b) $G = Q_8$ and $N = \langle i \rangle$, of index $2$. A complement would be a subgroup of order $2$ not contained in $N$. The only element of order $2$ in $Q_8$ is $-1$, which lies in $N$; the six elements outside $N$, $\pm j$ and $\pm k$, have order $4$.
+(b) $G = Q_8$ and $N = \langle i \rangle$, of index $2$. A complement would be a subgroup of order $2$ not contained in $N$. The only element of order $2$ in $Q_8$ is $-1$, which lies in $N$; the four elements outside $N$, $\pm j$ and $\pm k$, have order $4$.
 
 (c) Let $gN$ generate $G/N$ and $H = \langle g \rangle$. If $g^k \in N$ then $(gN)^k = N$, so $k = 0$ because $gN$ has infinite order; so $H \cap N = \lbrace e \rbrace$. For $x \in G$, $xN = (gN)^k = g^k N$ for some $k$, so $x \in g^k N \subseteq HN$. So $H$ is a complement.
 

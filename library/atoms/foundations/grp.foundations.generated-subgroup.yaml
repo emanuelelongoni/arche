@@ -30,3 +30,7 @@ relations:
   target: grp.order.generated-from-below
   reason: With the rules given by product, inverse and identity, the closed sets are the subgroups and
     the union of the stages is the set of words in the generators and their inverses.
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The minimality condition compares all subgroups containing the specified set.

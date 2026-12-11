@@ -24,3 +24,7 @@ relations:
   target: grp.permutations.sign
   reason: A_n is the kernel of sgn, and both proofs of the theorem use that sgn is a homomorphism that
     takes the value -1.
+requires:
+- atom: grp.permutations.sign
+  capability: read
+  reason: The alternating group consists of the permutations of positive sign.

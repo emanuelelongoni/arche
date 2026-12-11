@@ -223,7 +223,7 @@ $$[K:H] = \frac{|K|}{|H|} = \frac{|K|/|N|}{|H|/|N|} = [K/N : H/N] .$$
 $$K/H \cong (K/N)/(H/N), \qquad kH \mapsto (kN)(H/N) .$$
 In particular ($K = G$), $H \trianglelefteq G$ if and only if $H/N \trianglelefteq G/N$, so $H \mapsto H/N$ is also a bijection from the normal subgroups of $G$ containing $N$ to the normal subgroups of $G/N$.
 
-*Where the hypotheses are used.* Normality of $N$ in $G$ is what makes $G/N$ a group. Containment of $N$ is what makes the map injective and the indices agree: without it both fail ([[grp.homs.false-correspondence-all-subgroups]], [[grp.homs.false-index-below-n]]). Part 5 is relative to $K$: from $H/N \trianglelefteq K/N$ one obtains $H \trianglelefteq K$, not $H \trianglelefteq G$ ([[grp.homs.false-normal-upstairs-from-relative]]).
+*Where the hypotheses are used.* Normality of $N$ in $G$ is what makes $G/N$ a group. Containment of $N$ guarantees injectivity and equality of indices: without it, injectivity can fail and the indices can differ ([[grp.homs.false-correspondence-all-subgroups]], [[grp.homs.false-index-below-n]]). Part 5 is relative to $K$: from $H/N \trianglelefteq K/N$ one obtains $H \trianglelefteq K$, not $H \trianglelefteq G$ ([[grp.homs.false-normal-upstairs-from-relative]]).
 
 <!-- unit: kind=theorem id=grp.homs.correspondence-for-surjections check=attacked -->
 **Theorem (the correspondence along a surjective homomorphism).** Let $f : G \to Q$ be a surjective homomorphism with kernel $N = \ker f$.
@@ -469,7 +469,7 @@ the third theorem looks like cancelling $N$ from a fraction, and [[grp.homs.eg-q
 
 *Witness.* $G = C_4 = \langle a \rangle$, $N = \langle a^2 \rangle$ of order $2$, $H = \lbrace e \rbrace$. Then $[G : H] = 4$, while $HN/N$ is trivial and $[G/N : HN/N] = 2$. The smallest witness is $G = N = C_2$ with $H$ trivial: $2$ against $1$.
 
-*Where the argument fails.* Part 4 applies to $HN$, which contains $N$: $[G : HN] = [G/N : HN/N]$. Then $[G:H] = [G:HN]\,[HN:H]$ ([[grp.cosets.index-multiplicative]]), and $[HN : H] = [N : H \cap N]$ ([[grp.homs.diamond-indices]], part 3, with the two subgroups exchanged, since $HN = NH$). So the two sides differ by the factor $[N : H \cap N]$, which is $1$ exactly when $N \le H$.
+*Where the argument fails.* Part 4 applies to $HN$, which contains $N$: $[G : HN] = [G/N : HN/N]$. Then $[G:H] = [G:HN]\,[HN:H]$ ([[grp.cosets.index-multiplicative]]), and $[HN : H] = [N : H \cap N]$ ([[grp.homs.diamond-indices]], part 3, with the two subgroups exchanged, since $HN = NH$). So $[G : H] = [G/N : HN/N]\,[N : H \cap N]$. The factor $[N : H \cap N]$ is $1$ exactly when $N \le H$; for infinite indices, multiplication by a factor greater than $1$ can leave the cardinal unchanged.
 
 <!-- unit: kind=false-statement id=grp.homs.false-normal-upstairs-from-relative check=attacked,script -->
 **False: "if $N \trianglelefteq G$, $N \le K \le H \le G$ and $K/N \trianglelefteq H/N$, then $K \trianglelefteq G$."**
@@ -496,7 +496,7 @@ the third theorem looks like cancelling $N$ from a fraction, and [[grp.homs.eg-q
 
 *Witness.* The smallest: $G = S_3$, $N$ trivial, $M = \langle (1\,2) \rangle$. With $N$ not trivial: $G = D_6$, of order $12$, $N = \langle r^3 \rangle$, the centre, and $M = \lbrace e, r^3, s, r^3 s \rbrace$. Then $M/N = \lbrace N, sN \rbrace$, and $(rN)(sN)(rN)^{-1} = rsr^{-1}N = r^2 s N$, which is not $N$ or $sN$ because $r^2 s \notin M$. No witness with $N$ non-trivial has order less than $12$: $G/N$ must be non-abelian, so $|G/N| \ge 6$ and $|G| \ge 12$.
 
-*Where the argument fails.* In Proof A the map $aN \mapsto aM$ goes to the set of left cosets of $M$, which is not a group, so it has no kernel; in Proof B the first step, the image of a normal subgroup, has no normal subgroup to start from. What survives is the index: $[G : M] = [G/N : M/N]$ by part 4 of the correspondence theorem, which needs no normality of $M$; here $[D_6 : M] = 3 = [D_6/N : M/N]$.
+*Where the argument fails.* In Proof A the map $aN \mapsto aM$ goes to the set of left cosets of $M$, where the quotient product is not well defined; in Proof B the first step, the image of a normal subgroup, has no normal subgroup to start from. What survives is the index: $[G : M] = [G/N : M/N]$ by part 4 of the correspondence theorem, which needs no normality of $M$; here $[D_6 : M] = 3 = [D_6/N : M/N]$.
 
 <!-- unit: kind=false-statement id=grp.homs.false-third-without-normal-bottom check=attacked,script -->
 **False: "if $N \le M \le G$ with $N \trianglelefteq M$ and $M \trianglelefteq G$, then the left cosets of $N$ form a group under $(aN)(bN) = abN$, and the third theorem applies"** (the hypothesis $N \trianglelefteq G$, dropped).

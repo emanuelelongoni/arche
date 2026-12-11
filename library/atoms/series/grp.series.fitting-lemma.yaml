@@ -29,3 +29,17 @@ references:
 - grp.series.false-fitting-for-arbitrary-endomorphisms
 - grp.series.false-fitting-without-chain-conditions
 - grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor
+relations:
+- relation: uses
+  target: grp.series.chain-conditions
+  reason: Min-n stops the images of the powers, which gives G = HK, and Max-n stops the kernels, which
+    gives H meet K = 1.
+- relation: generalises
+  target: grp.series.direct-factors-and-idempotents
+  reason: For a normal idempotent endomorphism the two chains are constant from the first step, so the
+    decomposition G = im f x ker f of that theorem is the case n = 1 of Fitting's lemma, and there no
+    chain condition is needed.
+- relation: illuminates
+  target: grp.abelian.primary-decomposition
+  reason: For the p-th power map of a finite abelian group the two Fitting factors are the p-part and
+    the set of elements of order prime to p (Exercise 14).

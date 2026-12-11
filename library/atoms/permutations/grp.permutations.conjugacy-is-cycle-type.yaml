@@ -13,3 +13,25 @@ source:
   first: 137
   last: 143
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.conjugation-preserves-structure
+  reason: The rule that conjugating a permutation by s applies s to every entry of its cycles is the statement
+    that s x s^{-1} sends s(i) to s(x(i)), seen in the pair of this lesson; the converse direction there
+    builds s from two lists of cycles.
+- relation: uses
+  target: grp.permutations.cycle-decomposition
+  reason: The uniqueness part of the decomposition is what makes the list of cycle lengths of a permutation
+    well defined.
+- relation: uses
+  target: grp.permutations.cycle-type
+  reason: The conjugacy classes of S_n are indexed by cycle types, which is why the counting theorem here
+    is also the list of the class sizes.
+- relation: uses
+  target: grp.permutations.conjugation-relabels
+  reason: One direction of the criterion is the relabelling formula; the other builds the conjugator and
+    checks it with the same formula.
+- relation: contrasts-with
+  target: grp.permutations.class-splitting-in-an
+  reason: In S_n the cycle type decides conjugacy; in A_n it does not, since the conjugator built by aligning
+    cycles may be odd.

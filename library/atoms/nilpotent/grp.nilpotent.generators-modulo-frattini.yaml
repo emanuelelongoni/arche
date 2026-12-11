@@ -17,3 +17,14 @@ source:
 references:
 - grp.nilpotent.false-minimal-generating-sets-same-size
 - grp.pgroups.burnside-basis
+relations:
+- relation: generalises
+  target: grp.pgroups.burnside-basis
+  reason: For a finite p-group the quotient by the Frattini subgroup is a vector space over F_p, "generates"
+    becomes "spans", and part 1 of the basis theorem is the theorem here; the equal size of all minimal
+    generating sets is special to p-groups.
+- relation: generalises
+  target: grp.pgroups.burnside-basis
+  reason: In every finite group a subset generates G exactly when its image generates G/Phi(G); Proof
+    B of the basis theorem proves this in steps that never use the p-group hypothesis, which enters only
+    to make G/Phi(G) a vector space.

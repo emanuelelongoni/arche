@@ -16,3 +16,22 @@ source:
 references:
 - grp.order.false-every-group-has-maximal-subgroup
 - grp.order.false-proper-subgroup-in-maximal
+relations:
+- relation: generalises
+  target: grp.order.finite-poset-has-maximal
+  reason: Applied to the finite poset of proper subgroups of a finite group, the finite statement puts
+    every proper subgroup inside a maximal subgroup; the later theorem gets the same conclusion for finitely
+    generated groups, where the poset can be infinite.
+- relation: uses
+  target: grp.order.union-of-chain-of-subgroups
+  reason: The existence of maximal subgroups of finitely generated groups applies Zorn's lemma to the
+    proper subgroups, and needs that the union of a chain of subgroups is a subgroup, proper because finitely
+    many generators would lie in one member.
+- relation: uses
+  target: grp.order.union-of-chain-of-subgroups
+  reason: Proofs A and C bound a chain of subgroups by its union, which is a subgroup by that theorem;
+    finite generation is then what keeps the union proper.
+- relation: illuminates
+  target: grp.nilpotent.frattini-subgroup
+  reason: Exercise 16 shows, with the subgroup maximal avoiding an element used in Proof B, that the elements
+    lying in every maximal subgroup are exactly those that can be dropped from any generating set.

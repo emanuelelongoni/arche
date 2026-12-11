@@ -40,3 +40,12 @@ references:
 - grp.actions.stabiliser-is-subgroup
 - grp.actions.transporter-is-coset
 - grp.cosets.coset-equality
+steps:
+- id: transporter
+  output: The fibre above h·x is hGₓ.
+  technique: tech.fibres-are-cosets
+- id: bijection
+  output: gGₓ ↦ g·x is a bijection from left cosets to the orbit.
+  after:
+  - transporter
+  technique: tech.identify-image-with-coset-space

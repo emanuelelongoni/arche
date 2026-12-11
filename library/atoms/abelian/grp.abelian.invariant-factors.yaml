@@ -25,3 +25,28 @@ references:
 - grp.abelian.false-different-lists-different-groups
 - grp.abelian.false-p-group-product-of-cyclics-infinite
 - grp.abelian.finitely-generated-structure
+relations:
+- relation: uses
+  target: grp.abelian.exponent
+  reason: The direct proof of the invariant-factor form planned for the lesson on invariant factors starts
+    from an element whose order is the exponent and splits off the cyclic subgroup it generates; conversely
+    that form gives a third proof of the exponent theorem for finite G (the exponent is the largest invariant
+    factor).
+- relation: uses
+  target: grp.abelian.finite-structure
+  reason: The invariant factors are formed by multiplying together the largest elementary divisor for
+    each prime, then the next largest, and so on; their uniqueness is the uniqueness of the elementary
+    divisors.
+- relation: uses
+  target: grp.abelian.finite-structure
+  reason: Proof A forms the invariant factors by multiplying the largest elementary divisor for each prime,
+    then the next largest, and so on, and takes their uniqueness from the uniqueness of the elementary
+    divisors.
+- relation: uses
+  target: grp.abelian.exponent
+  reason: Proof B starts from an element whose order is the exponent, whose existence is the exponent
+    theorem, and splits off the cyclic subgroup it generates.
+- relation: specialises
+  target: grp.abelian.finitely-generated-structure
+  reason: A finite abelian group is finitely generated with no free part, and the invariant factor form
+    of the structure theorem for finitely generated abelian groups is then this theorem.

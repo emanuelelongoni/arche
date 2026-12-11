@@ -35,3 +35,12 @@ annotations:
   packaging:
   - 'Direct: a quantity with two values that every factor flips, followed by induction on the number of
     factors.'
+relations:
+- relation: uses
+  target: grp.permutations.transposition-merges-or-splits
+  reason: Proof B tracks (-1)^(n - c) along a product of transpositions, and each factor changes c by
+    exactly one by that theorem.
+- relation: same-idea-as
+  target: grp.permutations.minimal-transposition-length
+  reason: Both follow the number of cycles along a product of transpositions, one step at a time; the
+    least length needs the size of the change, the parity theorem only its parity.

@@ -14,3 +14,14 @@ source:
   last: 141
 references:
 - grp.cosets.false-modular-law-for-joins
+relations:
+- relation: uses
+  target: grp.cosets.product-is-subgroup
+  reason: Its proof needs HK to be the join of H and K when H and K permute.
+- relation: uses
+  target: grp.cosets.product-is-subgroup
+  reason: Its proof needs HK to be a subgroup, and the join of H and K, exactly when HK = KH.
+- relation: specialises
+  target: grp.order.modular-lattice
+  reason: For a family of subgroups that permute in pairs and is closed under products and intersections,
+    the identity is the modular law of lattice theory for that family.

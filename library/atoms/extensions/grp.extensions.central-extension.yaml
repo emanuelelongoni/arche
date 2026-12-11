@@ -20,3 +20,12 @@ references:
 - grp.extensions.factor-set
 - grp.extensions.outer-action
 - grp.extensions.two-cocycle
+relations:
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: A central extension is an extension with abelian kernel and trivial action, so its classes are
+    H^2(Q, A) for the trivial action and the cocycle identity loses its action term.
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: The central extensions of A by Q are the extensions with abelian kernel whose action is trivial,
+    so their classes are H^2(Q, A) for the trivial action.

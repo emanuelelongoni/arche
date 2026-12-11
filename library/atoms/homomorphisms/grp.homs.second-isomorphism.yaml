@@ -21,3 +21,16 @@ source:
   last: 160
 references:
 - grp.homs.false-product-of-subgroups-is-subgroup
+relations:
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: The second isomorphism theorem is the first applied to the projection G -> G/N restricted to
+    H, whose kernel is the intersection of H and N and whose image is HN/N.
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Proof A applies the first isomorphism theorem to h -> hN on H, whose kernel is H cap N and whose
+    image is HN/N.
+- relation: illuminates
+  target: grp.order.diamond-isomorphism
+  reason: Proof B of statement 2 composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem
+    on each side, and gets the bijection K ↦ KN between [H ∩ N, H] and [N, HN].

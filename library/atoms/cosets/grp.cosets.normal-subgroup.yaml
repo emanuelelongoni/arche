@@ -22,3 +22,17 @@ source:
   last: 165
 references:
 - grp.cosets.false-one-sided-containment
+relations:
+- relation: uses
+  target: grp.cosets.coset-equality
+  reason: One of the equivalent descriptions of a normal subgroup N is that gN = Ng for every g; comparing
+    the criteria aN = bN iff a^{-1}b in N and Na = Nb iff ab^{-1} in N is how the descriptions are related.
+- relation: uses
+  target: grp.cosets.conjugate-subgroup
+  reason: A subgroup is normal when it equals each of its conjugates g N g^{-1}; the facts about conjugate
+    subgroups proved here (same order, same index, conjugating twice) are what the next lesson starts
+    from.
+- relation: uses
+  target: grp.cosets.conjugate-subgroup
+  reason: A subgroup is normal when it equals every one of its conjugates; the proof that one-sided containment
+    for all g suffices conjugates the inclusion for g^{-1} by g.

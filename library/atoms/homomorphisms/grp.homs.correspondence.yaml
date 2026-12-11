@@ -24,3 +24,22 @@ references:
 - grp.homs.false-correspondence-all-subgroups
 - grp.homs.false-index-below-n
 - grp.homs.false-normal-upstairs-from-relative
+relations:
+- relation: uses
+  target: grp.homs.image-preimage-formulas
+  reason: Applied to the projection G -> G/N, the formulas say that taking the image of a subgroup containing
+    N and then the preimage gives the subgroup back, and that taking a preimage and then the image gives
+    back any subgroup of G/N; these are the two halves of the correspondence.
+- relation: specialises
+  target: grp.homs.correspondence-for-surjections
+  reason: Parts 1 and 2 of the correspondence theorem are the correspondence for surjections applied to
+    the projection G -> G/N, whose kernel is N and whose image of H is H/N.
+- relation: equivalent-to
+  target: grp.order.correspondence-lattice-isomorphism
+  reason: 'The blueprint of grp.order states the same theorem in the language of lattices: H -> H/N is
+    an isomorphism of complete lattices from the interval [N, G] onto Sub(G/N), preserving index and normality.'
+- relation: contrasts-with
+  target: grp.order.false-lattice-isomorphism-keeps-normality
+  reason: 'The correspondence preserves normality and indices, and an arbitrary isomorphism of subgroup
+    lattices need not: Sub(S_3) and Sub(C_3 x C_3) are isomorphic lattices, and a non-normal subgroup
+    of order 2 goes to a normal subgroup of order 3.'

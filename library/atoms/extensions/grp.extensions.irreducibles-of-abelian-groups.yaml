@@ -15,3 +15,20 @@ source:
   last: 194
 references:
 - grp.extensions.false-schur-scalar-over-any-field
+relations:
+- relation: uses
+  target: grp.extensions.schur-lemma
+  reason: Proof A makes every operator of an abelian group a homomorphism of the representation to itself
+    and applies the second part of Schur's lemma to it.
+- relation: uses
+  target: grp.extensions.complete-reducibility
+  reason: The converse half decomposes the regular representation over the complex numbers into irreducible
+    summands, which are then lines.
+- relation: illuminates
+  target: grp.abelian.dual-group
+  reason: The irreducible complex representations of a finite abelian group A are its characters, and
+    the duality theorem says there are exactly |A| of them.
+- relation: specialises
+  target: grp.extensions.linear-characters
+  reason: For an abelian group G' is trivial, so there are |G| characters of degree 1, and the sum of
+    the squares of the degrees of all irreducible characters is |G|, so there are no others.

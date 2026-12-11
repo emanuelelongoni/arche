@@ -15,3 +15,15 @@ source:
   last: 229
 references:
 - grp.free.hopfian
+relations:
+- relation: uses
+  target: grp.free.centralisers-cyclic
+  reason: An abelian subgroup A of a free group containing some g other than e lies in C_F(g), which is
+    infinite cyclic, so A is cyclic; this needs no theorem on subgroups.
+- relation: uses
+  target: grp.free.nielsen-schreier
+  reason: Proof A says that an abelian subgroup is free and abelian, so of rank at most 1.
+- relation: generalises
+  target: grp.free.commuting-elements
+  reason: Two commuting elements generate an abelian subgroup, which is cyclic, so both are powers of
+    one element; Proof B runs the implication the other way, through centralisers.

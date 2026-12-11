@@ -12,3 +12,12 @@ source:
   last: 257
 references:
 - grp.foundations.generating-set
+relations:
+- relation: uses
+  target: grp.foundations.union-of-chain
+  reason: The proof applies Zorn's lemma to the proper subgroups containing a given one; that the union
+    of a chain of them is a subgroup is the theorem here.
+- relation: uses
+  target: grp.order.zorn
+  reason: Proof A applies Zorn's lemma to the proper subgroups containing H; Proof B avoids it by listing
+    the countably many elements.

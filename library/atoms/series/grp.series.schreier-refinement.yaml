@@ -17,3 +17,18 @@ source:
   last: 192
 references:
 - grp.series.false-grid-refinements-have-no-repetitions
+relations:
+- relation: uses
+  target: grp.homs.butterfly
+  reason: Each factor of the two refinements in Schreier's theorem is matched with a factor of the other
+    by one application of the lemma to a step G_{i+1} normal in G_i of one series and a step H_{j+1} normal
+    in H_j of the other; Exercise 13 does this for two series of length 2, with one configuration for
+    each of the four pairs of steps.
+- relation: uses
+  target: grp.series.refinement
+  reason: The Schreier refinement theorem is a statement about refinements and equivalence of series,
+    both defined here.
+- relation: uses
+  target: grp.homs.butterfly
+  reason: Each cell of the refinement grid is one application of the butterfly lemma to H_(i+1) normal
+    in H_i and K_(j+1) normal in K_j.

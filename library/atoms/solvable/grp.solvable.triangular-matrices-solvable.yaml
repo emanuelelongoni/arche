@@ -12,3 +12,12 @@ source:
   last: 121
 references:
 - x.grp.solvable.derived-series.15
+relations:
+- relation: specialises
+  target: grp.linear.triangular-group-solvable
+  reason: The planned theorem of grp.linear says that the triangular group is solvable and gives its derived
+    length exactly; the theorem here gives only an upper bound, the one Proof A reaches.
+- relation: uses
+  target: grp.solvable.closure-properties
+  reason: Proof B builds B_n(F) as an extension of an abelian group by B_(n-1)(F) x F^x and applies part
+    3 of the closure theorem.

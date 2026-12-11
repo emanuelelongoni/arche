@@ -18,3 +18,17 @@ references:
 - grp.series.chief-series
 - grp.series.composition-series
 - grp.series.max-and-min-are-independent
+relations:
+- relation: generalises
+  target: grp.series.composition-series-exists
+  reason: A finite group satisfies every chain condition, so the theorem contains the existence of composition
+    series for finite groups, and its proof by descending through maximal normal subgroups is the proof
+    given there with Max-sn in place of finiteness.
+- relation: generalises
+  target: grp.series.chief-series-exists
+  reason: A finite group satisfies Max-n and Min-n, so the theorem contains the existence of chief series
+    for finite groups.
+- relation: uses
+  target: grp.series.refine-to-composition-series
+  reason: The bound l(G) on the length of subnormal series without repeated terms is what makes every
+    chain of subnormal subgroups finite.

@@ -15,3 +15,17 @@ source:
   first: 178
   last: 186
 references: []
+relations:
+- relation: specialises
+  target: grp.actions.orbit-equation
+  reason: The class equation is the orbit equation for a group acting on itself by conjugation, where
+    the fixed points are the central elements and each index is that of a centraliser.
+- relation: contrasts-with
+  target: grp.actions.orbit-counting
+  reason: The class equation adds up the sizes of the classes; the orbit-counting lemma applied to conjugation
+    counts the classes, and the number of classes need not divide |G| (the false statement on the number
+    of classes).
+- relation: uses
+  target: grp.cosets.class-size-is-index
+  reason: 'The class equation adds the sizes of the conjugacy classes, each written as [G : C_G(x)], with
+    the classes of the central elements gathered into |Z(G)|.'

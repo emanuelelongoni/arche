@@ -17,3 +17,21 @@ source:
   first: 198
   last: 208
 references: []
+relations:
+- relation: uses
+  target: grp.homs.aut-of-cyclic
+  reason: A non-abelian group of order pq with p < q needs an automorphism of C_q of order p; Aut(C_q)
+    is cyclic of order q - 1, so such an automorphism exists exactly when p divides q - 1.
+- relation: uses
+  target: grp.sylow.counting
+  reason: The first proof of the structure theorem reads the possible values of n_q and n_p off the two
+    counting conditions; the second proof avoids them.
+- relation: uses
+  target: grp.products.semidirect-isomorphism-criterion
+  reason: The step of the semidirect-product proof that identifies two non-trivial actions of C_p on C_q
+    is an instance of the criterion - two actions that differ by an automorphism of the acting group give
+    isomorphic semidirect products.
+- relation: specialises
+  target: grp.extensions.all-sylow-cyclic
+  reason: A group of order pq has cyclic Sylow subgroups, and the theorem that such a group is an extension
+    of a cyclic group by a cyclic group is here the factorisation G = QP with Q normal.

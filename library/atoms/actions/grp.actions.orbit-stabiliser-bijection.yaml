@@ -22,3 +22,10 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: The domain consists of left cosets.
+relations:
+- relation: implies-in-context
+  target: grp.actions.orbit-stabiliser-index
+  reason: Taking cardinalities of the two sets gives the index equality.
+- relation: implies-in-context
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: For finite G, compose the index equality with Lagrange applied to the stabiliser.

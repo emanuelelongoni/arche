@@ -16,3 +16,13 @@ source:
 references:
 - grp.foundations.false-commuting-powers-give-commuting
 - grp.foundations.laws-of-exponents
+relations:
+- relation: uses
+  target: grp.foundations.order-of-conjugate
+  reason: Proof B reads ab = ba as a b a^-1 = b and applies (x g x^-1)^k = x g^k x^-1 with x = a and g
+    = b.
+- relation: illuminates
+  target: grp.cosets.centraliser
+  reason: Proof B shows that the elements commuting with a are the elements fixed by conjugation by a,
+    a map that respects products and inverses; so they are closed under products and inverses (Exercise
+    5), which is why the centraliser is a subgroup.

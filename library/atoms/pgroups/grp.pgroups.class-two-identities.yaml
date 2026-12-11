@@ -20,3 +20,12 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.commutator-identities
 - grp.solvable.power-of-product-with-central-commutator
+relations:
+- relation: specialises
+  target: grp.solvable.power-of-product-with-central-commutator
+  reason: Part 4 of the identities assumes every commutator central; the solvable lesson proves the same
+    formula for one pair x, y assuming only that [x, y] commutes with x and with y.
+- relation: same-idea-as
+  target: grp.nilpotent.class-two-identities
+  reason: The nilpotent cluster plans the same identities for groups of class at most 2, with the same
+    two proofs (move one factor and induct; count the inversions).

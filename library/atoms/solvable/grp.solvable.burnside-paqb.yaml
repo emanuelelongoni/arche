@@ -18,3 +18,12 @@ references:
 - grp.extensions.maschke
 - grp.solvable.false-three-primes-always-solvable
 - grp.solvable.solvable-orders-reduce-to-simple
+relations:
+- relation: uses
+  target: grp.extensions.prime-power-class
+  reason: The conditional proof given here shows that a counterexample of least order would be a simple
+    group with a conjugacy class of prime-power size greater than 1, which the quoted theorem forbids.
+- relation: generalises
+  target: grp.solvable.p-groups-solvable
+  reason: A p-group has order p^a q^0, so the theorem on p-groups is the case b = 0 of Burnside's theorem;
+    the groups of order pq and p^2 q are further cases.

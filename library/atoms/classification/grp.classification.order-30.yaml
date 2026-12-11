@@ -15,3 +15,21 @@ source:
   first: 188
   last: 196
 references: []
+relations:
+- relation: specialises
+  target: grp.classification.twice-odd-with-cyclic-half
+  reason: Order 30 is the case m = 15; the subgroup of order 15 is cyclic, and the four solutions of t^2
+    = 1 modulo 15 give the four groups.
+- relation: uses
+  target: grp.classification.twice-odd-index-two
+  reason: Proof B on order 30 takes the subgroup of order 15, and its uniqueness, from it; Proof A finds
+    both by Sylow counting and by squares, and uses the theorem only through part 1 of the theorem on
+    a cyclic half.
+- relation: contrasts-with
+  target: grp.classification.order-18
+  reason: Both orders are twice an odd number, but a group of order 9 need not be cyclic, so at order
+    18 the theorem on a cyclic half lists only two of the five groups.
+- relation: uses
+  target: grp.sylow.order-30
+  reason: The classification of the groups of order 30 starts from the normal cyclic subgroup of order
+    15 and lists the actions of an element of order 2 on it.

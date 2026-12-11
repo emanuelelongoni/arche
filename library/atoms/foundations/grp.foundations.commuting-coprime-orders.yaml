@@ -17,3 +17,12 @@ source:
 references:
 - grp.foundations.false-coprime-orders-without-commuting
 - grp.foundations.false-factorisation-without-coprimality
+relations:
+- relation: specialises
+  target: grp.foundations.order-of-commuting-product
+  reason: When gcd(m, n) = 1 the two bounds lcm(m, n) / gcd(m, n) and lcm(m, n) of the general theorem
+    are both mn.
+- relation: same-idea-as
+  target: grp.products.crt
+  reason: In Z/m x Z/n the element (1, 1) is the product of the commuting elements (1, 0) and (0, 1) of
+    orders m and n, so it has order mn when gcd(m, n) = 1 and the product group is cyclic.

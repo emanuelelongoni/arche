@@ -22,3 +22,20 @@ references:
 - grp.homs.false-third-without-normal-bottom
 - grp.homs.false-third-without-normal-middle
 - grp.homs.nested-normal-pair
+relations:
+- relation: uses
+  target: grp.homs.quotient-universal-property
+  reason: For N inside M the map aN -> aM from G/N to G/M exists because N lies in the kernel M of the
+    projection G -> G/M; its kernel is M/N by part 2 of the universal property.
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Both proofs apply the first isomorphism theorem to a surjection, G/N -> G/M in Proof A and G
+    -> (G/N)/(M/N) in Proof B.
+- relation: contrasts-with
+  target: grp.homs.false-extension-determined-by-ends
+  reason: The third theorem recovers G/M from G/N and its subgroup M/N; but G/N is not recovered from
+    G/M and M/N, as the groups C_4 and V_4 with a normal subgroup of order 2 show.
+- relation: uses
+  target: grp.order.map-between-quotients
+  reason: For normal subgroups N <= M of G the identity of G induces the surjective homomorphism G/N ->
+    G/M, whose kernel is M/N; Exercise 14 does this.

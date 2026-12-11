@@ -27,3 +27,17 @@ references:
 - grp.pgroups.central-shear-automorphisms
 - grp.pgroups.elementary-abelian-automorphisms
 - grp.pgroups.false-aut-maps-onto-gl
+relations:
+- relation: uses
+  target: grp.pgroups.burnside-basis
+  reason: Its proof by a free action counts the generating tuples lying over a fixed basis of G/Phi(G),
+    which the basis theorem shows all generate G; Exercise 14 carries out that count.
+- relation: equivalent-to
+  target: grp.nilpotent.action-on-frattini-quotient
+  reason: Part 2 here is part 1 there, the theorem on the order of Aut(G) here is part 3 there, and the
+    theorem on automorphisms of order prime to p here is part 2 there; Proof A here is the argument of
+    Proof A there.
+- relation: uses
+  target: grp.pgroups.burnside-basis
+  reason: Every tuple of lifts of a basis of G/Phi(G) generates G, which is what makes the action of the
+    kernel on such tuples free.

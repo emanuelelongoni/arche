@@ -16,3 +16,16 @@ source:
   last: 234
 references:
 - grp.linear.false-nilpotent-linear-groups-are-triangularisable
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Proof A lets the p-group act on the finite F_p-span of an orbit, a set of p-power size with
+    the fixed point 0, so there are at least p fixed points.
+- relation: uses
+  target: grp.sylow.containment
+  reason: Proof B, over F_q only, puts a p-subgroup inside a Sylow p-subgroup, which is conjugate to U_n(F_q),
+    and U_n(F_q) fixes e_1.
+- relation: uses
+  target: grp.permutations.cayley
+  reason: Part 3 embeds a group of order p^k in S_(p^k) and then, by permutation matrices, in GL_(p^k)(F_p),
+    where part 2 conjugates it into the unitriangular matrices.

@@ -27,3 +27,13 @@ references:
 - grp.series.operator-group
 - grp.series.refinement
 - grp.series.special-cases-of-operators
+relations:
+- relation: uses
+  target: grp.order.modular-chain-lengths
+  reason: A chief series of a finite group is a maximal chain from {e} to G in the modular lattice of
+    normal subgroups, so any two have the same length (Exercise 11).
+- relation: contrasts-with
+  target: grp.series.composition-series
+  reason: Both are series that cannot be refined, but a chief series may only be refined by normal subgroups
+    of G; its factors need not be simple and its length can be smaller (A_4 has chief length 2 and composition
+    length 3).

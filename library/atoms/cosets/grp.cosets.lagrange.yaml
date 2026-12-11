@@ -18,3 +18,16 @@ references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
 - grp.cosets.index
+relations:
+- relation: uses
+  target: grp.cosets.coset
+  reason: Lagrange's theorem combines the partition of G into left cosets with the fact that every coset
+    has |H| elements.
+- relation: uses
+  target: grp.cosets.cosets-same-size
+  reason: Each block of the partition into left cosets is shown to have |H| elements by the bijection
+    h -> gh.
+- relation: generalises
+  target: grp.foundations.order-divides-group-order
+  reason: The set of powers of g is a subgroup with |g| elements, so Lagrange's theorem for that subgroup
+    gives that |g| divides |G|.

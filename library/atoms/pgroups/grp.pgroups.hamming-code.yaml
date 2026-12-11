@@ -16,3 +16,8 @@ source:
   last: 218
 references:
 - grp.pgroups.false-hamming-corrects-two-errors
+relations:
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: The Hamming code is the kernel of the syndrome map, which is onto F_2^r, so it has 2^n / 2^r
+    elements.

@@ -17,3 +17,25 @@ source:
   last: 162
 references:
 - grp.foundations.false-prime-exponents-suffice
+relations:
+- relation: uses
+  target: grp.foundations.order-of-power
+  reason: Counting the elements of order d among the powers of one element of order d uses that g^j has
+    order d exactly when gcd(d, j) = 1 (Exercise 15 makes this count).
+- relation: uses
+  target: grp.foundations.totient-sum
+  reason: The counting criterion bounds the number of elements of each order d of G by phi(d), and the
+    identity that the phi(d) add up to |G| forces every bound to be attained, in particular for d = |G|.
+- relation: uses
+  target: grp.foundations.totient-sum
+  reason: Proof A sorts the n elements by order, bounds the number of elements of order d by phi(d), and
+    compares the total with the sum of phi(d) over the divisors d of n, which is n.
+- relation: contrasts-with
+  target: grp.foundations.false-solutions-of-x-to-the-m-count-gcd
+  reason: In a group that is not cyclic the number of solutions of x^m = e is not gcd(m, n); the criterion
+    says that this failure, for some divisor d of n in the weaker form of more than d solutions, happens
+    in every finite group that is not cyclic.
+- relation: illuminates
+  target: grp.sylow.order-pq
+  reason: Once a group of order pq is known to have one subgroup of order p and one of order q, counting
+    elements by order leaves room only for elements of order pq, as in Exercise 17.

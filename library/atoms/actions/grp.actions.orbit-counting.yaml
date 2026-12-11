@@ -15,3 +15,22 @@ source:
   first: 125
   last: 133
 references: []
+relations:
+- relation: uses
+  target: grp.actions.fixed-points
+  reason: The number of orbits is the average over the group of the sizes of the sets Fix(g) defined here.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: Both relate fixed points to orbits. The congruence counts the points fixed by the whole of a
+    p-group, modulo p; orbit counting counts the orbits of any finite group exactly, from the points fixed
+    by each element. Exercise 6(c) shows that the number of orbits of a p-group need not be congruent
+    to |X| modulo p.
+- relation: contrasts-with
+  target: grp.actions.false-equal-fixed-point-counts-isomorphic
+  reason: The numbers |Fix(g)| determine the number of orbits, by the lemma, but they do not determine
+    the action up to isomorphism.
+- relation: specialises
+  target: grp.extensions.fixed-space-dimension
+  reason: For a permutation representation the character counts fixed points and the fixed vectors are
+    the vectors constant on orbits, so the formula for the dimension of the fixed space reads - the number
+    of orbits is the average number of fixed points.

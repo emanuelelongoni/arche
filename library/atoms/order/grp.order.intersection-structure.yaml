@@ -21,3 +21,14 @@ source:
 references:
 - grp.order.false-closure-of-union
 - grp.order.false-finite-index-intersections
+relations:
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: A family of subsets closed under intersections of subfamilies, and containing the whole set,
+    has every infimum (the intersection, and the whole set for the empty subfamily), so statement 1 gives
+    every supremum.
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: An intersection-closed family has every infimum, the intersection, with X for the empty subfamily;
+    statement 1 of the theorem on complete lattices then gives every join, as the least closed set containing
+    the union.

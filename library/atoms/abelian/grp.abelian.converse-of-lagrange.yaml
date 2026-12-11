@@ -13,3 +13,26 @@ source:
 references:
 - grp.abelian.false-converse-infinite
 - grp.abelian.false-converse-of-lagrange-nonabelian
+relations:
+- relation: contrasts-with
+  target: grp.cosets.lagrange
+  reason: Lagrange's theorem says the order of a subgroup divides |G|; the converse says every divisor
+    of |G| is the order of a subgroup. The converse holds for finite abelian groups and fails for A_4
+    at the divisor 6.
+- relation: uses
+  target: grp.abelian.cauchy-abelian
+  reason: Proof A starts from a subgroup of prime order supplied by Cauchy's theorem; Proof B uses Cauchy's
+    theorem to show that the p-primary part has order a power of p.
+- relation: same-idea-as
+  target: grp.pgroups.subgroups-of-every-order
+  reason: The usual proof for groups of order p^n is Proof A with a central subgroup of order p in place
+    of an arbitrary subgroup of order p; centrality is what makes it normal, as commutativity does here.
+- relation: contrasts-with
+  target: grp.sylow.existence
+  reason: Every finite group has a subgroup of every prime power order dividing its order (a Sylow subgroup,
+    and then subgroups of a p-group). What fails without commuting is putting different primes together,
+    as A_4 shows at the divisor 6 = 2 x 3.
+- relation: uses
+  target: grp.homs.correspondence
+  reason: 'The worked example proves it by induction on the order: divide by a subgroup of prime order,
+    find the subgroup in the quotient and lift it with parts 1 and 4.'

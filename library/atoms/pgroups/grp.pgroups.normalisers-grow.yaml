@@ -13,3 +13,13 @@ source:
 references:
 - grp.pgroups.false-normalisers-grow-in-general
 - grp.pgroups.false-normalisers-grow-in-infinite-p-groups
+relations:
+- relation: uses
+  target: grp.actions.p-subgroup-normaliser-congruence
+  reason: For a proper subgroup H of a p-group G the index [G:H] is a multiple of p, so [N_G(H):H] is
+    a multiple of p and N_G(H) is larger than H.
+- relation: specialises
+  target: grp.nilpotent.normaliser-condition
+  reason: Finite p-groups are nilpotent, and in a nilpotent group every proper subgroup is smaller than
+    its normaliser; Proof A of the theorem is the nilpotent proof with the centre in place of the upper
+    central series.

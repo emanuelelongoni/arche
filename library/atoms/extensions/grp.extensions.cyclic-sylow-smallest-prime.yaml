@@ -13,3 +13,12 @@ source:
 references:
 - grp.extensions.false-abelian-sylow-suffices
 - grp.extensions.false-smallest-prime-abelian-sylow
+relations:
+- relation: uses
+  target: grp.extensions.burnside-normal-complement
+  reason: Proof A shows that N_G(P) = C_G(P) because N_G(P)/C_G(P) has order dividing p - 1 and prime
+    factors at least p, and then applies Burnside's theorem.
+- relation: generalises
+  target: grp.sylow.twice-odd-order
+  reason: A group of order 2k with k odd has a Sylow 2-subgroup of order 2, which is cyclic, and its normal
+    2-complement has index 2.

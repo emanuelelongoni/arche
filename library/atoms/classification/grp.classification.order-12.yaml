@@ -24,3 +24,33 @@ source:
   last: 237
 references:
 - grp.sylow.conjugacy
+relations:
+- relation: uses
+  target: grp.classification.order-12-five-distinct
+  reason: The classification of groups of order 12 says that every group of order 12 is isomorphic to
+    exactly one of the five; the word "exactly" is this theorem.
+- relation: uses
+  target: grp.classification.order-12-normal-sylow
+  reason: Both proofs of the main theorem begin by setting A_4 aside with this theorem and then work with
+    a normal subgroup of order 3.
+- relation: specialises
+  target: grp.classification.order-4p
+  reason: Order 12 is order 4p with p = 3, the only odd prime for which 4 is congruent to 1 modulo p,
+    so the only one for which the Sylow p-subgroup can fail to be normal.
+- relation: same-idea-as
+  target: grp.classification.order-8
+  reason: The second proof takes a cyclic subgroup of index 2 and an element b outside it; D_6 and Dic_3
+    then differ only in whether b^2 is e or the element of order 2 of the cyclic subgroup, as D_4 and
+    Q_8 do at order 8.
+- relation: illuminates
+  target: grp.permutations.a4-no-subgroup-of-order-6
+  reason: The second proof shows that every group of order 12 other than A_4 has an element of order 6,
+    so A_4 is the only group of order 12 without a subgroup of order 6.
+- relation: uses
+  target: grp.sylow.order-12
+  reason: The classification of the groups of order 12 splits on whether the Sylow 3-subgroup is normal,
+    and the theorem here disposes of the case where it is not.
+- relation: uses
+  target: grp.zoo.dic3
+  reason: The dicyclic group of order 12 is one of the three non-abelian groups of order 12, the one with
+    an element of order 4.

@@ -1,0 +1,38 @@
+id: tech.identify-image-with-coset-space
+kind: technique
+cluster: techniques
+status: draft
+source:
+  path: lessons/groups/actions/02-orbit-stabiliser.md
+  first: 178
+  last: 199
+body: Let f be a map out of a group G. If f(g) = f(h) exactly when g and h lie in the same left coset
+  of a subgroup H, then gH ↦ f(g) bijects the left coset space with the image of f. This argument also
+  applies when H is not normal.
+references:
+- tech.fibres-are-cosets
+- tech.turn-coset-equality-into-membership
+- tech.check-well-definedness
+steps:
+- id: fibres
+  output: Identify the H-coset containing each input as its entire fibre.
+  technique: tech.fibres-are-cosets
+- id: cosets
+  output: Rewrite equality of outputs as equality of left cosets.
+  after:
+  - fibres
+  technique: tech.turn-coset-equality-into-membership
+- id: descend
+  output: The forward map on cosets has a value independent of the representative.
+  after:
+  - cosets
+  technique: tech.check-well-definedness
+- id: inject
+  output: Equal outputs imply equal input cosets.
+  after:
+  - descend
+  - cosets
+- id: cover
+  output: Every element of the image has a representative in G. The map on cosets is bijective.
+  after:
+  - inject

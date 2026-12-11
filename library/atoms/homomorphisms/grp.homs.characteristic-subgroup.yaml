@@ -22,3 +22,12 @@ references:
 - grp.homs.false-normal-is-characteristic
 - lesson.tech.pass-through-a-characteristic-subgroup
 - tech.pass-through-a-characteristic-subgroup
+relations:
+- relation: uses
+  target: grp.homs.conjugation-automorphism
+  reason: A characteristic subgroup is normal because each conjugation c_g is an automorphism, so g H
+    g^{-1} = c_g(H) = H.
+- relation: contrasts-with
+  target: grp.cosets.normal-subgroup
+  reason: Normal, characteristic and fully invariant are invariance under Inn(G), Aut(G) and all endomorphisms;
+    the false statements give the smallest groups (V_4, D_4) where the three differ.

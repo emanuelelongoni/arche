@@ -23,3 +23,17 @@ references:
 - grp.abelian.finitely-generated-invariants-unique
 - grp.abelian.invariant-factors
 - grp.abelian.torsion-need-not-split
+relations:
+- relation: uses
+  target: grp.abelian.subgroups-of-free-abelian
+  reason: Proof A of the structure theorem of lesson 10 writes a finitely generated abelian group as Z^n
+    modulo a subgroup, and needs that subgroup finitely generated (indeed free) before the relation matrix
+    can be diagonalised.
+- relation: generalises
+  target: grp.abelian.invariant-factors
+  reason: A finite abelian group is finitely generated with rank 0, and then the structure theorem is
+    the existence part of the invariant factor theorem of lesson 07.
+- relation: uses
+  target: grp.abelian.surjection-onto-free-splits
+  reason: Proof B of the structure theorem splits the quotient map G -> G/T(G), which is a surjection
+    onto a free abelian group of finite rank.

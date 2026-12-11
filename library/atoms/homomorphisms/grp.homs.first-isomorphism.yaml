@@ -23,3 +23,49 @@ source:
   first: 183
   last: 199
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.quotient-group
+  reason: The first isomorphism theorem compares the image of a homomorphism with the quotient group by
+    its kernel.
+- relation: uses
+  target: grp.homs.fibres-of-homomorphism
+  reason: The rule a ker f -> f(a) is well defined and injective because f(a) = f(b) holds exactly when
+    a ker f = b ker f, which is the theorem on fibres.
+- relation: illuminates
+  target: grp.homs.circle-models
+  reason: t -> exp(2 pi i t) is a surjective homomorphism from (R, +) onto the unit circle with kernel
+    Z, so the first isomorphism theorem gives the isomorphism from R/Z to the circle without the separate
+    check, made here, that the rule on cosets is well defined.
+- relation: uses
+  target: grp.homs.kernel-normal
+  reason: The first isomorphism theorem forms the quotient of G by ker f, which is a group only because
+    ker f is normal.
+- relation: uses
+  target: grp.homs.quotient-universal-property
+  reason: Proof B obtains the isomorphism as the map induced on G/N in the case N = ker f, where the kernel
+    of the induced map is (ker f)/N and so is trivial.
+- relation: specialises
+  target: grp.order.canonical-factorisation
+  reason: Every map of sets factors as a surjection onto its set of non-empty fibres, a bijection onto
+    its image, and an inclusion. For a homomorphism the fibres are the cosets of the kernel, and the theorem
+    adds that the bijection is a homomorphism (Proof C).
+- relation: illuminates
+  target: grp.foundations.cyclic-classification
+  reason: For a generator a of a cyclic group, k -> a^k is a surjective homomorphism from Z whose kernel
+    is nZ, so the group is isomorphic to Z/nZ; this is worked out in this lesson as the example grp.homs.eg-cyclic-groups-as-quotients-of-z.
+- relation: illuminates
+  target: grp.products.crt
+  reason: For coprime m and n the homomorphism x -> (x + mZ, x + nZ) from Z has kernel mnZ, and it is
+    surjective because um + vn = 1 for some integers u, v, so that mZ + nZ = Z; hence Z/mnZ is isomorphic
+    to Z/m x Z/n (Exercise 13). Counting gives surjectivity too, since the image then has mn elements.
+- relation: contrasts-with
+  target: grp.products.complement
+  reason: The theorem realises G/K as the image of f, which lies in H. A subgroup of G that the projection
+    maps isomorphically onto G/K is a complement of K, and need not exist; the quaternion group and its
+    centre are a witness.
+- relation: specialises
+  target: grp.order.canonical-factorisation
+  reason: For a homomorphism f the classes of the kernel relation are the cosets of the kernel subgroup,
+    so the middle bijection of the canonical factorisation is a bijection from G/ker f onto the image,
+    and it is an isomorphism because it is induced from a homomorphism.

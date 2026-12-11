@@ -18,3 +18,16 @@ source:
 references:
 - grp.pgroups.false-unique-involution-q8-or-cyclic
 - grp.pgroups.false-unique-subgroups-of-prime-order-cyclic
+relations:
+- relation: uses
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: The p-groups with one subgroup of order p are found by reducing to groups with a cyclic subgroup
+    of index p and reading the number of subgroups of order p off this classification.
+- relation: uses
+  target: grp.pgroups.cyclic-maximal-subgroup
+  reason: Proof A reduces to a group with a cyclic subgroup of index p and reads the answer off the classification
+    of those groups.
+- relation: generalises
+  target: grp.abelian.unique-subgroup-of-order-p-cyclic
+  reason: For an abelian p-group the theorem says that one subgroup of order p forces the group to be
+    cyclic; without commutativity the generalised quaternion groups appear.

@@ -17,3 +17,16 @@ source:
 references:
 - grp.pgroups.false-maximal-subgroups-normal-in-general
 - grp.pgroups.false-maximal-subgroups-prime-index
+relations:
+- relation: uses
+  target: grp.actions.smallest-prime-index
+  reason: In a group of order a power of p the only prime dividing the order is p, so a subgroup of index
+    p is normal; this is Exercise 4, and it is half of the statement about maximal subgroups of a p-group.
+- relation: uses
+  target: grp.pgroups.normalisers-grow
+  reason: Proof A of the theorem on maximal subgroups applies the theorem on normalisers to a maximal
+    subgroup and concludes that its normaliser is G.
+- relation: specialises
+  target: grp.nilpotent.maximal-subgroups-normal
+  reason: A maximal subgroup of a nilpotent group is normal of prime index; for a group of order p^n the
+    prime is p.

@@ -22,3 +22,13 @@ source:
 references:
 - grp.free.false-any-transversal-gives-a-basis
 - grp.free.schreier-lemma
+relations:
+- relation: specialises
+  target: grp.free.free-action-implies-free
+  reason: A Schreier transversal is a subtree of the tree of reduced words that meets each orbit of H
+    once, and the elements carrying it to the neighbouring translates are the Schreier generators and
+    their inverses (Proof B of the theorem on the Schreier basis).
+- relation: uses
+  target: grp.free.schreier-lemma
+  reason: That the Schreier generators generate H is Schreier's lemma; the theorem adds that for a transversal
+    closed under prefixes they satisfy no relation.

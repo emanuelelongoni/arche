@@ -13,3 +13,16 @@ source:
 references:
 - grp.solvable.false-solvable-has-subgroup-of-every-order
 - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+relations:
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: The planned proof in lesson 9 complements a normal subgroup of prime order p inside a subgroup
+    of order dp with p not dividing d.
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: Proof A needs, at each step, a complement of a normal subgroup of prime order p in a subgroup
+    of order dp with p not dividing d.
+- relation: contrasts-with
+  target: grp.solvable.false-solvable-has-subgroup-of-every-order
+  reason: A supersolvable group has a subgroup of every order dividing its order; a solvable group need
+    not (A_4 has none of order 6), and Hall's theorem gives only the orders coprime to their index.

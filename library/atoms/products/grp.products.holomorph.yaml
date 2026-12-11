@@ -22,3 +22,12 @@ references:
 - grp.products.semidirect-product
 - grp.products.semidirect-product-is-a-group
 - grp.products.semidirect-structure
+relations:
+- relation: specialises
+  target: grp.products.semidirect-product
+  reason: The holomorph is the semidirect product of G by Aut(G) for the identity homomorphism Aut(G)
+    -> Aut(G).
+- relation: illuminates
+  target: grp.sylow.order-pq
+  reason: Exercise 16 shows that the automorphism group of the non-abelian group of order pq is the group
+    of all affine maps of Z/q, which is the holomorph of C_q.

@@ -19,3 +19,12 @@ references:
 - grp.cosets.centre
 - grp.foundations.false-cube-law-abelian
 - grp.foundations.false-cube-law-for-one-pair
+relations:
+- relation: uses
+  target: grp.foundations.shifted-power-law
+  reason: The case n = 3 of the shifted law turns the cube law into (ab)^2 = b^2 a^2 for all a, b, the
+    first step of the proof.
+- relation: same-idea-as
+  target: grp.foundations.three-consecutive-powers
+  reason: Both compare the law at exponents n and n + 1 to get a b^n = b^n a; the cube law first derives
+    the law at exponent 4 from the law at exponent 3 instead of assuming it.

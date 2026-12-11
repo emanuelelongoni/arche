@@ -10,3 +10,25 @@ source:
   first: 134
   last: 136
 references: []
+relations:
+- relation: specialises
+  target: grp.actions.quotient-acts-faithfully
+  reason: Cayley's theorem is the faithful case of the theorem for the action of a group on itself by
+    left translation, whose kernel is trivial (Exercise 3).
+- relation: uses
+  target: grp.foundations.translations-are-bijections
+  reason: Cayley's theorem sends g to the left translation x -> gx, which is a permutation of G by this
+    theorem.
+- relation: uses
+  target: grp.permutations.symmetric-group
+  reason: Cayley's theorem embeds a group G in Sym(G) by sending g to left multiplication by g; Exercise
+    17 finds the cycles of that permutation.
+- relation: specialises
+  target: grp.actions.coset-action
+  reason: The map g -> lambda(g) is the action of G by left multiplication on the left cosets of the trivial
+    subgroup, each coset being a single element; the kernel of that action is the core of the trivial
+    subgroup, which is trivial.
+- relation: contrasts-with
+  target: grp.homs.inner-automorphisms
+  reason: Conjugation is also a homomorphism from G to Sym(G), but its kernel is the centre, so it is
+    injective only when Z(G) is trivial.

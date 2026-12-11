@@ -13,3 +13,14 @@ source:
   first: 122
   last: 128
 references: []
+relations:
+- relation: uses
+  target: grp.solvable.derived-subgroup
+  reason: The derived series is defined by taking the derived subgroup again and again, and its terms
+    are characteristic by functoriality, statement 1, applied at each step.
+- relation: contrasts-with
+  target: grp.nilpotent.central-series
+  reason: The derived series takes commutators of a term with itself, the lower central series commutators
+    of a term with the whole group; the i-th derived term lies in the (i+1)-th lower central term, so
+    nilpotent groups are solvable but the derived series can stop while the lower central series does
+    not (S_3).

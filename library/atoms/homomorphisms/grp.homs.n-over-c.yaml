@@ -15,3 +15,19 @@ source:
 references:
 - grp.homs.false-n-over-c-is-aut
 - grp.homs.inner-automorphisms
+relations:
+- relation: uses
+  target: grp.actions.conjugation-on-subgroups
+  reason: The homomorphism from N_G(H) to Aut(H) is conjugation restricted to H, and it is defined on
+    exactly N_G(H) because N_G(H) is the stabiliser of H in the action on subgroups.
+- relation: generalises
+  target: grp.homs.inner-automorphisms
+  reason: Taking H = G in the N/C theorem gives N_G(G) = G and C_G(G) = Z(G), and the image of conjugation
+    is Inn(G); so the N/C theorem for H = G is the isomorphism G/Z(G) -> Inn(G).
+- relation: generalises
+  target: grp.homs.inner-automorphisms
+  reason: For H = G the N/C theorem reads G/Z(G) isomorphic to a subgroup of Aut(G), namely Inn(G).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: The theorem is the first isomorphism theorem for g -> (conjugation by g restricted to H), whose
+    kernel is C_G(H).

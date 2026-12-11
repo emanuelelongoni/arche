@@ -246,6 +246,44 @@
         },
         "additionalProperties": false
       }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "catalogue-instance",
+              "confusable-with",
+              "contrasts-with",
+              "equivalent-to",
+              "example-of",
+              "generalises",
+              "illuminates",
+              "implies-in-context",
+              "non-example-of",
+              "same-idea-as",
+              "specialises",
+              "uses"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "relation",
+          "target",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [

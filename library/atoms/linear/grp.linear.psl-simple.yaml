@@ -18,3 +18,42 @@ source:
 references:
 - grp.linear.point-stabiliser-structure
 - grp.linear.sl-perfect
+relations:
+- relation: uses
+  target: grp.linear.projective-groups
+  reason: Simplicity is claimed for PSL_n(F), not SL_n(F); the centre of SL_n(F) is a normal subgroup,
+    non-trivial whenever F has an n-th root of 1 other than 1, and dividing it out is what leaves room
+    for a simple group.
+- relation: uses
+  target: grp.linear.transvections-generate
+  reason: In the route through grp.linear.iwasawa, the transvections with a given direction u, together
+    with I, form an abelian normal subgroup of the stabiliser of the point <u>; since SL_n(F) is transitive
+    on non-zero vectors, the conjugates of that subgroup contain every transvection, and that the transvections
+    generate SL_n(F) is this theorem. (The conjugates of a single transvection are all the transvections
+    for every field when n >= 3; for n = 2 they are all of them exactly when every element of F^* is a
+    square, as over F_4 or C, and otherwise there are several classes, and Exercise 13(c) reaches every
+    E_12(b) over a finite field by a separate argument.)
+- relation: uses
+  target: grp.linear.iwasawa
+  reason: The simplicity of PSL_n(F) is the criterion applied to SL_n(F) acting on the points of projective
+    space, with A the group of transvections with a fixed direction.
+- relation: uses
+  target: grp.linear.iwasawa
+  reason: Proof A checks the hypotheses of the criterion for SL_n(F) on the points of projective space
+    and reads off the conclusion.
+- relation: uses
+  target: grp.linear.sl-perfect
+  reason: The two exceptions of the theorem are exactly the two cases in which SL_n(F) is not perfect;
+    every other hypothesis of the criterion holds for all n and F.
+- relation: uses
+  target: grp.linear.transvections-generate
+  reason: Hypothesis (iii) of the criterion holds because the conjugates of Q contain every transvection
+    and the transvections generate SL_n(F).
+- relation: generalises
+  target: grp.zoo.psl2-f7-classes-and-simplicity
+  reason: That unit proves the case n = 2, F = F_7 from the class sizes; Proof C here repeats its last
+    step.
+- relation: illuminates
+  target: grp.series.composition-factors
+  reason: Apart from two small exceptions, the composition factors of GL_n(F_q) are PSL_n(F_q) and cyclic
+    groups of prime order; Exercise 4 is the case n = 2, q = 3, one of the exceptions.

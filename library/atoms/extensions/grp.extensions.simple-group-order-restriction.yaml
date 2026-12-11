@@ -12,3 +12,14 @@ source:
   last: 197
 references:
 - grp.solvable.feit-thompson
+relations:
+- relation: uses
+  target: grp.extensions.cyclic-sylow-smallest-prime
+  reason: The proof first shows that the Sylow subgroup for the smallest prime is not cyclic, then treats
+    order p^2 by Burnside's theorem and GL_2(F_p).
+- relation: illuminates
+  target: grp.sylow.order-p2q
+  reason: Exercise 23 runs the proof of the restriction on a group of order p^2 q and finds that the Sylow
+    subgroup for the smaller prime is central in its normaliser unless the group is A_4; so the Sylow
+    subgroup for the larger prime is normal unless the group is A_4, which is the content of the Sylow-counting
+    result.

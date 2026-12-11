@@ -16,3 +16,12 @@ source:
   last: 112
 references:
 - grp.permutations.false-lcm-for-overlapping-cycles
+relations:
+- relation: uses
+  target: grp.permutations.cycle-decomposition
+  reason: The order of a permutation is computed one cycle at a time, which needs the decomposition and
+    that disjoint cycles commute.
+- relation: uses
+  target: grp.foundations.order-of-element
+  reason: Both proofs test sigma^m = e cycle by cycle, through the fact that g^m = e exactly when the
+    order of g divides m.

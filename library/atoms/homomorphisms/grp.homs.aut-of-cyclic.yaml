@@ -16,3 +16,23 @@ source:
   first: 139
   last: 148
 references: []
+relations:
+- relation: uses
+  target: grp.foundations.units-mod-n-form-a-group
+  reason: The automorphisms of the residues mod n under addition are matched with the invertible residues,
+    and the group structure on the latter is the one constructed here.
+- relation: uses
+  target: grp.foundations.generators-of-cyclic
+  reason: An automorphism of a cyclic group is fixed by the image of one generator, and that image must
+    again be a generator. Every generator g^k defines an automorphism g^i ↦ g^(ki), with inverse given
+    by an inverse of k modulo n, so there are phi(n) automorphisms.
+- relation: uses
+  target: grp.homs.homs-between-cyclic
+  reason: The automorphisms of C_n are those of the n power maps x -> x^k that are bijective, and composing
+    power maps multiplies exponents modulo n; both facts are part 2 of the theorem on homomorphisms between
+    cyclic groups.
+- relation: equivalent-to
+  target: grp.zoo.cn-automorphisms
+  reason: Both identify the automorphisms of the cyclic group of order n with the units modulo n; the
+    zoo states it for Z/n with multiplication maps, this lesson for an abstract C_n = <a> with power maps,
+    and the two are carried into each other by the isomorphism Z/n -> C_n, k -> a^k.

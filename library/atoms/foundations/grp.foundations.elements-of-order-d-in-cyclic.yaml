@@ -18,3 +18,12 @@ references:
 - grp.foundations.false-phi-d-elements-in-any-group
 - grp.foundations.subgroups-of-cyclic
 - x.grp.foundations.order-of-power.09
+relations:
+- relation: specialises
+  target: grp.foundations.elements-of-order-d-multiple-of-phi
+  reason: A cyclic group of order n has exactly one cyclic subgroup of order d when d divides n and none
+    otherwise, so the general count reads phi(d) or 0.
+- relation: contrasts-with
+  target: grp.foundations.false-phi-d-elements-in-any-group
+  reason: The count phi(d) holds in cyclic groups and fails in the Klein four-group, where three subgroups
+    of order 2 each contribute phi(2) = 1 element of order 2.

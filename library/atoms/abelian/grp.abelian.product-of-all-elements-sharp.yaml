@@ -19,3 +19,17 @@ source:
 references:
 - grp.abelian.false-even-order-product-has-order-two
 - grp.abelian.false-product-of-all-elements-nonabelian
+relations:
+- relation: specialises
+  target: grp.abelian.product-of-all-elements
+  reason: The theorem of lesson 01 reduces the product of all elements to the product of the elements
+    of order 2; the sharp form evaluates that product, as the one element of order 2 when there is exactly
+    one and as e otherwise.
+- relation: generalises
+  target: x.grp.abelian.exponent.10
+  reason: Wilson's theorem is the case of the units modulo a prime p, whose only element of order 2 is
+    -1; Exercise 10 here settles the units modulo every n.
+- relation: uses
+  target: grp.abelian.size-of-killed-subgroup
+  reason: Proof B counts the solutions of x^2 = e in a product of cyclic groups as 2 to the number of
+    factors of even order.

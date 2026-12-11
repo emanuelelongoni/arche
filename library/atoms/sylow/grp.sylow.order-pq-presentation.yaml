@@ -25,3 +25,10 @@ references:
 - grp.sylow.false-same-group-for-composite-exponent
 - grp.sylow.false-same-group-for-composite-modulus
 - grp.sylow.roots-of-one-mod-q
+relations:
+- relation: specialises
+  target: grp.free.metacyclic-by-generators
+  reason: The statement that the group on a, b with a^m = b^n = e and b a b^-1 = a^t has order mn exactly
+    when t^n = 1 modulo m is applied here with m = q and n = p prime; Steps 1 to 3 of Proof A, as far
+    as they compute the order, do not use that m and n are prime, and Exercise 14 carries them over (the
+    cyclicity of G_1 in Step 3 needs p and q coprime).

@@ -15,3 +15,14 @@ source:
   first: 130
   last: 138
 references: []
+relations:
+- relation: specialises
+  target: grp.free.von-dyck
+  reason: A cyclic group of order n is presented by one generator a and one relation a^n = e; von Dyck's
+    criterion (a choice of images extends when it satisfies the relations) then reads "a -> h extends
+    when h^n = e", which is part 2 of the theorem.
+- relation: same-idea-as
+  target: grp.homs.quotient-universal-property
+  reason: With C_n written as Z/nZ, existence of a -> h is the statement that the homomorphism k -> h^k
+    from Z factors through Z/nZ, which happens iff nZ lies in its kernel, the set of k with h^k = e, that
+    is iff h^n = e.

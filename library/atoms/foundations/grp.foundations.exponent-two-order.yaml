@@ -25,3 +25,15 @@ references:
 - grp.foundations.false-exponent-three-abelian
 - grp.order.zorn
 - x.grp.foundations.generated-subgroup.11
+relations:
+- relation: uses
+  target: grp.foundations.exponent-two-abelian
+  reason: The doubling argument for a finite group in which every square is e needs H together with aH
+    to be a subgroup for a subgroup H and an element a outside it, which uses that the group is abelian.
+- relation: uses
+  target: grp.foundations.exponent-two-abelian
+  reason: The doubling step computes (ah)(ah') = hh', which needs a to commute with h.
+- relation: illuminates
+  target: grp.pgroups.elementary-abelian
+  reason: The generators chosen by the doubling proof are a basis of the group as a vector space over
+    the field with two elements, and the number k is its dimension.

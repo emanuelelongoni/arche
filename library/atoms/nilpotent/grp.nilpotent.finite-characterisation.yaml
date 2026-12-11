@@ -25,3 +25,25 @@ references:
 - grp.nilpotent.false-coprime-commuting-in-infinite-groups
 - grp.nilpotent.false-normaliser-condition-implies-nilpotent
 - lesson.grp.nilpotent.normaliser-condition
+relations:
+- relation: uses
+  target: grp.nilpotent.p-groups-nilpotent
+  reason: A finite group that is the direct product of its Sylow subgroups is nilpotent because each factor
+    is a finite p-group, hence nilpotent, and a finite direct product of nilpotent groups is nilpotent.
+- relation: uses
+  target: grp.sylow.frattini-argument
+  reason: Proof B obtains (e) from (d) by applying G = M N_G(P) to a normal maximal subgroup M containing
+    N_G(P).
+- relation: uses
+  target: grp.nilpotent.subgroups-subnormal
+  reason: Step 1 of Proof A, from (a) to (c), is that theorem; the rest of the cycle brings (c) back to
+    (a) for finite groups.
+- relation: generalises
+  target: grp.abelian.primary-decomposition
+  reason: A finite abelian group satisfies (e), since every subgroup is normal, and condition (f) for
+    it is the decomposition into p-primary parts.
+- relation: uses
+  target: grp.sylow.all-sylow-normal
+  reason: The step from "every Sylow subgroup is normal" to "G is the direct product of its Sylow subgroups"
+    is this theorem; the step from the normaliser condition to "every Sylow subgroup is normal" is the
+    normaliser theorem of this lesson.

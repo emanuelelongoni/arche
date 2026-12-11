@@ -15,3 +15,14 @@ source:
   last: 179
 references:
 - grp.products.holomorph
+relations:
+- relation: contrasts-with
+  target: grp.sylow.order-pq-presentation
+  reason: With exponent 4 in place of a prime, the residues 2 and 4 modulo 5 both satisfy t^4 = 1 and
+    are not 1, but they have orders 4 and 2, and they give two non-isomorphic groups of order 20, one
+    of them the Frobenius group; for a composite exponent n the condition "t is not 1 and t^n = 1" no
+    longer says that t has order n, and that is the condition the sameness part needs.
+- relation: specialises
+  target: grp.products.holomorph-of-cyclic
+  reason: F_20 is the group of all maps x -> cx + k of Z/5 with c a unit, which is the holomorph of C_5
+    described there, for n = 5.

@@ -18,3 +18,29 @@ source:
   first: 133
   last: 144
 references: []
+relations:
+- relation: specialises
+  target: grp.actions.quotient-acts-faithfully
+  reason: The n! theorem is the theorem applied to the action of G on the n left cosets of a subgroup
+    H, whose kernel is the core of H.
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The n! theorem applies the first isomorphism theorem to the homomorphism from G to the symmetric
+    group of G/H, whose kernel is the core of H by part 5.
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The theorem is the first isomorphism theorem applied to the homomorphism from G to the symmetric
+    group of the set of cosets of H, whose kernel is the core of H, followed by Lagrange's theorem in
+    S_n.
+- relation: generalises
+  target: grp.permutations.cayley
+  reason: For H the trivial subgroup the set of cosets is G itself and the core is trivial, so part 1
+    says that G is isomorphic to a subgroup of the symmetric group of the set G.
+- relation: illuminates
+  target: grp.cosets.poincare
+  reason: A subgroup of index n has at most n conjugates, so Poincaré's theorem bounds the index of the
+    core by n^n; part 2 improves the bound to n! and adds that the index divides n!.
+- relation: illuminates
+  target: grp.order.finite-index-sublattice
+  reason: It bounds by n! the index of the normal subgroup found inside a subgroup of index n, which is
+    Proof B.

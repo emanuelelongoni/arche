@@ -15,3 +15,14 @@ source:
   first: 161
   last: 169
 references: []
+relations:
+- relation: uses
+  target: grp.sylow.normaliser-p-elements
+  reason: Part 4 of the lemma says that S is the only Sylow p-subgroup of N(S), so whatever normalises
+    N(S) normalises S.
+- relation: contrasts-with
+  target: grp.pgroups.normalisers-grow
+  reason: In a p-group every proper subgroup is properly contained in its normaliser; a proper subgroup
+    containing the normaliser of a Sylow subgroup is equal to its own normaliser. So in a p-group, and
+    more generally in a nilpotent group, N_G(P) = G for every Sylow subgroup P, and every Sylow subgroup
+    is normal.

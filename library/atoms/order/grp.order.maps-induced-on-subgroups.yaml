@@ -23,3 +23,22 @@ references:
 - grp.order.false-image-preserves-intersections
 - grp.order.false-lattice-isomorphism-keeps-normality
 - grp.order.false-subgroup-poset-determines-group
+relations:
+- relation: uses
+  target: grp.order.image-and-preimage
+  reason: That a homomorphism induces order-preserving maps between subgroup lattices rests on f(A) ⊆
+    B exactly when A ⊆ f^{-1}(B), the equivalence used in Proof B of grp.order.image-and-preimage.
+- relation: specialises
+  target: grp.order.galois-connection
+  reason: Statement 1 says that image and preimage of subgroups under a homomorphism satisfy f(A) ≤ B
+    iff A ≤ f^{-1}(B), which is the order-preserving form of a Galois connection between the two subgroup
+    posets.
+- relation: illuminates
+  target: grp.homs.correspondence
+  reason: For the projection G -> G/N the two induced maps are mutually inverse on the subgroups containing
+    N, which is the correspondence theorem read as an order isomorphism from the interval [N, G] onto
+    the subgroup poset of G/N; Exercise 15(e) proves the half of this that concerns joins.
+- relation: specialises
+  target: grp.order.galois-connection
+  reason: Statement 1 of the former, f(A) <= B iff A <= f^{-1}(B), says that image and preimage of subgroups
+    are an order-preserving Galois connection.

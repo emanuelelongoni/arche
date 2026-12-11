@@ -19,3 +19,13 @@ source:
 references:
 - grp.sylow.false-frattini-for-any-p-subgroup
 - grp.sylow.false-frattini-without-normality
+relations:
+- relation: uses
+  target: grp.sylow.conjugacy
+  reason: The Frattini argument corrects an element of G by an element of a normal subgroup N, using that
+    two Sylow p-subgroups of N are conjugate inside N.
+- relation: uses
+  target: grp.sylow.conjugacy
+  reason: The step that undoes a conjugation by an element of N is the conjugacy theorem applied to the
+    group N; without it the factorisation fails, as the witness with a non-Sylow subgroup of V_4 in A_4
+    shows.

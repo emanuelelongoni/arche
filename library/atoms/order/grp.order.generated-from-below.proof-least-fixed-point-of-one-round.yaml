@@ -31,3 +31,9 @@ annotations:
   packaging:
   - Direct; the closure is recognised as a least fixed point, then the iterates are compared with the
     stages by induction on $n$.
+relations:
+- relation: uses
+  target: grp.order.knaster-tarski
+  reason: The closure of A is the least fixed point of B -> A cup R(B); the rules have finitely many premises,
+    so that map preserves unions of increasing sequences and Case 2 of Proof B of the fixed-point theorem
+    applies.

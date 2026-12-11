@@ -14,3 +14,21 @@ source:
   last: 146
 references:
 - grp.pgroups.eg-orders-that-are-not-prime-powers
+relations:
+- relation: generalises
+  target: grp.pgroups.elementary-abelian-subgroup-count
+  reason: For G = C_p^n the subgroups of order p^k are the k-dimensional subspaces of F_p^n, so the theorem
+    gives the congruence of the Gaussian binomial coefficient to 1 modulo p.
+- relation: uses
+  target: grp.pgroups.maximal-subgroup-count
+  reason: Proof A counts pairs (H, M) by M and needs the number of maximal subgroups, (p^d - 1)/(p - 1),
+    modulo p.
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Proof B lets G act by conjugation on its subgroups of order p^k; the fixed points are the normal
+    ones, so the two counts agree modulo p.
+- relation: same-idea-as
+  target: grp.sylow.counting
+  reason: In both, a p-group acts by conjugation on a set of subgroups and the count is read modulo p
+    through the fixed points; for Sylow subgroups the acting group is one Sylow subgroup and it fixes
+    only itself.

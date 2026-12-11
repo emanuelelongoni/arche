@@ -17,3 +17,14 @@ source:
 references:
 - grp.homs.false-coprime-without-normal
 - grp.homs.false-normal-is-characteristic
+relations:
+- relation: generalises
+  target: grp.sylow.normal-iff-unique
+  reason: 'It generalises one direction of the target, that a normal Sylow p-subgroup is the only Sylow
+    p-subgroup: such a subgroup has order coprime to its index, so the theorem makes it the only subgroup
+    of its order, and the theorem also applies to normal subgroups that are not of prime-power order.
+    The other direction, that a unique Sylow p-subgroup is normal, is not generalised.'
+- relation: uses
+  target: grp.homs.second-isomorphism
+  reason: Proof B squeezes the order of KH/H, which is the order of K/(K cap H) by the second isomorphism
+    theorem.

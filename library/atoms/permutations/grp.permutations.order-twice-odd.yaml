@@ -16,3 +16,20 @@ source:
   last: 163
 references:
 - grp.permutations.false-order-four-times-odd
+relations:
+- relation: uses
+  target: grp.permutations.sign-of-a-cycle
+  reason: The proof finds the sign of left multiplication by an element of order 2^a from its cycles,
+    an odd number of cycles of even length 2^a, each odd by the sign of a cycle.
+- relation: uses
+  target: grp.permutations.subgroup-half-even
+  reason: A group of order 2m with m odd acts on itself with an odd permutation, so the even part of its
+    image is a subgroup of index 2.
+- relation: uses
+  target: grp.permutations.sign
+  reason: The subgroup of index 2 is the kernel of the composite of the regular representation with the
+    sign homomorphism.
+- relation: contrasts-with
+  target: grp.permutations.a4-no-subgroup-of-order-6
+  reason: A_4 has order 4 times an odd number but no element of order 4, its regular representation lies
+    in the even permutations, and it has no subgroup of index 2.

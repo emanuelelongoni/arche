@@ -15,3 +15,13 @@ source:
   first: 144
   last: 152
 references: []
+relations:
+- relation: uses
+  target: grp.actions.number-of-conjugates
+  reason: Once the Sylow p-subgroups are known to be conjugate, their number is [G:N_G(P)], which divides
+    [G:P] by this theorem since P lies in N_G(P).
+- relation: contrasts-with
+  target: grp.pgroups.counting-subgroups
+  reason: Both say that a number of p-subgroups is 1 modulo p, but the subgroups of a given order below
+    the full power need not be conjugate, and the number of conjugates of one of them need not be 1 modulo
+    p.

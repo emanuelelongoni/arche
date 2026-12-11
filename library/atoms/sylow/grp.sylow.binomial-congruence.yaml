@@ -20,3 +20,10 @@ source:
   last: 162
 references:
 - grp.sylow.false-binomial-congruence-for-any-modulus
+relations:
+- relation: illuminates
+  target: grp.actions.lucas-congruence
+  reason: The two statements overlap in one case and neither contains the other. Applying C(pa, pb) ≡
+    C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n)
+    ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence
+    modulo p^(n-k+1), for k < n, is not a case of it.

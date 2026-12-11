@@ -19,3 +19,17 @@ source:
 references:
 - grp.extensions.false-h1-counts-complements
 - grp.extensions.split-extension
+relations:
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: The complements of A in A ⋊ Q are counted there through the homomorphic sections, which split-iff-complement
+    puts in bijection with them.
+- relation: same-idea-as
+  target: grp.extensions.factor-set
+  reason: Both measure a section by how far it is from a homomorphism; there a homomorphic section is
+    changed by a function c with dc = 0 (a derivation), here a section is changed by any c, which adds
+    dc to the factor set.
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: Complements correspond to homomorphic sections by s ↦ s(Q), and the theorem finds the homomorphic
+    sections among the sections x ↦ ι(c(x)) σ(x).

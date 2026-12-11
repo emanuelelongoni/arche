@@ -35,3 +35,19 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.index]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an explicit bijection.'
+steps:
+- id: centraliser
+  output: Two conjugates agree exactly when the quotient of their conjugators centralises a.
+- id: bijection
+  output: The cosets of the centraliser correspond bijectively to the conjugates of a.
+  after:
+  - centraliser
+  technique: tech.identify-image-with-coset-space
+- id: index
+  output: The class has cardinality [G:C_G(a)].
+  after:
+  - bijection
+- id: finite
+  output: When G is finite, Lagrange gives the quotient of the two orders.
+  after:
+  - index

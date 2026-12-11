@@ -32,3 +32,36 @@ references:
 - grp.series.false-semidirect-decompositions-are-unique
 - grp.series.sum-of-several-normal-endomorphisms
 - grp.series.unique-decomposition-without-central-automorphisms
+relations:
+- relation: uses
+  target: grp.series.direct-decomposition-exists
+  reason: The uniqueness theorem compares two Remak decompositions; this theorem says that a group with
+    Max-n or Min-n has at least one.
+- relation: uses
+  target: grp.series.sum-of-nilpotent-normal-endomorphisms
+  reason: The exchange step restricts projections that add up to the identity to an indecomposable factor;
+    since a sum of nilpotent normal endomorphisms cannot be the identity, one of them is an automorphism.
+- relation: uses
+  target: grp.series.sum-of-nilpotent-normal-endomorphisms
+  reason: The projections of one decomposition, restricted to an indecomposable factor of the other and
+    projected back, are normal endomorphisms whose sum is the identity; that theorem, with the dichotomy,
+    makes one of them an automorphism.
+- relation: uses
+  target: grp.series.direct-decomposition-exists
+  reason: The existence theorem provides the decompositions that this theorem compares; existence needs
+    one chain condition and uniqueness is proved here with both.
+- relation: generalises
+  target: grp.abelian.finite-structure
+  reason: The uniqueness of the orders in a decomposition of a finite abelian group into cyclic groups
+    of prime power order is the theorem for a finite abelian group, whose indecomposable direct factors
+    are those cyclic groups.
+- relation: same-idea-as
+  target: grp.series.jordan-holder
+  reason: Both say that two ways of breaking a group into pieces that cannot be broken further give the
+    same pieces up to isomorphism and order; here the pieces are direct factors and the proof replaces
+    one factor at a time, there the pieces are factors of a series and the proof replaces one term at
+    a time.
+- relation: illuminates
+  target: grp.series.length-inequalities
+  reason: By that theorem every Remak decomposition has r(G) members, so the first term of the chain of
+    inequalities can be read off any one of them.

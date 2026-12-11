@@ -21,3 +21,22 @@ references:
 - grp.free.conjugates-free-of-infinite-rank
 - grp.free.false-finitely-generated-subgroups-have-finite-index
 - grp.free.false-index-formula-for-free-abelian-groups
+relations:
+- relation: uses
+  target: grp.free.schreier-lemma
+  reason: The formula k(n − 1) + 1 for the rank of a subgroup of index k in a free group of rank n counts
+    the generators of Schreier's lemma left after the k − 1 edges of a spanning tree are discarded, as
+    in Exercise 13.
+- relation: uses
+  target: grp.free.schreier-basis
+  reason: The index formula counts the pairs (t, x) whose Schreier generator is not the identity; that
+    different such pairs give different basis elements is statement 3 of the theorem on the Schreier basis.
+- relation: uses
+  target: grp.free.schreier-basis
+  reason: The formula is a count of the Schreier basis of a subgroup of finite index, k n generators of
+    which exactly k - 1 are trivial.
+- relation: contrasts-with
+  target: grp.abelian.subgroups-of-free-abelian
+  reason: In a free abelian group the rank of a subgroup is at most that of the group and a subgroup of
+    finite index has the same rank; in a free group of rank at least 2 the rank grows in proportion to
+    the index.

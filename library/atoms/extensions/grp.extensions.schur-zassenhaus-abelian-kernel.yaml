@@ -23,3 +23,17 @@ references:
 - grp.solvable.schur-zassenhaus
 - grp.solvable.schur-zassenhaus-abelian-case
 - grp.solvable.schur-zassenhaus-conjugacy
+relations:
+- relation: specialises
+  target: grp.solvable.schur-zassenhaus
+  reason: It is the case of an abelian normal Hall subgroup, with conjugacy of complements added; the
+    general existence proof reduces to this case by induction and the Frattini argument.
+- relation: equivalent-to
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: The two ids name the same statement (an abelian normal Hall subgroup has a complement, and all
+    its complements are conjugate), planned in two clusters with the same two proofs; the duplication
+    is reported for the orchestrating session to resolve.
+- relation: uses
+  target: grp.extensions.order-kills-cohomology
+  reason: Proof A gets existence from H^2 = 0 and conjugacy from H^1 = 0, both by the theorem that |Q|
+    kills cohomology when multiplication by |Q| is bijective on A.

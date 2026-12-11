@@ -16,3 +16,16 @@ references:
 - grp.extensions.false-invariant-complement-is-unique
 - grp.extensions.false-maschke-for-infinite-groups
 - grp.extensions.maschke-converse
+relations:
+- relation: same-idea-as
+  target: grp.extensions.order-kills-cohomology
+  reason: Both sum a choice over the finite group, reindex the sum by a translation, and divide by the
+    order of the group. Precisely, for a linear projection p onto W the map d(g) = g p g^{-1} - p is a
+    derivation into the space of linear maps from V to W that vanish on W, and the formula d = d_{a'}
+    with |G| a' the sum of the d(y) says that p + a' commutes with G; p + a' is the averaged projection
+    of Proof A.
+- relation: same-idea-as
+  target: grp.extensions.order-kills-cohomology
+  reason: Exercise 21 writes the failure of a linear section of V -> V/W to commute with the group as
+    a derivation with values in Hom(V/W, W), and the averaging that makes a derivation principal, when
+    the order of the group is invertible, is the averaging of the projection in Proof A of Maschke's theorem.

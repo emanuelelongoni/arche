@@ -16,3 +16,12 @@ source:
   last: 220
 references:
 - grp.order.basis-exists
+relations:
+- relation: uses
+  target: grp.order.basis-exists
+  reason: When pG is not G, the proof finds a subspace of codimension 1 in the vector space G/pG by extending
+    a non-zero vector to a basis.
+- relation: generalises
+  target: grp.foundations.q-no-maximal-subgroup
+  reason: Q is divisible, so statement 3 of the criterion gives that Q has no maximal subgroup; the same
+    statement covers Q/Z, the Prüfer groups and R.

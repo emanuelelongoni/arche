@@ -18,3 +18,22 @@ source:
   last: 171
 references:
 - grp.linear.triangular-and-diagonal-groups
+relations:
+- relation: uses
+  target: grp.linear.triangular-and-diagonal-groups
+  reason: U_n(F_p) is a Sylow p-subgroup of GL_n(F_p); its elements have order a power of p by Exercise
+    15 of this lesson.
+- relation: uses
+  target: grp.linear.order-of-gl
+  reason: The exact power of p dividing |GL_n(F_p)| is p^(n(n-1)/2), read off the second form of the order,
+    and that is |U_n(F_p)|.
+- relation: uses
+  target: grp.linear.order-of-gl
+  reason: Part 1 is the count of ordered bases, which uses no Sylow theorem; Step 3 of grp.sylow.existence.proof-embed-in-gl
+    makes the same count directly, so the embedding proof of existence does not depend on this lesson
+    and there is no circle.
+- relation: same-idea-as
+  target: grp.linear.borel-self-normalising
+  reason: Both identify the normaliser of U with the stabiliser B of the standard flag; the linear statement
+    holds over any field and adds N(B) = B, and this lesson adds the count of Sylow subgroups as flags
+    over F_q.

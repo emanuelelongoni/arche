@@ -15,3 +15,13 @@ source:
   first: 125
   last: 133
 references: []
+relations:
+- relation: generalises
+  target: grp.linear.gl-non-abelian
+  reason: The centre of GL_n(F) is the group of scalar matrices; for n at least 2 the matrix E_12(1) is
+    not scalar, so the centre is not the whole group and GL_n(F) is not abelian. The computation of the
+    two products of E_12(1) and E_21(1) is the first case of the computation that finds the centre.
+- relation: uses
+  target: grp.linear.centraliser-of-elementary-matrices
+  reason: Proof A finds the centre of GL_n(F) and of SL_n(F) as the scalar matrices in each, because every
+    E_ij(1) lies in SL_n(F) and a matrix commuting with all of them is scalar.

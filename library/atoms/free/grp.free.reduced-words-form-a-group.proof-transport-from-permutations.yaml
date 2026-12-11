@@ -61,3 +61,14 @@ annotations:
     [[grp.free.reduced-words]].'
   packaging:
   - 'Direct: transport of structure along an injective map into a group of permutations.'
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: Both realise a group as permutations of a set, each element acting by multiplication on the
+    left, and recover an element from the permutation; here the permutations of the set of reduced words
+    are defined before the group is known to exist, and an element is recovered as the image of the empty
+    word.
+- relation: same-idea-as
+  target: grp.free.reduced-words.proof-van-der-waerden-action
+  reason: Both let each letter permute the set of reduced words; that proof reads off the uniqueness of
+    the reduced form, this one also carries the group axioms across from the group of permutations.

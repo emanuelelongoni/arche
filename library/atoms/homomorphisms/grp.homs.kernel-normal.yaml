@@ -15,3 +15,16 @@ source:
   first: 109
   last: 117
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.normal-subgroup
+  reason: The kernel of a homomorphism satisfies condition 2 of the definition, since φ(g k g^{-1}) =
+    φ(g)φ(g)^{-1} = e; Exercise 17 shows this and the converse.
+- relation: uses
+  target: grp.homs.fibres-of-homomorphism
+  reason: The fibre through a equals both a ker f and (ker f) a, so a ker f = (ker f) a for every a in
+    G, which is one of the descriptions of a normal subgroup.
+- relation: equivalent-to
+  target: grp.cosets.normal-subgroup
+  reason: 'The theorem adds one more description to the list of equivalent descriptions of a normal subgroup:
+    a subgroup of G is normal exactly when it is the kernel of a homomorphism defined on G.'

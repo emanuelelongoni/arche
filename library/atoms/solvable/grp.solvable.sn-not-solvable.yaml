@@ -10,3 +10,16 @@ source:
   first: 168
   last: 170
 references: []
+relations:
+- relation: uses
+  target: grp.solvable.solvable-simple-is-prime-order
+  reason: One proof that A_n is not solvable for n >= 5 is that A_n is simple and not of prime order,
+    so it is perfect and its derived series never reaches 1.
+- relation: uses
+  target: grp.solvable.an-perfect
+  reason: Proofs A and C of the theorem on S_n rest on the identity (a b c) = [(a b d), (a c e)] for five
+    distinct points, which is the content of the theorem that A_n is perfect.
+- relation: uses
+  target: grp.solvable.nonsolvable-section-criterion
+  reason: Proof B applies the criterion to the non-abelian simple subgroup A_n of S_n, with no use of
+    commutators.

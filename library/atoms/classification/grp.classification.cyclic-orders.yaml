@@ -16,3 +16,12 @@ source:
   last: 225
 references:
 - grp.sylow.order-pq
+relations:
+- relation: generalises
+  target: grp.classification.eg-order-15
+  reason: Order 15 is n = 3 x 5 with 3 not dividing 5 - 1, so gcd(15, phi(15)) = gcd(15, 8) = 1 and the
+    theorem gives the one group of order 15 at once.
+- relation: contrasts-with
+  target: grp.classification.false-squarefree-cyclic
+  reason: A squarefree order is not enough for every group to be cyclic; the theorem names the extra condition,
+    that no prime factor divides another prime factor minus 1.

@@ -16,3 +16,18 @@ source:
 references:
 - grp.order.complete-lattice
 - grp.order.false-sublattice-is-subposet-lattice
+relations:
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: An intersection of subgroups is a subgroup, so every set of subgroups has an infimum in Sub(G)
+    (G itself for the empty set), and statement 1 makes Sub(G) complete with the join of a family equal
+    to the subgroup its union generates.
+- relation: specialises
+  target: grp.order.intersection-structure
+  reason: The subgroups of G are a family of subsets of G containing G and closed under intersections
+    of non-empty subfamilies, so the general theorem makes them a complete lattice whose join is the smallest
+    member containing the union; that member is the generated subgroup.
+- relation: uses
+  target: grp.order.complete-lattice
+  reason: Proof A gets every join from the infima by statement 1 there, the join of a set of subgroups
+    being the meet of all subgroups that contain each of them.

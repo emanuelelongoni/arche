@@ -17,3 +17,13 @@ source:
   first: 92
   last: 102
 references: []
+relations:
+- relation: uses
+  target: grp.foundations.powers-in-a-monoid
+  reason: The proof that g^k = e exactly when the order n of g divides k writes k = qn + r and uses g^k
+    = (g^n)^q g^r; for k >= 0 this is laws 1 and 2 of the powers theorem here, and for negative k it needs
+    the laws of exponents for all integers (grp.foundations.laws-of-exponents, lesson 3).
+- relation: uses
+  target: grp.foundations.laws-of-exponents
+  reason: The criterion g^k = e iff |g| divides k writes k = qn + r and computes g^k = (g^n)^q g^r, which
+    uses a^m a^n = a^(m+n) and (a^m)^n = a^(mn) for integer exponents.

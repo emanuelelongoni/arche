@@ -51,3 +51,8 @@ annotations:
   - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.lagrange]], [[grp.cosets.quotient-group]], [[grp.homs.correspondence]].'
   packaging:
   - Strong induction on $|G|$, with a case split on whether $z \in N$.
+relations:
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: The proof needs a central element of order p in every non-trivial p-group, including the quotients
+    met in the induction.

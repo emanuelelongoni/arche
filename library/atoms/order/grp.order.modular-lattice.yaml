@@ -22,3 +22,13 @@ references:
 - grp.cosets.modular-identity-for-permuting-subgroups
 - grp.order.false-modular-means-permutable
 - grp.order.false-subgroup-lattice-modular
+relations:
+- relation: uses
+  target: grp.order.lattice-inequalities
+  reason: One inequality of the modular law, x join (y meet z) <= (x join y) meet z for x <= z, holds
+    in every lattice by statement 3, so to prove a lattice modular only the reverse inequality has to
+    be shown.
+- relation: uses
+  target: grp.cosets.dedekind-law
+  reason: In Proof A of statement 3 the modular law for permuting subgroups is Dedekind's law H(K ∩ L)
+    = HK ∩ L with each product read as a join.

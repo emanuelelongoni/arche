@@ -14,3 +14,12 @@ references:
 - grp.actions.cauchy
 - grp.cosets.false-converse-of-lagrange
 - grp.sylow.false-normal-subgroup-of-each-p-power-order
+relations:
+- relation: generalises
+  target: grp.actions.cauchy
+  reason: The case k = 1 is a subgroup of order p, and any of its non-identity elements has order p; by
+    Wielandt's count this gives Cauchy's theorem with no use of it (Exercise 14).
+- relation: contrasts-with
+  target: grp.cosets.false-converse-of-lagrange
+  reason: Every prime power dividing |G| is the order of a subgroup, but a divisor with two prime factors
+    need not be; A_4 has no subgroup of order 6.

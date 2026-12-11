@@ -13,3 +13,12 @@ source:
 references:
 - grp.solvable.false-maximal-subgroup-has-prime-index
 - grp.solvable.false-prime-power-indices-imply-solvable
+relations:
+- relation: uses
+  target: grp.solvable.maximal-subgroup-complements-minimal-normal
+  reason: Both proofs of the index theorem reach a minimal normal subgroup N not inside M and read off
+    [G:M] = |N| from the complement theorem.
+- relation: contrasts-with
+  target: grp.solvable.supersolvable-maximal-subgroups-prime-index
+  reason: Solvable gives prime power index and supersolvable gives prime index; S_4, with maximal subgroups
+    of index 4, is solvable and not supersolvable.

@@ -20,3 +20,18 @@ source:
   last: 138
 references:
 - grp.extensions.false-transfer-without-abelianising
+relations:
+- relation: uses
+  target: grp.actions.coset-action
+  reason: The index g(i) in g t_i = t_g(i) h_i is the action of g on the left cosets of H, and both the
+    independence of the transversal and the homomorphism property reindex a product along that permutation.
+- relation: same-idea-as
+  target: grp.extensions.factor-set
+  reason: Both choose one representative from each coset and record, by an element of a subgroup, how
+    far the representatives are from being closed under multiplication; both then show that changing the
+    representatives changes the record in a controlled way (by a coboundary there, by conjugation by a
+    diagonal matrix here).
+- relation: illuminates
+  target: grp.permutations.sign
+  reason: For n odd the sign of S_n is the transfer from S_n to the stabiliser of a point, followed by
+    the sign of S_(n-1) (Exercise 16); for n = 3 this is Case 2 of the pair.

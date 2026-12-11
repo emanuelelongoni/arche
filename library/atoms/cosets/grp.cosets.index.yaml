@@ -11,3 +11,12 @@ source:
   first: 110
   last: 114
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.left-right-bijection
+  reason: The index is defined as the number of left cosets, and the bijection gH -> H g^{-1} shows that
+    counting right cosets gives the same number.
+- relation: uses
+  target: grp.cosets.lagrange
+  reason: The index of a subgroup of a finite group is computed as |G| / |H|, which is statement 2 of
+    Lagrange's theorem.

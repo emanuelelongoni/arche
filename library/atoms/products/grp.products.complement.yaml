@@ -16,3 +16,12 @@ source:
   last: 170
 references:
 - grp.products.internal-semidirect-product
+relations:
+- relation: uses
+  target: grp.cosets.dedekind-intermediate
+  reason: If K is a complement of H in G and H ≤ L, then L ∩ K is a complement of H in L, by the intermediate
+    form of the law (Exercise 9).
+- relation: specialises
+  target: grp.extensions.extension
+  reason: G is an extension of G/N by N, and it is split exactly when the quotient map has a homomorphic
+    section, which by the theorem on sections is when N has a complement.

@@ -18,3 +18,12 @@ references:
 - grp.homs.false-aut-of-product
 - grp.products.aut-of-coprime-product
 - grp.products.false-automorphisms-preserve-factors
+relations:
+- relation: illuminates
+  target: grp.homs.false-aut-of-product
+  reason: It says exactly which automorphisms of G x H come from pairs, namely those keeping both factors,
+    so every automorphism that moves a factor is a witness to that false statement.
+- relation: same-idea-as
+  target: grp.products.aut-of-coprime-product
+  reason: For coprime orders both see G x 1 as the set of elements whose order divides |G|, which every
+    automorphism keeps.

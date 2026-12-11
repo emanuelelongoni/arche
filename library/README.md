@@ -9,7 +9,7 @@ Author mathematical content under `atoms/<cluster>/<id>.yaml`. The ID survives a
 - `requires` names a capability on a particular atom and gives the reason. Missing requirements are unassessed. A learner-facing consumer needs positive evidence for the complete prerequisite set before unlocking the corresponding material. The imported parent lesson's assumptions are historical evidence only.
 - `references` lists mentions. Author notes about a solution's methods and other uses live in `annotations`. Source notes sometimes explicitly **exclude** a theorem from the argument. Treating every citation in such a note as a prerequisite would invert its meaning.
 - `legacy_target` records a source proof marker whose exact conclusion still needs reconciliation. `source_proof_group` preserves candidate arguments from the same source discussion. Only `compares` asserts a curated comparison.
-- [Relations](relations.json) carry their direction, endpoints and reason. [Cluster records](clusters/) preserve the blueprint scope and the original coverage assignments. A blueprint ID may resolve to several atoms via the [crosswalk](migration/crosswalk.json).
+- An atom owns its outgoing `relations`. Each gives a relation type, target and reason. Two authors linking different source atoms can edit separate files. [Cluster records](clusters/) preserve the blueprint scope and the original coverage assignments. A blueprint ID may resolve to several atoms via the [crosswalk](migration/crosswalk.json).
 
 The [technique families](clusters/techniques.json) index moves in the seed registry. Follow `confusable-with` to compare neighbouring moves and `catalogue-instance` to find uses nominated by the author. A nominated instance can point to an entire theorem discussion. A technique attached to a proof step identifies the specific move in that argument. Unresolved catalogue entries are in the [technique link ledger](migration/pending-technique-links.json).
 
@@ -19,6 +19,8 @@ The [technique families](clusters/techniques.json) index moves in the seed regis
 2. The [transporter proof](atoms/actions/grp.actions.transporter-is-coset.proof-translate-back.yaml) identifies the move of undoing a known solution. Follow the same technique occurrence in the [conjugator proof](atoms/actions/grp.actions.conjugator-fibre.proof.yaml). Its residual subgroup is the centraliser of the starting element.
 3. The [natural permutation action](atoms/actions/grp.actions.natural-action-s3.yaml) supports distinct assertions of transitivity and failure of freeness. Its [counterexample to equal stabilisers along an orbit](atoms/actions/grp.actions.false-same-orbit-same-stabiliser.witness.yaml) identifies the same object.
 4. The [finite-domain image formula](atoms/homomorphisms/grp.homs.order-of-image-finite-domain.yaml) has a fibre-counting proof. The separate [finite-codomain assertion](atoms/homomorphisms/grp.homs.order-of-image-finite-codomain.yaml) uses Lagrange in the codomain. Changing which group is finite changes the applicable result.
+
+The [coset-space technique](atoms/techniques/tech.identify-image-with-coset-space.yaml) records an ordered argument inside a technique atom. Its steps identify fibres, translate fibre equality into coset equality, and establish a bijection. Both the orbit proof and the [direct conjugacy-class proof](atoms/actions/grp.actions.class-size-is-centraliser-index.proof-cosets-of-the-centraliser-directly.yaml) invoke the same technique with different subgroups.
 
 ## Verification and migration
 

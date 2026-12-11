@@ -73,3 +73,11 @@ annotations:
     (in Steps 1 and 4), [[grp.sylow.sylow-subgroup]] (both formulations, in Step 5).'
   packaging:
   - Induction on $n$ in Steps 1 and 2 and in the count of flags; then direct.
+relations:
+- relation: specialises
+  target: grp.linear.p-subgroups-fix-a-vector
+  reason: Step 1 of the proof shows that every p-subgroup of GL_n(F_q) fixes a non-zero vector and a complete
+    flag, and with Steps 3 and 4 (the flag is gF_0, and a p-subgroup of gBg^-1 lies in gUg^-1) that it
+    is conjugate into U; that statement says the same for a finite p-subgroup of GL_n(F) over any field
+    F of characteristic p, so these steps are its case F = F_q, with the fixed vector found by the same
+    fixed-point congruence.

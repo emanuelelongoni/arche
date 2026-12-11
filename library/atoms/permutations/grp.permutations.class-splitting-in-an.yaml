@@ -16,3 +16,20 @@ source:
   first: 165
   last: 174
 references: []
+relations:
+- relation: specialises
+  target: grp.actions.class-in-normal-subgroup-of-prime-index
+  reason: For A_n in S_n (index 2) the theorem says a class of S_n inside A_n splits exactly when no odd
+    permutation commutes with its elements; Exercise 4 carries this out in S_5.
+- relation: uses
+  target: grp.permutations.centraliser-of-permutation
+  reason: For n >= 2, a class of S_n inside A_n splits exactly when the centraliser in S_n contains no
+    odd permutation, which is read off from the generators R and W of the centraliser.
+- relation: uses
+  target: grp.permutations.centraliser-distinct-cycle-lengths
+  reason: When the parts of the cycle type are odd and pairwise distinct, the centraliser consists of
+    products of powers of the cycles, all even, so the class splits.
+- relation: contrasts-with
+  target: grp.permutations.conjugacy-is-cycle-type
+  reason: In S_n the cycle type decides conjugacy; in A_n it does not, exactly for the types whose parts
+    are odd and pairwise distinct.

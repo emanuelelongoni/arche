@@ -41,3 +41,9 @@ requires:
 - atom: grp.foundations.invertible-element
   capability: read
   reason: Each element must have a two-sided inverse.
+relations:
+- relation: specialises
+  target: grp.foundations.monoid
+  reason: In its third formulation a group is a monoid in which every element is invertible, so every
+    statement proved here for monoids (one neutral element, generalised associativity, the laws of powers,
+    one inverse per element, inverse of a product) holds in every group.

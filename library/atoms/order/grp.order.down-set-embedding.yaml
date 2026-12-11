@@ -12,3 +12,13 @@ source:
   last: 243
 references:
 - grp.order.interval-and-down-set
+relations:
+- relation: uses
+  target: grp.order.interval-and-down-set
+  reason: The embedding sends each element to its principal down-set, defined here, and Proof B of the
+    statement on preorders already uses the same map.
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: Cayley's theorem realises every group as a group of permutations by letting it act on itself;
+    the down-set embedding realises every poset as a family of sets ordered by inclusion by sending each
+    element to the set of elements below it.

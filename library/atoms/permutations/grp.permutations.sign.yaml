@@ -19,3 +19,16 @@ source:
 references:
 - grp.permutations.even-and-odd
 - grp.permutations.parity-reduces-to-the-identity
+relations:
+- relation: uses
+  target: grp.permutations.transposition-merges-or-splits
+  reason: The proof of the sign by counting cycles uses that multiplying by a transposition changes the
+    number of cycles by exactly one.
+- relation: uses
+  target: grp.permutations.adjacent-length-is-inversions
+  reason: The proof of the sign by inversions uses the lemma proved here that an adjacent transposition
+    changes the number of inversions by exactly one.
+- relation: illuminates
+  target: grp.permutations.subgroup-half-even
+  reason: Restricting sgn to a subgroup H gives a homomorphism onto {1, -1} or onto {1}; Exercise 12 proves
+    the theorem this way and by a bijection.

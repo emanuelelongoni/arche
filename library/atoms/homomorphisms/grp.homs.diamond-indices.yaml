@@ -19,3 +19,12 @@ source:
   last: 181
 references:
 - grp.cosets.product-formula
+relations:
+- relation: generalises
+  target: grp.cosets.product-formula
+  reason: Part 2 of diamond-indices, for finite H and K, is the product formula |HK| = |H||K| / |H cap
+    K|; part 1 holds for any two subgroups, finite or not.
+- relation: contrasts-with
+  target: grp.homs.second-isomorphism
+  reason: The indices match on both pairs of opposite sides of the diamond, but a quotient group exists,
+    and an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3.

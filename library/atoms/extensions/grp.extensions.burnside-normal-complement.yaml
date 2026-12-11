@@ -19,3 +19,30 @@ references:
 - grp.extensions.false-abelian-sylow-suffices
 - grp.extensions.false-self-normalising-sylow-suffices
 - grp.extensions.false-subgroup-not-sylow
+relations:
+- relation: uses
+  target: grp.extensions.transfer-cycle-formula
+  reason: The transfer from G to a Sylow subgroup P that is central in its normaliser is computed on P
+    by the cycle formula and turns out to be a power map, which is onto.
+- relation: uses
+  target: grp.extensions.transfer
+  reason: The normal p-complement is the kernel of the transfer from G to P, and both proofs show that
+    this transfer maps P onto itself.
+- relation: uses
+  target: grp.extensions.burnside-fusion
+  reason: Both proofs move each factor of the cycle formula back to a power of x by an element of N_G(P),
+    which the fusion lemma supplies.
+- relation: uses
+  target: grp.extensions.focal-subgroup
+  reason: Proof B reads the theorem off the focal subgroup theorem, once the hypothesis has made the focal
+    subgroup trivial.
+- relation: same-idea-as
+  target: grp.extensions.central-coprime-is-direct
+  reason: In both a subgroup of order prime to its index is shown to be a direct or semidirect factor
+    by a transfer that restricts to a power map on that subgroup, with exponent prime to its order; Burnside's
+    theorem needs centrality only in the normaliser, at the price of a fusion argument.
+- relation: contrasts-with
+  target: grp.extensions.schur-zassenhaus-abelian-kernel
+  reason: Schur-Zassenhaus, here for an abelian kernel, finds a complement to a normal subgroup of coprime
+    index; Burnside's theorem finds a normal complement to a Sylow subgroup, which need not be normal
+    itself.

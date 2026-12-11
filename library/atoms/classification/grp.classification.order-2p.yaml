@@ -15,3 +15,20 @@ references:
 - grp.classification.eg-affine-model
 - grp.sylow.counting
 - grp.sylow.order-pq
+relations:
+- relation: specialises
+  target: grp.sylow.order-pq
+  reason: Order 2p is order pq with the smaller prime equal to 2. Since 2 divides q - 1 for every odd
+    prime q, the non-abelian case always occurs, and its only non-trivial twist, -1, makes it dihedral.
+- relation: specialises
+  target: grp.classification.twice-odd-with-cyclic-half
+  reason: For m = p prime every group of order p is cyclic and t^2 = 1 modulo p has the two solutions
+    1 and -1, which give C_2p and D_p.
+- relation: specialises
+  target: grp.sylow.order-pq
+  reason: Order 2q is the case p = 2, where the only residue of order 2 modulo q is -1 and the non-abelian
+    group is the dihedral group; the lesson writes this out as a proof of the statement.
+- relation: uses
+  target: grp.zoo.dn-presentation-rotation-reflection
+  reason: A non-cyclic group of order 2p is shown to have generators r, s with r^p = s^2 = e and s r s
+    = r^-1, and the characterisation theorem then names it; Exercise 15 does this.

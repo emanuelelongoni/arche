@@ -17,3 +17,20 @@ source:
   first: 156
   last: 166
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.conjugation-preserves-structure
+  reason: The theorem shows that each map x ↦ g x g^{-1} is an automorphism and that conjugating by g
+    and then by h is conjugating by hg, so g ↦ (x ↦ g x g^{-1}) is a homomorphism from G to Aut(G).
+- relation: illuminates
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: g Z(G) -> (x -> g x g^{-1}) identifies G/Z(G) with the group of inner automorphisms, so the
+    theorem says that a group whose inner automorphisms form a cyclic group is abelian (Exercise 9).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Sending g to conjugation by g is a homomorphism from G to Aut(G) with kernel Z(G) and image
+    Inn(G).
+- relation: uses
+  target: grp.homs.first-isomorphism
+  reason: Proof A applies the first isomorphism theorem to the homomorphism g -> c_g from G onto Inn(G),
+    whose kernel is Z(G).

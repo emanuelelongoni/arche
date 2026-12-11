@@ -62,13 +62,9 @@ def check(emit_lean_checks=False):
                 raise ValueError(f"{key}: invalid technique occurrence")
             preceding.add(step["id"])
 
-    relation_types = {"uses", "specialises", "generalises", "equivalent-to", "contrasts-with",
-                      "same-idea-as", "illuminates", "implies-in-context",
-                      "confusable-with", "catalogue-instance", "example-of", "non-example-of"}
     technique_edges = set()
-    for relation in read_json(LIB / "relations.json"):
-        if relation["relation"] not in relation_types:
-            raise ValueError(f"Unknown relation type {relation}")
+    relations = (dict(edge, source=key) for key, atom in catalog.items() for edge in atom.get("relations", []))
+    for relation in relations:
         if not relation["reason"] or any(relation[side] not in catalog for side in ("source", "target")):
             raise ValueError(f"Unresolved relation {relation}")
         if relation["relation"] in {"example-of", "non-example-of"}:

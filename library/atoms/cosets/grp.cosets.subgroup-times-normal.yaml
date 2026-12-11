@@ -21,3 +21,12 @@ references:
 - grp.cosets.false-normal-product-has-normal-factor
 - grp.cosets.normal-intersection-and-product
 - grp.cosets.product-formula
+relations:
+- relation: uses
+  target: grp.cosets.product-is-subgroup
+  reason: For N normal and H any subgroup, hN = Nh for every h gives HN = NH, and the theorem then makes
+    HN a subgroup.
+- relation: illuminates
+  target: grp.homs.second-isomorphism
+  reason: The three facts HN is a subgroup, N is normal in HN, and H ∩ N is normal in H are exactly what
+    is needed to state that HN/N is isomorphic to H/(H ∩ N); Exercise 9 counts both sides.

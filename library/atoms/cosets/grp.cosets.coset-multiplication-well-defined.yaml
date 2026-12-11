@@ -13,3 +13,18 @@ source:
   first: 168
   last: 174
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.move-past-normal
+  reason: Changing the representatives of two cosets of N changes their product only by an element of
+    N, because an element of N can be moved past b at the cost of conjugating it by b^{-1}; the proof
+    of condition 7 here makes the same step.
+- relation: equivalent-to
+  target: grp.cosets.normal-subgroup
+  reason: The theorem says that the rule (aH)(bH) = abH is well defined exactly when H satisfies condition
+    2 of the definition of a normal subgroup; condition 7 there is the same property phrased with set
+    products.
+- relation: specialises
+  target: grp.order.well-defined-operation
+  reason: Multiplication of the cosets of a normal subgroup N is the operation induced on the quotient
+    set by 'x^{-1} y lies in N', whose compatibility on each side is checked with gN = Ng.

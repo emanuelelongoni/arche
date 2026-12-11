@@ -13,3 +13,13 @@ source:
   last: 167
 references:
 - grp.extensions.split-extension
+relations:
+- relation: uses
+  target: grp.extensions.split-iff-complement
+  reason: For an abelian kernel, a section is homomorphic exactly when its factor set is zero, and the
+    class of the factor set is zero exactly when some section is homomorphic, which by split-iff-complement
+    means a complement exists.
+- relation: specialises
+  target: grp.extensions.factor-set
+  reason: The split extensions with a given action form the single class 0 of the bijection between equivalence
+    classes and H^2(Q, A).

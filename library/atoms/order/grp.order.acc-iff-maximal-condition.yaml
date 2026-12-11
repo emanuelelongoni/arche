@@ -11,3 +11,15 @@ source:
   first: 156
   last: 160
 references: []
+relations:
+- relation: generalises
+  target: grp.order.finite-poset-has-maximal
+  reason: Proof A of the finite statement uses finiteness only to stop the climb, so in any poset with
+    no infinite strictly increasing sequence the same climb gives a maximal element above every element,
+    given the axiom of dependent choice, which turns a climb that never stops into an infinite strictly
+    increasing sequence; a finite poset has no such sequence.
+- relation: generalises
+  target: grp.order.finite-poset-has-maximal
+  reason: A finite poset has no infinite strictly ascending sequence, since the terms of such a sequence
+    are distinct; so the maximal condition, which the theorem derives from the ascending chain condition,
+    contains the statement that a finite non-empty poset has a maximal element.

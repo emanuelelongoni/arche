@@ -10,3 +10,12 @@ source:
   first: 212
   last: 214
 references: []
+relations:
+- relation: illuminates
+  target: grp.order.modular-chain-lengths
+  reason: Because A_4 has no subgroup of order 6, {e} < <(1 2 3)> < A_4 is a maximal chain of length 2
+    beside {e} < <(1 2)(3 4)> < V < A_4 of length 3, so Sub(A_4) is not modular.
+- relation: contrasts-with
+  target: grp.actions.cauchy
+  reason: Every prime divisor of the order of a finite group is the order of an element, and so of a subgroup;
+    the composite divisor 6 of 12 is not the order of any subgroup of A_4.

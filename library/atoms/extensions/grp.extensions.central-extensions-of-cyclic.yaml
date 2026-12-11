@@ -17,3 +17,11 @@ source:
   last: 159
 references:
 - grp.extensions.free-quotient-splits
+relations:
+- relation: specialises
+  target: grp.extensions.h2-of-cyclic
+  reason: For the trivial action A^Q = A and the norm is multiplication by n, so A^Q / N(A) becomes A/nA.
+- relation: generalises
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: Item 2 says that G is abelian when G/K is cyclic for some central K; the theorem there is the
+    case K = Z(G).

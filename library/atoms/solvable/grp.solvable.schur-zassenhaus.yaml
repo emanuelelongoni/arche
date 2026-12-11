@@ -11,3 +11,22 @@ source:
   first: 188
   last: 192
 references: []
+relations:
+- relation: generalises
+  target: grp.products.complement
+  reason: It supplies a complement, unique up to conjugacy, whenever the order and the index of the normal
+    subgroup are coprime; Exercise 15 is the case of a cyclic quotient.
+- relation: uses
+  target: grp.solvable.schur-zassenhaus-abelian-case
+  reason: The existence proof reduces to an abelian normal Hall subgroup Z(P) of a smaller group K, where
+    the abelian case supplies the complement.
+- relation: uses
+  target: grp.sylow.frattini-argument
+  reason: When a Sylow subgroup P of N is not normal in G, the factorisation G = N N_G(P) gives the smaller
+    group N_G(P) in which to induct.
+- relation: contrasts-with
+  target: grp.extensions.burnside-normal-complement
+  reason: Schur–Zassenhaus complements a normal Hall subgroup, and the complement need not be normal;
+    Burnside's theorem gives a Sylow subgroup, a Hall subgroup that need not be normal, a complement that
+    is normal, under a hypothesis on its normaliser. The false statement on normal complements, with a
+    Sylow 3-subgroup of S_4, shows that some hypothesis is needed.

@@ -14,3 +14,26 @@ source:
   first: 123
   last: 130
 references: []
+relations:
+- relation: uses
+  target: grp.actions.orbit-equation
+  reason: When a p-group acts, every index in the second sum of the orbit equation is a positive power
+    of p, so reducing the equation modulo p gives the congruence.
+- relation: uses
+  target: grp.actions.cosets-fixed-by-a-subgroup
+  reason: When a subgroup H of p-power order acts on its own left cosets, the congruence counts the fixed
+    cosets, and by part 2 of the proposition these are the cosets of H in N_G(H); that gives [N_G(H):H]
+    congruent to [G:H] modulo p.
+- relation: uses
+  target: grp.actions.orbit-equation
+  reason: Proof A writes |X| as the number of fixed points plus the sizes of the non-trivial orbits and
+    shows that p divides each of those sizes.
+- relation: specialises
+  target: grp.actions.fixed-points-divisibility
+  reason: For a group of order p^n every orbit with more than one point has size a positive power of p,
+    so the congruence is the divisibility statement with k = p.
+- relation: contrasts-with
+  target: grp.actions.orbit-counting
+  reason: Orbit counting gives the exact number of orbits of any finite group from the fixed points of
+    each element; the congruence gives only the number of points fixed by the whole group, only modulo
+    p, and only for a group of prime power order.

@@ -16,3 +16,17 @@ source:
   last: 207
 references:
 - grp.products.false-aut-of-product
+relations:
+- relation: specialises
+  target: grp.products.goursat
+  reason: In Goursat's description of a subgroup by an isomorphism A/A_0 -> B/B_0, the order of A/A_0
+    divides |G| and that of B/B_0 divides |H|; when these are coprime both quotients are trivial and the
+    subgroup is A x B, which is part 2 of Theorem 9.
+- relation: specialises
+  target: grp.products.aut-of-product-factorwise
+  reason: That theorem identifies Aut(G) x Aut(H) with the automorphisms preserving G x 1 and 1 x H; part
+    1 of Theorem 9 shows that every automorphism does so when the orders are coprime.
+- relation: specialises
+  target: grp.products.goursat
+  reason: Part 2 of that theorem (for coprime orders every subgroup is A x B) is the case of Goursat's
+    lemma in which |A/A_0| divides both |G| and |H| and so is 1; Exercise 6(c) derives it this way.

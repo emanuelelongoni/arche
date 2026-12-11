@@ -21,3 +21,26 @@ references:
 - grp.abelian.false-cyclic-decomposition-unique
 - grp.abelian.false-cyclic-decomposition-unique-as-subgroups
 - grp.abelian.primary-decomposition-unique
+relations:
+- relation: uses
+  target: grp.abelian.primary-decomposition
+  reason: The structure theorem is reduced to abelian p-groups by the primary decomposition; the cyclic
+    factors of prime power order for p are found inside A_p.
+- relation: uses
+  target: grp.abelian.p-group-product-of-cyclics
+  reason: The existence half of the structure theorem is part 2 of the theorem here, obtained from the
+    primary decomposition and part 1 applied to each primary component.
+- relation: uses
+  target: grp.abelian.primary-decomposition
+  reason: The proof of the structure theorem finds the cyclic factors of p-power order inside the primary
+    component G_p, and shows that in any decomposition those factors generate G_p, by the uniqueness of
+    the primary decomposition.
+- relation: uses
+  target: grp.abelian.p-group-product-of-cyclics
+  reason: Existence in the structure theorem is existence for each primary component, which is the theorem
+    of the lesson on abelian p-groups.
+- relation: illuminates
+  target: grp.classification.classification-problem
+  reason: The structure theorem solves the classification problem for finite abelian groups. Its existence
+    part gives the list, products of cyclic groups of prime power order, and its uniqueness part gives
+    the complete invariant, the multiset of those prime powers.

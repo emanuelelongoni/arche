@@ -19,3 +19,13 @@ requires:
 - atom: grp.foundations.group
   capability: read
   reason: The operation on the subset is inherited from the ambient group.
+relations:
+- relation: specialises
+  target: grp.foundations.closed-subset
+  reason: A subgroup is a subset closed under the product, under inversion and under the nullary operation
+    e; the group laws pass to it because each is an equation required for all elements, which is the claim
+    proved for closed subsets here.
+- relation: uses
+  target: grp.foundations.group
+  reason: The subgroup test asks for closure under the three operations of formulation (b) of the definition,
+    the binary operation, the identity and inversion.

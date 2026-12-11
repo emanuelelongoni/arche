@@ -24,3 +24,15 @@ references:
 - grp.products.affine-group
 - grp.products.affine-group-classes
 - grp.products.false-affine-fixed-point-over-rings
+relations:
+- relation: generalises
+  target: grp.products.eg-affine-maps-of-z4
+  reason: The maps x -> ax + b of Z/n with a a unit form the holomorph of C_n.
+- relation: generalises
+  target: grp.products.affine-group
+  reason: For n prime the maps x -> ax + b of Z/n are the affine group of the field F_p; for composite
+    n the ring Z/n is not a field and the holomorph is the correct generalisation.
+- relation: illuminates
+  target: grp.zoo.f20
+  reason: The Frobenius group of order 20 is the holomorph of C_5, and it is the normaliser of a 5-cycle
+    in S_5.

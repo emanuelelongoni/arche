@@ -19,3 +19,20 @@ references:
 - grp.series.operator-group
 - grp.series.special-cases-of-operators
 - grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
+relations:
+- relation: uses
+  target: grp.series.minimal-normal-subgroups-commute
+  reason: Proof A enlarges a direct product of conjugates of S by a conjugate that is not inside it; the
+    alternative "inside, or meeting only in e" is part 1 of that theorem, applied in the group N.
+- relation: specialises
+  target: grp.series.characteristically-simple-group
+  reason: A minimal normal subgroup is characteristically simple, so part 1 of the structure theorem is
+    the theorem on finite characteristically simple groups applied to N (Proof B).
+- relation: specialises
+  target: grp.series.operator-group
+  reason: A minimal normal subgroup of G is a normal subgroup that is simple as a G-group under conjugation;
+    a characteristically simple group is one that is simple as an Aut(G)-group.
+- relation: contrasts-with
+  target: grp.homs.maximal-normal-subgroup
+  reason: G/M is simple for a maximal normal subgroup M, but a minimal normal subgroup N need not be simple;
+    it is a product of copies of one simple group.

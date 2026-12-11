@@ -11,3 +11,11 @@ source:
   first: 137
   last: 141
 references: []
+relations:
+- relation: uses
+  target: grp.cosets.quotient-by-centre-cyclic
+  reason: Proof A rules out index p because a group of prime order is cyclic.
+- relation: generalises
+  target: grp.pgroups.order-p-squared
+  reason: If a group of order p^2 were non-abelian its centre would have index at least p^2, so it would
+    be trivial, against grp.pgroups.centre-nontrivial.

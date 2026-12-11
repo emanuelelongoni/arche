@@ -11,3 +11,14 @@ source:
   first: 136
   last: 140
 references: []
+relations:
+- relation: generalises
+  target: grp.cosets.factorisation-criterion
+  reason: 'For a finite group, [G : H ∩ K] = [G:H][G:K] says |G| / |H ∩ K| = |G|^2 / (|H||K|), that is
+    |H||K| = |G||H ∩ K|, so the equality criterion becomes the factorisation criterion; the equality criterion
+    needs only finite indices.'
+- relation: same-idea-as
+  target: grp.products.crt
+  reason: In Z with H = mZ and K = nZ the map g(H ∩ K) ↦ (gH, gK) is the map from Z/lcm(m,n) to Z/m ×
+    Z/n, and the equality criterion says it is onto exactly when mZ + nZ = Z, that is when gcd(m, n) =
+    1.

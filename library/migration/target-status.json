@@ -1,17 +1,23 @@
 {
   "grp.permutations.an-simple": {
-    "state": "planned",
-    "incoming_atoms": 46,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.permutations",
     "description": "grp.permutations.an-simple",
-    "plan": "migration/source/groups/classification/plan.yaml"
+    "plan": "migration/source/groups/classification/plan.yaml",
+    "successors": [
+      "grp.permutations.an-simple"
+    ]
   },
   "grp.permutations.normal-subgroups-of-sn": {
-    "state": "planned",
-    "incoming_atoms": 40,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.permutations",
     "description": "grp.permutations.normal-subgroups-of-sn",
-    "plan": "migration/source/groups/zoo/plan.yaml"
+    "plan": "migration/source/groups/zoo/plan.yaml",
+    "successors": [
+      "grp.permutations.normal-subgroups-of-sn"
+    ]
   },
   "grp.permutations.finitary-alternating-group-simple": {
     "state": "planned",
@@ -1583,14 +1589,21 @@
     "document": "migration/lessons/groups/permutations/02-order-and-cycle-type.json"
   },
   "grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an": {
-    "state": "source-reference-only",
-    "incoming_atoms": 1
+    "state": "resolved",
+    "incoming_atoms": 0,
+    "successors": [
+      "grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an"
+    ]
   },
   "grp.permutations.false-a4-is-simple": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "A_n is simple for every n >= 4"
+    "description": "A_n is simple for every n >= 4",
+    "successors": [
+      "grp.permutations.false-a4-is-simple",
+      "grp.permutations.false-a4-is-simple.witness"
+    ]
   },
   "grp.permutations.subgroups-of-a5": {
     "state": "planned",

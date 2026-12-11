@@ -1,0 +1,47 @@
+id: grp.permutations.normal-subgroups-of-sn
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the normal subgroups of $S_n$ for $n \ge 5$).** Let $n \ge 5$. The normal subgroups of $S_n$ are exactly
+
+  $$\lbrace e \rbrace , \qquad A_n , \qquad S_n .$$
+
+  These three are different, and they form a chain $\lbrace e \rbrace < A_n < S_n$.
+
+  *The range.* The hypothesis $n \ge 5$ is used through the simplicity of $A_n$ ([[grp.permutations.an-simple]]). For $n = 4$ the list is incomplete: $S_4$ has the further normal subgroup $V$ of order $4$ ([[grp.permutations.normal-subgroups-of-s4]], [[grp.permutations.false-normal-subgroups-of-sn-for-all-n]]).
+
+  *Consequences.* For $n \ge 5$ the chain $\lbrace e \rbrace < A_n < S_n$ cannot be refined by normal subgroups of $S_n$, and $A_n$ is the only maximal normal subgroup of $S_n$. With the simplicity of $A_n$ this gives the one composition series $S_n > A_n > 1$ ([[grp.series.composition-series-of-sn-and-an-for-n-at-least-five]]). The kernel of a homomorphism out of $S_n$ is one of the three subgroups, so its image has order $n!$, $2$ or $1$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 570
+  last: 570
+references:
+- grp.permutations.an-simple
+- grp.permutations.false-normal-subgroups-of-sn-for-all-n
+- grp.permutations.normal-subgroups-of-s4
+- grp.series.composition-series-of-sn-and-an-for-n-at-least-five
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Identifies the group S_n whose normal subgroups are listed.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Identifies the middle subgroup A_n of the list.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement classifies the normal subgroups.
+relations:
+- relation: implies-in-context
+  target: grp.series.composition-series-of-sn-and-an-for-n-at-least-five
+  reason: The second term of a composition series of S_n is a maximal normal subgroup, which by the list
+    is A_n; the simplicity of A_n then forces the series S_n > A_n > 1.
+- relation: contrasts-with
+  target: grp.permutations.normal-subgroups-of-s4
+  reason: In degree four the alternating group is not simple, and its normal subgroup V is also normal
+    in S_4, so the list has four members; from degree five on it has three.
+lean:
+  path: lean/Arche/Lessons/Permutations/SymmetricNormal.lean
+  declaration: Arche.Lessons.Permutations.SymmetricNormal.normalSubgroupsFromFive
+  scope: Checks the classification for every n at least five. The same module checks strict inclusions
+    and image orders.

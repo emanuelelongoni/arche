@@ -20,7 +20,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.cosets.index-two-parity
+proves: grp.cosets.index-two-binary-parity
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.quotient-group
@@ -29,3 +30,10 @@ annotations:
   - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Gives a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Multiplies the two cosets to read the parity table.

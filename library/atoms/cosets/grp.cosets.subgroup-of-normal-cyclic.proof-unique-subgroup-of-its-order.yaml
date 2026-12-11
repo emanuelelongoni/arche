@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.foundations.subgroups-of-cyclic
   citation: '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.subgroup-of-normal-cyclic
+proves: grp.cosets.subgroup-of-normal-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.conjugate-subgroup
 - grp.cosets.normal-subgroup
@@ -35,3 +36,10 @@ annotations:
   - '[[grp.cosets.conjugate-subgroup]], [[grp.foundations.subgroups-of-cyclic]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct, by cases on the order of $C$.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Gives uniqueness by size in finite C and by index in infinite cyclic C.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Preserves subgroup size and index inside C under the induced conjugation automorphism.

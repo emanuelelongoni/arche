@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.cosets.product-is-subgroup
   citation: '[[grp.cosets.move-past-normal]], [[grp.cosets.product-is-subgroup]], [[grp.cosets.normality-is-relative]],
     [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.subgroup-times-normal
+proves: grp.cosets.subgroup-times-normal
+scope_review: reconciled
 references:
 - grp.cosets.move-past-normal
 - grp.cosets.normal-intersection-and-product
@@ -48,3 +49,13 @@ annotations:
     [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.move-past-normal
+  capability: apply
+  reason: Moves an N-factor through any H-factor.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Permutability identifies the product as a subgroup and join.
+- atom: grp.cosets.normality-is-relative
+  capability: apply
+  reason: Restricts normality to the intermediate product subgroup.

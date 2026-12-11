@@ -17,7 +17,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
-legacy_target: grp.cosets.index-two-contains-squares
+proves: grp.cosets.index-two-contains-squares
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.quotient-group
@@ -26,3 +27,10 @@ annotations:
   - '[[grp.cosets.index-two-normal]], [[grp.cosets.quotient-group]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Permits the quotient construction.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The abelian quotient of order two kills squares and commutators.

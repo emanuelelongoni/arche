@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
-legacy_target: grp.cosets.normality-on-generators
+proves: grp.cosets.normality-two-sided-generator-test
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.cosets.normal-subgroup
@@ -39,3 +40,10 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Induction on the length of a word in the generators of $G$.
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Writes each conjugator as a finite word in the generators and their inverses.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Composes the conjugation operations along the word.

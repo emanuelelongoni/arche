@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.cosets.index-two-normal]] (part 1, through the first paragraph of Proof A), [[grp.cosets.coset-equality]],
     [[grp.homs.homomorphism]].'
-legacy_target: grp.cosets.index-two-parity
+proves: grp.cosets.index-two-parity
+scope_review: reconciled
 references:
 - grp.cosets.coset-equality
 - grp.cosets.index-two-normal
@@ -42,3 +43,10 @@ annotations:
     [[grp.homs.homomorphism]].'
   packaging:
   - Direct, with a case split in part 2 and induction on the number of factors in part 3.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Identifies the left and right outside cosets.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Interprets the multiplicative sign and its kernel.

@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.cosets.index-two-contains-squares
+proves: grp.cosets.index-two-contains-squares
+scope_review: reconciled
 references:
 - grp.cosets.power-lands-in-finite-index
 - grp.foundations.order-of-element
@@ -34,3 +35,10 @@ annotations:
   - '[[grp.cosets.power-lands-in-finite-index]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.power-lands-in-finite-index
+  capability: apply
+  reason: The factorial bound at index two puts every square in H.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: An element of odd order is a power of its square.

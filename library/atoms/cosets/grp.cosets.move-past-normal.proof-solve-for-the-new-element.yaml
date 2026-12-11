@@ -16,7 +16,8 @@ cited_uses:
 - atom: grp.cosets.normal-subgroup
   citation: Condition 2 of [[grp.cosets.normal-subgroup]] (and only it, so there is no circularity in
     using this proposition in the proof of $3 \Rightarrow 7$).
-legacy_target: grp.cosets.move-past-normal
+proves: grp.cosets.move-past-normal
+scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 annotations:
@@ -25,3 +26,7 @@ annotations:
     proposition in the proof of $3 \Rightarrow 7$).
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Keeps the conjugated factor inside the subgroup.

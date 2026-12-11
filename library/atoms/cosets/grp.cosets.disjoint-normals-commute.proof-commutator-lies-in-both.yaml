@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.cosets.normal-subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
 - atom: grp.foundations.intersection-of-subgroups
   citation: '[[grp.cosets.normal-subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.disjoint-normals-commute
+proves: grp.cosets.disjoint-normals-commute
+scope_review: reconciled
 references:
 - grp.cosets.false-disjoint-subgroups-commute
 - grp.cosets.lagrange
@@ -37,3 +38,10 @@ annotations:
   - '[[grp.cosets.normal-subgroup]], [[grp.foundations.intersection-of-subgroups]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conjugating in each direction puts the commutator in both subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For finite coprime orders the intersection has order one.

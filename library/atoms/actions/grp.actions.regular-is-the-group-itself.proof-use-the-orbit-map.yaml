@@ -1,0 +1,18 @@
+id: grp.actions.regular-is-the-group-itself.proof-use-the-orbit-map
+kind: proof
+cluster: actions
+status: draft
+body: Transitivity gives surjectivity of the orbit map. Equality gx=hx implies that h⁻¹g fixes x, whence
+  h⁻¹g is the identity by freeness. Finally (ag)x = a(gx), which proves equivariance.
+source:
+  path: migration/source/blueprint/grp.actions.yaml
+references: []
+requires:
+- atom: grp.actions.regular-criteria
+  reason: For a regular action the orbit map is bijective.
+  capability: apply
+- atom: grp.actions.action
+  reason: The action law identifies left multiplication with the action after evaluation.
+  capability: apply
+proves: grp.actions.regular-is-the-group-itself
+scope_review: reconciled

@@ -1,0 +1,15 @@
+id: grp.cosets.centraliser-normal-in-normaliser
+kind: statement
+cluster: cosets
+status: draft
+body: For every subgroup H of G, its centraliser C_G(H) is normal in its normaliser N_G(H).
+source:
+  path: migration/source/groups/cosets/plan.yaml
+references: []
+requires:
+- atom: grp.cosets.normaliser
+  reason: The normaliser preserves H under conjugation.
+  capability: read
+- atom: grp.cosets.centraliser
+  reason: Centralising H means commuting with every element of H.
+  capability: read

@@ -1,0 +1,24 @@
+id: grp.extensions.burnside-deduction-from-prime-power-classes
+kind: statement
+cluster: extensions
+status: draft
+body: '**Proposition (reduction of Burnside’s two-prime theorem).** Suppose every finite group with a conjugacy
+  class of size $r^k$ for a prime $r$ and an integer $k\ge 1$ fails to be simple. Then for primes $p,q$ and
+  integers $a,b\ge 0$, every finite group of order $p^aq^b$ is solvable.'
+source:
+  path: lessons/groups/extensions/11-characters.md
+  first: 574
+  last: 580
+references:
+- grp.extensions.prime-power-class
+relations:
+- relation: specialises
+  target: grp.solvable.burnside-paqb
+  reason: States the solvability conclusion under the explicit class-size hypothesis used in the reduction.
+requires:
+- atom: grp.extensions.prime-power-class
+  capability: interpret
+  reason: Read the assertion about a nontrivial prime-power conjugacy class that is the hypothesis of the implication.
+- atom: grp.solvable.solvable-group
+  capability: interpret
+  reason: Read solvability for all finite groups of the two-prime orders in the conclusion.

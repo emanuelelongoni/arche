@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.free.free-group]], [[grp.extensions.split-iff-complement]].'
 - atom: grp.free.free-group
   citation: '[[grp.free.free-group]], [[grp.extensions.split-iff-complement]].'
-legacy_target: grp.extensions.free-quotient-splits
+proves: grp.extensions.free-quotient-splits
+scope_review: reconciled
 references:
 - grp.extensions.split-iff-complement
 - grp.free.free-group
@@ -35,3 +36,11 @@ annotations:
   - '[[grp.free.free-group]], [[grp.extensions.split-iff-complement]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.free-group
+  capability: apply
+  reason: Extend arbitrary lifts of the free generators to a homomorphism and use uniqueness to show it is
+    a section.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Identify the image of the section as a complement and the extension as a standard semidirect product.

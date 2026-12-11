@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.extensions.split-iff-class-zero
   citation: '[[grp.extensions.h2-of-cyclic]], [[grp.extensions.factor-set]], [[grp.extensions.split-iff-class-zero]],
     [[grp.extensions.split-central-is-direct]].'
-legacy_target: grp.extensions.central-extensions-of-cyclic
+proves: grp.extensions.central-extensions-of-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.quotient-by-centre-cyclic
 - grp.extensions.central-extension
@@ -53,3 +54,22 @@ annotations:
     [[grp.extensions.split-central-is-direct]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.central-extension
+  capability: apply
+  reason: Use centrality of the kernel for commutative coordinates and the trivial quotient action.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: Identify the class with the lift invariant and simplify the norm to multiplication by n.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: Turn the description of cohomology into a classification of extensions with trivial action.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Identify the middle group with the quotient by the cyclic relation between the lift and the kernel.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: Translate the lift invariant lying in nA into splitting.
+- atom: grp.extensions.split-central-is-direct
+  capability: apply
+  reason: Identify a split central middle group with the direct product.

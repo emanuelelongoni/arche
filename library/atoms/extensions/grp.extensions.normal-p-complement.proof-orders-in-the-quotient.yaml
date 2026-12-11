@@ -34,7 +34,8 @@ cited_uses:
 - atom: grp.sylow.sylow-theorems
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.product-formula]], [[grp.products.semidirect-product]],
     [[grp.homs.second-isomorphism]], [[grp.sylow.sylow-theorems]].'
-legacy_target: grp.extensions.normal-p-complement
+proves: grp.extensions.normal-p-complement-structure-and-uniqueness
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -47,3 +48,22 @@ annotations:
     [[grp.sylow.sylow-theorems]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.normal-p-complement
+  capability: interpret
+  reason: Use the coprime order condition and the p-group quotient in the definition.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Recover the complement order, force a trivial intersection and bound the orders of projected elements.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Show the product of the normal complement and the Sylow subgroup has full order.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Recognise the internal semidirect product from the product and intersection conditions.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Identify the quotient by the complement with the Sylow subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: interpret
+  reason: Recognise invariance of the set of elements of order prime to p as characteristicity.

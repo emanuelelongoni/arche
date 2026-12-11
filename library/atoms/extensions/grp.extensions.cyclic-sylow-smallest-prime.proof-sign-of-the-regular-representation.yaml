@@ -47,7 +47,8 @@ cited_uses:
 - atom: grp.sylow.sylow-of-normal-subgroup
   citation: '[[grp.permutations.cayley]], [[grp.permutations.sign]], [[grp.sylow.sylow-of-normal-subgroup]],
     [[grp.sylow.conjugacy]], [[grp.foundations.subgroups-of-cyclic]], [[grp.extensions.normal-p-complement]].'
-legacy_target: grp.extensions.cyclic-sylow-smallest-prime
+proves: grp.extensions.normal-two-complement-for-cyclic-sylow
+scope_review: reconciled
 references:
 - grp.extensions.normal-p-complement
 - grp.foundations.subgroups-of-cyclic
@@ -62,3 +63,23 @@ annotations:
   packaging:
   - Induction on $a$, the exponent of $2$ in $|G|$, for the complement; then a direct argument for $N_G(P)
     = C_G(P)$.
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Send a generator of a Sylow two-subgroup to its left translation with cycles of the full Sylow order.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Use an odd number of even cycles to obtain a surjective sign homomorphism.
+- atom: grp.sylow.sylow-of-normal-subgroup
+  capability: apply
+  reason: Pass cyclicity of a Sylow subgroup to its intersection with the normal kernel of sign.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Know that the Sylow subgroup in the smaller group remains cyclic.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Check that the smaller group's other Sylow subgroups are also cyclic.
+- atom: grp.extensions.normal-p-complement-structure-and-uniqueness
+  capability: apply
+  reason: Identify the quotient by the odd-order normal complement with P and use trivial intersection with
+    P to force every normaliser commutator to vanish.

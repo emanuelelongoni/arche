@@ -41,7 +41,8 @@ cited_uses:
 - atom: grp.products.complement
   citation: '[[grp.extensions.outer-action]] (for $(\dagger)$), [[grp.extensions.split-iff-complement]],
     [[grp.extensions.derivation]], [[grp.products.complement]].'
-legacy_target: grp.extensions.complements-and-h1
+proves: grp.extensions.complements-and-h1
+scope_review: reconciled
 references:
 - grp.extensions.derivation
 - grp.extensions.outer-action
@@ -53,3 +54,23 @@ annotations:
     [[grp.products.complement]].'
   packaging:
   - Direct; item 4 is a cycle of implications.
+requires:
+- atom: grp.extensions.extension
+  capability: interpret
+  reason: Identify the unique kernel correction between sections in the same fibre.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Move a kernel element across a section value using the action of its projection.
+- atom: grp.extensions.derivation
+  capability: interpret
+  reason: Read the corrected section's multiplicativity condition and the principal term produced by conjugation.
+- atom: grp.extensions.first-cohomology-from-derivations
+  capability: apply
+  reason: Use closure under addition of derivations and identify equivalence modulo principal derivations with
+    first cohomology.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Identify homomorphic sections with complements so conjugating the sections accounts for all complements.
+- atom: grp.products.complement
+  capability: interpret
+  reason: Factor a conjugating element into a kernel element and a member of the complement.

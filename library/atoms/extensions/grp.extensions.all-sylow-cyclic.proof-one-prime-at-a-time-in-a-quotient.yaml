@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Proof B of the structure theorem: one prime at a time, in a quotient.**
 
-  *Idea.* Steps 1, 2, 4 and 5 are those of Proof A; only Step 3 changes. If a prime $p$ divided both $m$ and $n$, factor out the part of $G'$ of order prime to $p$. In the quotient, the derived subgroup is a non-trivial cyclic $p$-group sitting strictly inside a normal cyclic Sylow $p$-subgroup $S$. A $p'$-element $h$ with $\langle S, h \rangle$ the whole quotient makes the derived subgroup equal to $\lbrace h x h^{-1} x^{-1} : x \in S \rbrace$, and the lemma says this set is either trivial or all of $S$. Both are impossible.
+  *Idea.* If a prime $p$ divided both $m$ and $n$, factor out the part of $G'$ of order prime to $p$. In the quotient, the derived subgroup is a non-trivial cyclic $p$-group sitting strictly inside a normal cyclic Sylow $p$-subgroup $S$. A $p'$-element $h$ with $\langle S, h \rangle$ the whole quotient makes the derived subgroup equal to $\lbrace h x h^{-1} x^{-1} : x \in S \rbrace$, and the lemma says this set is either trivial or all of $S$. Both are impossible.
 
-  *Steps 1 and 2* are as in Proof A: $G' = \langle a \rangle$ is cyclic of order $m$ and $G/G'$ is cyclic of order $n$.
+  Assume $G'=\langle a\rangle$ is cyclic of order $m$ and $G/G'$ is cyclic of order $n$.
 
-  *Step 3, again.* Suppose a prime $p$ divides both $m$ and $n$. Write $m = p^f m_0$ with $p \nmid m_0$, $f \ge 1$, and let $M = \langle a^{p^f} \rangle$, the subgroup of $\langle a \rangle$ of order $m_0$. As in Step 5 of Proof A, $M$ is the only subgroup of $\langle a \rangle$ of its order, so it is normal in $G$. Put $\bar G = G/M$, a Z-group by Part 2 of [[grp.extensions.z-group-is-solvable]].
+  Suppose a prime $p$ divides both $m$ and $n$. Write $m = p^f m_0$ with $p \nmid m_0$, $f \ge 1$, and let $M = \langle a^{p^f} \rangle$, the subgroup of $\langle a \rangle$ of order $m_0$. $M$ is the only subgroup of $\langle a \rangle$ of its order, so it is normal in $G$. Put $\bar G = G/M$, a Z-group by Part 2 of [[grp.extensions.z-group-is-solvable]].
 
   (i) By [[grp.solvable.derived-subgroup-functorial]], $\bar G' = G'M/M = \langle a \rangle/M$, a cyclic group of order $p^f > 1$. And $\bar G/\bar G' \cong G/G'$ by the third isomorphism theorem, so $\bar G/\bar G'$ is cyclic of order $n$, and $p$ divides $n$.
 
@@ -19,9 +19,7 @@ body: |-
 
   (iv) Conjugation by $h$ is an automorphism $\sigma$ of the normal subgroup $S$, and its order divides $|h|$, so it is prime to $p$. Let $D = \lbrace \sigma(x) x^{-1} : x \in S \rbrace$. As in Part 3 of the lemma, $x \mapsto \sigma(x) x^{-1}$ is a homomorphism of the abelian group $S$, so $D$ is a subgroup of $S$; it is the only subgroup of the cyclic group $S$ of its order, so it is characteristic in $S$ and normal in $\bar G$ ([[grp.homs.characteristic-in-normal]]). In $\bar G/D$ the image of $h$ commutes with the image of every $x \in S$, because $h x h^{-1} x^{-1} = \sigma(x) x^{-1} \in D$; the image of $S$ is abelian; and these images generate $\bar G/D$. So $\bar G/D$ is abelian and $\bar G' \le D$. Conversely every element $\sigma(x) x^{-1} = [h, x]$ of $D$ is a commutator. So $\bar G' = D$.
 
-  (v) If $\sigma = \mathrm{id}$, then $D = \lbrace e \rbrace$, so $\bar G' = \lbrace e \rbrace$, against (i). If $\sigma \ne \mathrm{id}$, then by Part 3 of [[grp.extensions.coprime-automorphism-of-cyclic-p-group]] $D = S$ (conjugation by $h$ fixes only $e$ in $S$, so every element of $S$ is a commutator $[h, x]$: [[tech.fixed-point-free-action-makes-commutators]]); so $\bar G' = S$, against (ii). Both are impossible, so no prime divides both $m$ and $n$.
-
-  *Steps 4 and 5* are as in Proof A. $\blacksquare$
+  (v) If $\sigma = \mathrm{id}$, then $D = \lbrace e \rbrace$, so $\bar G' = \lbrace e \rbrace$, against (i). If $\sigma \ne \mathrm{id}$, then by Part 3 of [[grp.extensions.coprime-automorphism-of-cyclic-p-group]] $D = S$ (conjugation by $h$ fixes only $e$ in $S$, so every element of $S$ is a commutator $[h, x]$: [[tech.fixed-point-free-action-makes-commutators]]); so $\bar G' = S$, against (ii). Both are impossible, so no prime divides both $m$ and $n$. $\blacksquare$
 source:
   path: lessons/groups/extensions/09-all-sylow-cyclic.md
   first: 267
@@ -51,7 +49,8 @@ cited_uses:
   citation: Steps 1, 2, 4 and 5 of [[grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived]];
     [[grp.extensions.z-group-is-solvable]], [[grp.solvable.derived-subgroup-functorial]], [[grp.sylow.p-core]],
     [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
-legacy_target: grp.extensions.all-sylow-cyclic
+proves: grp.extensions.cyclic-derived-and-abelianisation-orders-are-coprime-for-z-groups
+scope_review: reconciled
 references:
 - grp.extensions.all-sylow-cyclic.proof-each-sylow-in-or-out-of-derived
 - grp.extensions.coprime-automorphism-of-cyclic-p-group
@@ -68,3 +67,37 @@ annotations:
     [[grp.sylow.sylow-of-quotient]], [[grp.extensions.coprime-automorphism-of-cyclic-p-group]].
   packaging:
   - Step 3 by contradiction, in a quotient.
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Find the characteristic prime-to-p part of the cyclic derived subgroup and recognise the displacement
+    image as characteristic in a cyclic Sylow subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Make both characteristic subgroups normal in their respective ambient groups.
+- atom: grp.extensions.z-group-is-solvable
+  capability: apply
+  reason: Keep the Z-group property in the quotient by the prime-to-p part.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Compute the derived subgroup of that quotient as a nontrivial cyclic p-group.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Preserve the abelianisation after removing a subgroup of the derived subgroup.
+- atom: grp.sylow.p-core
+  capability: apply
+  reason: Put the normal derived p-subgroup inside the cyclic Sylow subgroup.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: Show that the image of the cyclic Sylow subgroup is a normal Sylow subgroup of the abelianisation.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Take a prime-to-p element still mapping to a generator after removing the order's p-part.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Identify the derived subgroup with the image of the displacement map by taking the quotient in which
+    the generators commute.
+- atom: grp.extensions.coprime-automorphism-of-cyclic-p-group
+  capability: apply
+  reason: Show that this image is trivial or the full cyclic Sylow subgroup, contradicting its intermediate
+    order.

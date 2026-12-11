@@ -59,7 +59,8 @@ cited_uses:
   citation: '[[grp.extensions.schur-lemma]] (both parts), [[grp.extensions.character-values]] (part 2),
     [[grp.extensions.character]]; facts (T1) and (T2). Techniques: [[tech.average-over-the-group]], [[tech.commute-with-an-irreducible-action]],
     [[tech.take-the-trace]].'
-legacy_target: grp.extensions.character-orthogonality
+proves: grp.extensions.character-orthogonality
+scope_review: reconciled
 references:
 - grp.extensions.character
 - grp.extensions.character-values
@@ -74,3 +75,22 @@ annotations:
     [[tech.take-the-trace]].'
   packaging:
   - Direct, in two cases.
+requires:
+- atom: tech.average-over-the-group
+  capability: apply
+  reason: Average any linear map over the two actions and reindex to make the average an intertwiner.
+- atom: grp.extensions.schur-nonzero-intertwiner-is-isomorphism
+  capability: apply
+  reason: Force the average to be zero for inequivalent irreducible representations.
+- atom: grp.extensions.schur-endomorphisms-are-scalars
+  capability: apply
+  reason: Conclude an average endomorphism is scalar in the equal-representation case.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: Identify the scalar from its trace, using linearity and invariance under conjugation.
+- atom: grp.extensions.character-values
+  capability: apply
+  reason: Convert the character evaluated at the inverse to complex conjugation when summing diagonal entries.
+- atom: grp.extensions.character-basic-properties
+  capability: apply
+  reason: Extend the equal-representation conclusion to all isomorphic representations.

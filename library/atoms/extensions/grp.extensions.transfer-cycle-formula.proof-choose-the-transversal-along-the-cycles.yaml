@@ -22,7 +22,8 @@ source:
 cited_uses:
 - atom: grp.extensions.transfer
   citation: '[[grp.extensions.transfer]], parts 1 and 2.'
-legacy_target: grp.extensions.transfer-cycle-formula
+proves: grp.extensions.transfer-cycle-formula
+scope_review: reconciled
 references:
 - grp.extensions.transfer
 annotations:
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.extensions.transfer]], parts 1 and 2.'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Read each orbit under the chosen element as a cycle and choose successive powers of a single representative.
+- atom: grp.extensions.transfer-homomorphism-and-transversal-independence
+  capability: apply
+  reason: Compute the value from the cycle-adapted transversal because any transversal gives the same transfer.

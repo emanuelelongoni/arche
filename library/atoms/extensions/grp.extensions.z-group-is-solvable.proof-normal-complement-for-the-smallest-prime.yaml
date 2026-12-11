@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.sylow.sylow-of-subgroup
   citation: '[[grp.sylow.sylow-of-subgroup]], [[grp.sylow.sylow-of-quotient]], [[grp.extensions.cyclic-sylow-smallest-prime]],
     [[grp.extensions.normal-p-complement]], [[grp.solvable.closure-properties]].'
-legacy_target: grp.extensions.z-group-is-solvable
+proves: grp.extensions.z-group-is-solvable
+scope_review: reconciled
 references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.extensions.normal-p-complement
@@ -49,3 +50,25 @@ annotations:
     [[grp.extensions.normal-p-complement]], [[grp.solvable.closure-properties]].'
   packaging:
   - Parts 1 and 2 direct; Part 3 by strong induction on the order.
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: interpret
+  reason: Read the Z-group condition on each Sylow subgroup.
+- atom: grp.sylow.sylow-of-subgroup
+  capability: apply
+  reason: Place the Sylow subgroups of a subgroup inside cyclic Sylow subgroups of the original group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Deduce that those Sylow subgroups remain cyclic.
+- atom: grp.sylow.sylow-of-quotient
+  capability: apply
+  reason: Identify each Sylow subgroup of a quotient as an image of a cyclic Sylow subgroup.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: Find a normal complement to the smallest-prime Sylow subgroup for the induction.
+- atom: grp.extensions.normal-p-complement-structure-and-uniqueness
+  capability: apply
+  reason: Recognise the quotient by that complement as the cyclic Sylow subgroup.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Prove solvability from the smaller solvable complement and the cyclic quotient.

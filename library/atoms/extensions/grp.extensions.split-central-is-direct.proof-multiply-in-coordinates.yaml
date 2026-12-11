@@ -13,7 +13,7 @@ body: |-
 
   where the second step moves the central element $\iota(b)$ past $s(x)$, and the third uses that $\iota$ and $s$ are homomorphisms. Also $\theta(a, e) = \iota(a)$, since $s(e) = e$, and $\pi(\theta(a, x)) = x$. So $\theta$ is a morphism from the direct-product extension to $E$, and $E$ is equivalent to it. The complement $s(Q)$ is $\theta(\lbrace 0 \rbrace \times Q)$, the image of a normal subgroup of $A \times Q$ under an isomorphism, so it is normal. Every complement of $\iota(A)$ is $s(Q)$ for some homomorphic section $s$ ([[grp.extensions.split-iff-complement]]), so every complement is normal, and $G$ is the internal direct product of $\iota(A)$ and it, as in Proof A.
 
-  The other implications are as in Proof A. $\blacksquare$
+  Conversely an equivalence with the direct-product extension transports the homomorphic section $x\mapsto(0,x)$ to one for $E$. By [[grp.extensions.split-iff-class-zero]], either of these equivalent conditions holds exactly when $[E]=0$. $\blacksquare$
 source:
   path: lessons/groups/extensions/04-central-extensions.md
   first: 218
@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.extensions.split-iff-complement
   citation: '[[grp.extensions.split-iff-complement]], [[grp.extensions.split-iff-class-zero]], and for
     (b) implies (a) [[grp.extensions.equivalence-is-isomorphism]].'
-legacy_target: grp.extensions.split-central-is-direct
+proves: grp.extensions.split-central-is-direct
+scope_review: reconciled
 references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.split-iff-class-zero
@@ -39,3 +40,24 @@ annotations:
     (a) [[grp.extensions.equivalence-is-isomorphism]].'
   packaging:
   - 'Direct: an explicit isomorphism.'
+requires:
+- atom: grp.extensions.central-extension
+  capability: interpret
+  reason: Read the centrality condition used to commute the kernel coordinate past the section coordinate.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Compare the coordinate multiplication to that of a direct product and use its normal second-coordinate
+    subgroup.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: Transport the standard section along the equivalence and use it to identify complements in the other
+    direction.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: Get all complements as images of homomorphic sections.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Identify the kernel and any complement as direct factors once both are normal.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: Relate splitting to the zero cohomology class.

@@ -51,7 +51,8 @@ cited_uses:
   citation: '[[grp.extensions.commutators-depend-on-cosets]], [[grp.extensions.derived-exponent-divides-index]]
     (and through it [[grp.extensions.transfer-into-central-subgroup]]), [[grp.homs.first-isomorphism]],
     [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
-legacy_target: grp.extensions.schur-centre-finite-index
+proves: grp.extensions.schur-finite-derived-order-and-exponent
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.extensions.commutators-depend-on-cosets
@@ -66,3 +67,18 @@ annotations:
     [[grp.free.schreier-lemma]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.extensions.commutators-depend-on-cosets
+  capability: apply
+  reason: Bound the size of the commutator generating set for the derived subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Bound the index of the derived subgroup's intersection with the centre by embedding its quotient
+    in G/Z(G).
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: Bound the number of generators of that intersection by the index times the number of commutators.
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: apply
+  reason: Give each of those commuting generators exponent dividing n and reduce their exponents when counting
+    products.

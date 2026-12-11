@@ -1,0 +1,18 @@
+id: grp.permutations.false-transitive-with-a-transposition-is-sn.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  In $S_4$ let $r=(1\,2\,3\,4)$ and $s=(2\,4)$. The square group $\langle r,s\rangle$ is transitive because it contains $r$, and it contains the transposition $s$. The relations $srs=r^{-1}$ and $s^2=e$ reduce every element to $r^i$ or $r^is$ for $0\le i<4$. Thus the subgroup has at most eight elements, fewer than the $24$ of $S_4$.
+source:
+  path: lessons/groups/permutations/04-generators-of-sn.md
+  first: 439
+  last: 449
+references:
+- grp.zoo.d4
+- grp.actions.transitive-action
+requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Compare the bound for the square group with the order of S₄.
+refutes: grp.permutations.false-transitive-with-a-transposition-is-sn

@@ -88,7 +88,7 @@
   },
   "grp.products.dihedral-direct-decomposition": {
     "state": "planned",
-    "incoming_atoms": 7,
+    "incoming_atoms": 6,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "for n >= 3, D_n is a direct product of two proper subgroups iff n is twice an odd number m, and then D_n is isomorphic to D_m x C_2"
   },
@@ -99,23 +99,29 @@
     "description": "Q_8 is neither a direct, a semidirect nor a central product of two proper subgroups"
   },
   "grp.products.sn-indecomposable": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
-    "description": "for every n, S_n is not a direct product of two proper subgroups"
+    "description": "for every n, S_n is not a direct product of two proper subgroups",
+    "successors": [
+      "grp.products.sn-indecomposable"
+    ]
   },
   "grp.products.centraliser-as-wreath": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 1,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "the centraliser in S_n of a permutation with c_m cycles of length m is the product over m of C_m wr S_(c_m), of order the product of m^(c_m) c_m!"
   },
   "grp.products.wreath-product": {
-    "state": "planned",
-    "incoming_atoms": 14,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "cluster": "grp.products",
     "description": "grp.products.wreath-product",
-    "plan": "migration/source/groups/extensions/plan.yaml"
+    "plan": "migration/source/groups/extensions/plan.yaml",
+    "successors": [
+      "grp.products.wreath-product"
+    ]
   },
   "grp.series.false-normality-is-transitive": {
     "state": "resolved",
@@ -127,10 +133,13 @@
     ]
   },
   "grp.free.hopfian": {
-    "state": "planned",
-    "incoming_atoms": 13,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "a finitely generated residually finite group is not isomorphic to a proper quotient of itself; so every surjective endomorphism of F_n is an automorphism and any n elements generating F_n are a free basis"
+    "description": "a finitely generated residually finite group is not isomorphic to a proper quotient of itself; so every surjective endomorphism of F_n is an automorphism and any n elements generating F_n are a free basis",
+    "successors": [
+      "grp.free.hopfian"
+    ]
   },
   "grp.cosets.finite-index-contains-normal": {
     "state": "resolved",
@@ -700,7 +709,7 @@
   },
   "grp.products.false-multiplier-order-determines-group": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "multipliers k, k' of the same order mod n give isomorphic C_n x| C_m"
   },
@@ -728,10 +737,13 @@
     "description": "AGL_n(F) acts 2-transitively on F^n; AGL_n(F_2) acts 3-transitively; a subgroup F^n x| H is 2-transitive iff H is transitive on non-zero vectors, and primitive iff H preserves no proper non-zero additive subgroup"
   },
   "grp.permutations.k-transitive-by-stabilisers": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for k >= 2, G is k-transitive on X iff G is transitive and G_x is (k-1)-transitive on X without x"
+    "description": "for k >= 2, G is k-transitive on X iff G is transitive and G_x is (k-1)-transitive on X without x",
+    "successors": [
+      "grp.permutations.k-transitive-by-stabilisers"
+    ]
   },
   "lesson.grp.products.internal-direct-product": {
     "state": "source-document",
@@ -745,13 +757,13 @@
   },
   "grp.permutations.regular-normal-subgroup": {
     "state": "planned",
-    "incoming_atoms": 3,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
     "description": "if a transitive group G has a normal subgroup N acting transitively with trivial point stabilisers, then G_x acts on N without e by conjugation exactly as it acts on X without x; so if G is 2-transitive the non-identity elements of N are all conjugate under G_x, and if G is 4-transitive then |N| <= 4"
   },
   "grp.products.semidirect-products-of-order-12": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 1,
     "plan": "migration/source/blueprint/grp.products.yaml",
     "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic"
   },
@@ -833,16 +845,22 @@
     ]
   },
   "grp.permutations.k-transitive": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "G is k-transitive if any k-tuple of distinct points can be sent to any other by an element of G, and sharply k-transitive if by exactly one"
+    "description": "G is k-transitive if any k-tuple of distinct points can be sent to any other by an element of G, and sharply k-transitive if by exactly one",
+    "successors": [
+      "grp.permutations.k-transitive"
+    ]
   },
   "grp.permutations.order-of-k-transitive-group": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "if G is k-transitive of degree n then n(n-1)...(n-k+1) divides |G|, with equality iff G is sharply k-transitive"
+    "description": "if G is k-transitive of degree n then n(n-1)...(n-k+1) divides |G|, with equality iff G is sharply k-transitive",
+    "successors": [
+      "grp.permutations.order-of-k-transitive-group"
+    ]
   },
   "grp.zoo.euclidean-plane-classification": {
     "state": "resolved",
@@ -882,10 +900,13 @@
     ]
   },
   "grp.free.word-problem": {
-    "state": "planned",
-    "incoming_atoms": 7,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "the word problem for a finite presentation asks for a procedure deciding whether a word has value e; likewise the conjugacy and the isomorphism problems; stated without proof: there are finite presentations for which no such procedure exists (Novikov, Boone)"
+    "description": "the word problem for a finite presentation asks for a procedure deciding whether a word has value e; likewise the conjugacy and the isomorphism problems; stated without proof: there are finite presentations for which no such procedure exists (Novikov, Boone)",
+    "successors": [
+      "grp.free.word-problem"
+    ]
   },
   "grp.foundations.false-latin-square-is-group": {
     "state": "resolved",
@@ -909,10 +930,13 @@
     ]
   },
   "grp.free.residually-finite": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
-    "description": "a group is residually finite if every non-identity element has non-identity image in some finite quotient; free groups are residually finite"
+    "description": "a group is residually finite if every non-identity element has non-identity image in some finite quotient; free groups are residually finite",
+    "successors": [
+      "grp.free.residually-finite"
+    ]
   },
   "grp.free.automorphisms-onto-gln-z": {
     "state": "planned",
@@ -922,7 +946,7 @@
   },
   "grp.free.free-group-directly-indecomposable": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "a free group is not the direct product of two non-trivial groups; a free group of rank at least 2 has no non-trivial abelian normal subgroup"
   },
@@ -951,7 +975,7 @@
   },
   "grp.free.kernel-of-free-product-to-direct-product": {
     "state": "planned",
-    "incoming_atoms": 3,
+    "incoming_atoms": 1,
     "plan": "migration/source/blueprint/grp.free.yaml",
     "description": "the kernel of the natural map G * H -> G x H is free, with basis the commutators g h g^-1 h^-1 for g in G and h in H not e; for finite G, H it has rank (|G| - 1)(|H| - 1) and index |G| |H|"
   },
@@ -1021,10 +1045,13 @@
     "description": "a primitive group is 2-transitive"
   },
   "grp.permutations.small-index-in-an": {
-    "state": "planned",
-    "incoming_atoms": 5,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n >= 5, A_n has no proper subgroup of index less than n"
+    "description": "for n >= 5, A_n has no proper subgroup of index less than n",
+    "successors": [
+      "grp.permutations.small-index-in-an"
+    ]
   },
   "grp.actions.cube-is-s4": {
     "state": "planned",
@@ -1679,7 +1706,7 @@
   },
   "grp.permutations.subgroups-of-a5": {
     "state": "planned",
-    "incoming_atoms": 3,
+    "incoming_atoms": 2,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
     "description": "the proper subgroups of A_5 have orders 1, 2, 3, 4, 5, 6, 10, 12; there is none of order 15, 20 or 30, and those of order 12 are the five point stabilisers"
   },
@@ -1699,10 +1726,13 @@
     "incoming_atoms": 1
   },
   "grp.permutations.false-transitive-with-a-transposition-is-sn": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "a transitive subgroup of S_n that contains a transposition is S_n"
+    "description": "a transitive subgroup of S_n that contains a transposition is S_n",
+    "successors": [
+      "grp.permutations.false-transitive-with-a-transposition-is-sn"
+    ]
   },
   "grp.permutations.commutator-shrinks-support": {
     "state": "resolved",
@@ -1724,10 +1754,13 @@
     "description": "a transitive subgroup of S_p, p prime, that contains a transposition is S_p"
   },
   "grp.permutations.small-index-in-sn": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.permutations.yaml",
-    "description": "for n >= 5, the only proper subgroup of S_n of index less than n is A_n"
+    "description": "for n >= 5, the only proper subgroup of S_n of index less than n is A_n",
+    "successors": [
+      "grp.permutations.small-index-in-sn"
+    ]
   },
   "grp.cosets.false-one-sided-normaliser": {
     "state": "resolved",

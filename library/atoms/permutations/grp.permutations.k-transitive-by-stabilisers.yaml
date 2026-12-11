@@ -1,0 +1,18 @@
+id: grp.permutations.k-transitive-by-stabilisers
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  Let $k\ge2$ and let $G$ act on a set $X$ with at least $k$ elements. The action is $k$-transitive exactly when it is transitive on $X$ and the stabiliser of one point $a$ acts $(k-1)$-transitively on $X\setminus\{a\}$.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 667
+  last: 667
+references: []
+requires:
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The tuples have distinct entries and are ordered.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser fixes the chosen first coordinate.

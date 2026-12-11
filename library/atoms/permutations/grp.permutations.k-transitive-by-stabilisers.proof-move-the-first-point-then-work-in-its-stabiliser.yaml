@@ -1,0 +1,17 @@
+id: grp.permutations.k-transitive-by-stabilisers.proof-move-the-first-point-then-work-in-its-stabiliser
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  If the action is $k$-transitive, complete any two points to full tuples to prove transitivity on $X$. Taking tuples both beginning in $a$ proves the stabiliser condition. Conversely, choose elements sending the first points of the two tuples to $a$. Apply an element of $G_a$ to match the remaining entries of the resulting tuples. Composing with the inverse of the element used on the target tuple gives the desired map.
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 673
+  last: 673
+references: []
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Compose the two coordinate-wise changes and the action of a stabiliser element.
+proves: grp.permutations.k-transitive-by-stabilisers
+scope_review: reconciled

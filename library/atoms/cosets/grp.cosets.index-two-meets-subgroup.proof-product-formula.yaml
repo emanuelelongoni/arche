@@ -22,7 +22,8 @@ cited_uses:
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.index-two-meets-subgroup
+proves: grp.cosets.index-two-meets-finite-subgroup-product
+scope_review: reconciled
 references:
 - grp.cosets.index-two-normal
 - grp.cosets.lagrange
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.index-two-normal]] (that $kH = G \setminus H$), [[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The outside coset together with H exhausts G.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: Counts KH as |K||H|/|K ∩ H|.

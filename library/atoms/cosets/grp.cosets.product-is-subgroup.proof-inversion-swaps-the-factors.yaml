@@ -35,7 +35,8 @@ cited_uses:
   citation: '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
 - atom: grp.foundations.join-of-subgroups
   citation: '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
-legacy_target: grp.cosets.product-is-subgroup
+proves: grp.cosets.product-is-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.product-set
 - grp.foundations.join-of-subgroups
@@ -44,3 +45,10 @@ annotations:
   - '[[grp.cosets.product-set]], [[grp.foundations.join-of-subgroups]].'
   packaging:
   - A cycle of implications, each direct.
+requires:
+- atom: grp.cosets.product-set-basic-identities
+  capability: apply
+  reason: Inverting the product interchanges the two subgroups.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: Identifies the subgroup product as the least upper bound.

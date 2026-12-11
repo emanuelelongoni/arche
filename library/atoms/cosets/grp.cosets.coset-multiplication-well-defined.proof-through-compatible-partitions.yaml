@@ -28,7 +28,8 @@ cited_uses:
 - atom: grp.cosets.set-product
   citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
     (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
-legacy_target: grp.cosets.coset-multiplication-well-defined
+proves: grp.cosets.coset-multiplication-well-defined
+scope_review: reconciled
 references:
 - grp.cosets.compatible-partition
 - grp.cosets.compatible-partition-is-normal-cosets
@@ -41,3 +42,10 @@ annotations:
     (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
   packaging:
   - Direct, as a special case of a more general theorem.
+requires:
+- atom: grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+  capability: apply
+  reason: The reverse implication reads normality from the identity block.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: The coset product criterion gives well-definedness in the other direction.

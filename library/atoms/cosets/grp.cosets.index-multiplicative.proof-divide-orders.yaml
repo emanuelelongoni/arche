@@ -18,7 +18,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
-legacy_target: grp.cosets.index-multiplicative
+proves: grp.cosets.index-multiplicative-finite-group
+scope_review: reconciled
 references:
 - grp.cosets.index
 - grp.cosets.lagrange
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.cosets.index]].'
   packaging:
   - 'Direct: a computation.'
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Expresses each of the three indices as a quotient of finite group orders.

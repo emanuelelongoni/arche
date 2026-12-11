@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.centre]], [[grp.foundations.cyclic-group]], [[grp.foundations.laws-of-exponents]].'
 - atom: grp.foundations.laws-of-exponents
   citation: '[[grp.cosets.quotient-group]], [[grp.cosets.centre]], [[grp.foundations.cyclic-group]], [[grp.foundations.laws-of-exponents]].'
-legacy_target: grp.cosets.quotient-by-centre-cyclic
+proves: grp.cosets.quotient-by-centre-cyclic
+scope_review: reconciled
 references:
 - grp.cosets.centre
 - grp.cosets.quotient-group
@@ -36,3 +37,10 @@ annotations:
   - '[[grp.cosets.quotient-group]], [[grp.cosets.centre]], [[grp.foundations.cyclic-group]], [[grp.foundations.laws-of-exponents]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Represents each element as a power times a central element.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Moves the central factors freely in the comparison of two products.

@@ -1,0 +1,23 @@
+id: grp.cosets.normal-intersections-and-joins
+kind: statement
+cluster: cosets
+status: draft
+body: For any nonempty family of normal subgroups of a group, their intersection and their join are normal
+  in that group.
+source:
+  path: lessons/groups/cosets/09-normal-calculus.md
+  first: 174
+  last: 183
+references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each subgroup is fixed by conjugation.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Defines the least subgroup containing the family.
+relations:
+- relation: specialises
+  target: grp.cosets.normal-intersection-and-product
+  reason: This is closure under the two operations without the product description or the empty-family
+    assertions.

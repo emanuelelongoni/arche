@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.foundations.group]], [[grp.cosets.set-product]].'
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]], [[grp.cosets.set-product]].'
-legacy_target: grp.cosets.conjugate-of-coset
+proves: grp.cosets.conjugate-of-coset
+scope_review: reconciled
 references:
 - grp.cosets.conjugation-preserves-structure
 - grp.cosets.set-product
@@ -35,3 +36,7 @@ annotations:
   - '[[grp.foundations.group]], [[grp.cosets.set-product]].'
   packaging:
   - 'Direct: two inclusions, each by one computation.'
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Associativity and inverse cancellation distribute conjugation over a product.

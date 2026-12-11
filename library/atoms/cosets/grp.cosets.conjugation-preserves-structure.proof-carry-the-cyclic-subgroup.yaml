@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.foundations.order-of-element
   citation: Parts 1 and 3 of the theorem, [[grp.foundations.order-of-element]].
-legacy_target: grp.cosets.conjugation-preserves-structure
+proves: grp.foundations.conjugation-preserves-order
+scope_review: reconciled
 references:
 - grp.foundations.order-of-element
 annotations:
@@ -23,3 +24,10 @@ annotations:
   - Parts 1 and 3 of the theorem, [[grp.foundations.order-of-element]].
   packaging:
   - 'Direct: a bijection between two sets whose sizes are the orders.'
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Identifies an element order from its cyclic subgroup.
+- atom: grp.cosets.conjugation-preserves-structure.proof-inner-factors-cancel
+  capability: apply
+  reason: The bijection and power identities in parts 1 and 3 transport the cyclic subgroup.

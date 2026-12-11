@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.foundations.order-of-power
   citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.quotient-group]], [[grp.cosets.order-in-quotient]],
     [[grp.foundations.order-of-power]].'
-legacy_target: grp.cosets.lifting-from-quotient
+proves: grp.cosets.lifting-from-quotient
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.cosets-same-size
@@ -49,3 +50,16 @@ annotations:
     [[grp.foundations.order-of-power]].'
   packaging:
   - Direct, three parts.
+requires:
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Counts each block of a finite-index partition.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Translates quotient word and power identities back into N.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Expresses a quotient element as a word in the generator images.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Determines the least exponent returning to the identity.

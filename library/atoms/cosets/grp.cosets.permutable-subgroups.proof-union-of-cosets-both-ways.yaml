@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
 - atom: grp.cosets.set-product-laws
   citation: '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
-legacy_target: grp.cosets.permutable-subgroups
+proves: grp.cosets.permutable-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.normal-subgroup
@@ -33,3 +34,10 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product-laws]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Inverting the inclusion between products yields its reverse.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Compares left and right translates of a normal subgroup.

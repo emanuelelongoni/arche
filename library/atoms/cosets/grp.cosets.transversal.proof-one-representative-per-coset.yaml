@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
 - atom: grp.cosets.coset-equality
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
-legacy_target: grp.cosets.transversal
+proves: grp.cosets.transversal-unique-factorisation
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies the coset representative in each factorisation.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: Each group element belongs to precisely one left or right coset.

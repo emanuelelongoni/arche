@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
 - atom: grp.foundations.order-of-element
   citation: '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
-legacy_target: grp.cosets.index-two-contains-squares
+proves: grp.cosets.index-two-contains-squares
+scope_review: reconciled
 references:
 - grp.cosets.index-two-parity
 - grp.foundations.order-of-element
@@ -32,3 +33,10 @@ annotations:
   - '[[grp.cosets.index-two-parity]], [[grp.foundations.order-of-element]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: Counts outside factors modulo two.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Expresses the identity as an odd power for elements of odd order.

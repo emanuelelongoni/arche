@@ -1,0 +1,22 @@
+id: grp.cosets.normality-two-sided-generator-test
+kind: statement
+cluster: cosets
+status: draft
+body: Suppose N = ⟨S⟩ ≤ G and G = ⟨T⟩. Then N is normal in G exactly when tst⁻¹ and t⁻¹st belong to N
+  for every s ∈ S and t ∈ T.
+source:
+  path: lessons/groups/cosets/08-normal-subgroups.md
+  first: 180
+  last: 191
+references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The ambient subgroup determines the normality condition.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Specifies what is required of S and T.
+relations:
+- relation: specialises
+  target: grp.cosets.normality-on-generators
+  reason: This is the two-sided test, without the additional one-sided criteria.

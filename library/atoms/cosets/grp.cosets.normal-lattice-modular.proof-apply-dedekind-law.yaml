@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
 - atom: grp.cosets.normal-intersection-and-product
   citation: '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
-legacy_target: grp.cosets.normal-lattice-modular
+proves: grp.cosets.normal-lattice-modular
+scope_review: reconciled
 references:
 - grp.cosets.dedekind-law
 - grp.cosets.normal-intersection-and-product
@@ -30,3 +31,10 @@ annotations:
   - '[[grp.cosets.dedekind-law]], [[grp.cosets.normal-intersection-and-product]].'
   packaging:
   - 'Direct: a special case read in lattice terms.'
+requires:
+- atom: grp.cosets.dedekind-law-for-subgroups
+  capability: apply
+  reason: Gives the modular set identity.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: Replaces products and intersections with the lattice operations.

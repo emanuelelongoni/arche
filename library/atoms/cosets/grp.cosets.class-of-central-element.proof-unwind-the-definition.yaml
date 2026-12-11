@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.foundations.group
   citation: '[[grp.foundations.group]].'
-legacy_target: grp.cosets.class-of-central-element
+proves: grp.cosets.class-of-central-element
+scope_review: reconciled
 references:
 - grp.foundations.group
 annotations:
@@ -24,3 +25,7 @@ annotations:
   packaging:
   - 'Direct; a chain of equivalences. No proof by a different idea is known to the writer: the statement
     is a restatement of the definition.'
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Describes the conjugacy class as the values of conjugation by group elements.

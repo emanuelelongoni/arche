@@ -36,7 +36,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
     and for part 2 [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.product-formula
+proves: grp.cosets.product-formula
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -49,3 +50,13 @@ annotations:
     and for part 2 [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an explicit bijection, then a count of equal blocks.'
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies the fibres of h ↦ hK inside H.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Assigns |K| elements to each finite coset.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Computes the finite index of the intersection in H.

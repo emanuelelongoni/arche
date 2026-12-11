@@ -21,7 +21,8 @@ cited_uses:
   citation: '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
 - atom: grp.foundations.units-mod-n
   citation: '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
-legacy_target: grp.cosets.fermat-euler
+proves: grp.cosets.fermat-euler
+scope_review: reconciled
 references:
 - grp.cosets.euler-phi
 - grp.cosets.order-of-element-divides
@@ -31,3 +32,10 @@ annotations:
   - '[[grp.foundations.units-mod-n]], [[grp.cosets.euler-phi]], [[grp.cosets.order-of-element-divides]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Raises a unit to the order of its finite group.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identifies the invertible residue classes that are being counted.

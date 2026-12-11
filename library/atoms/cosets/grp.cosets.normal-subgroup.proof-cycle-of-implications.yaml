@@ -66,7 +66,8 @@ cited_uses:
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.set-product-laws]], [[grp.cosets.coset]],
     [[grp.cosets.coset-equality]], [[grp.cosets.conjugate]], [[grp.cosets.move-past-normal]] (whose proof
     below uses only condition 2).'
-legacy_target: grp.cosets.normal-subgroup
+proves: grp.cosets.normal-subgroup-equivalences
+scope_review: reconciled
 references:
 - grp.cosets.conjugate
 - grp.cosets.conjugate-subgroup
@@ -83,3 +84,13 @@ annotations:
     below uses only condition 2).'
   packaging:
   - Direct; a cycle of implications with two side loops.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identifies cosets obtained from a representative in their intersection.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Translates subset and equality conditions between products of cosets.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Interprets a union of classes.

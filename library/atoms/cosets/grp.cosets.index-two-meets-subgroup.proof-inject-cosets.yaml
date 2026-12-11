@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.cosets.lagrange
   citation: '[[grp.cosets.index-of-intersection]], [[grp.cosets.index]], [[grp.cosets.index-two-normal]],
     and for the finite form [[grp.cosets.lagrange]].'
-legacy_target: grp.cosets.index-two-meets-subgroup
+proves: grp.cosets.index-two-meets-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.index
 - grp.cosets.index-of-intersection
@@ -39,3 +40,13 @@ annotations:
     for the finite form [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Bounds the inner index by two.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Identifies both outside cosets and normality in K.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Converts index two into the finite cardinal formula.

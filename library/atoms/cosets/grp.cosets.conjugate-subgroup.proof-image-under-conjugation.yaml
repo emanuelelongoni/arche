@@ -31,7 +31,8 @@ cited_uses:
 - atom: grp.foundations.subgroup
   citation: '[[grp.cosets.conjugation-preserves-structure]], [[grp.cosets.conjugate-of-coset]], [[grp.foundations.subgroup]],
     [[grp.cosets.index]].'
-legacy_target: grp.cosets.conjugate-subgroup
+proves: grp.cosets.conjugate-subgroup
+scope_review: reconciled
 references:
 - grp.cosets.conjugate-of-coset
 - grp.cosets.conjugation-preserves-structure
@@ -43,3 +44,10 @@ annotations:
     [[grp.cosets.index]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation is an invertible operation preserving products and inverses.
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: Transports every left coset to a left coset of the conjugate subgroup.

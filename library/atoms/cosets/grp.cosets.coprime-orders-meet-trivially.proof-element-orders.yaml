@@ -15,7 +15,8 @@ source:
 cited_uses:
 - atom: grp.cosets.order-of-element-divides
   citation: '[[grp.cosets.order-of-element-divides]].'
-legacy_target: grp.cosets.coprime-orders-meet-trivially
+proves: grp.cosets.coprime-order-intersection
+scope_review: reconciled
 references:
 - grp.cosets.order-of-element-divides
 annotations:
@@ -23,3 +24,7 @@ annotations:
   - '[[grp.cosets.order-of-element-divides]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of an element in the intersection divides both group orders.

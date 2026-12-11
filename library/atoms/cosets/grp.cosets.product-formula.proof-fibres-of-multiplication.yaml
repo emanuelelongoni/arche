@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.cosets.product-fibres
   citation: '[[grp.cosets.product-fibres]].'
-legacy_target: grp.cosets.product-formula
+proves: grp.cosets.finite-subgroup-product-cardinality
+scope_review: reconciled
 references:
 - grp.cosets.product-fibres
 annotations:
@@ -27,3 +28,7 @@ annotations:
   - '[[grp.cosets.product-fibres]].'
   packaging:
   - 'Direct: one finite set counted twice.'
+requires:
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Every value of multiplication has precisely |H ∩ K| preimages.

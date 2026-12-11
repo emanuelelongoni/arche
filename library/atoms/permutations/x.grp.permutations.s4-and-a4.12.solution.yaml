@@ -21,7 +21,7 @@ body: |-
 
   The class sizes add up to $1 + 6 + 3 + 4 + 3 + 1 + 3 + 4 + 3 + 1 + 1 = 30$. $A_4$ has $5$ classes of subgroups: $\lbrace e \rbrace$, $V$ and $A_4$ alone; the three subgroups of order $2$, one class, normaliser $V$ (index $3$); the four subgroups of order $3$, one class, each its own normaliser (index $4$).
 
-  *Method.* Conjugation by $g$ relabels the elements of $H$ ([[grp.permutations.conjugation-relabels]]), so conjugate subgroups contain elements of the same cycle types; and $S_4$ acts by conjugation on its subgroups, with the stabiliser of $H$ equal to $N_{S_4}(H)$, so the class of $H$ has $[S_4 : N_{S_4}(H)]$ members ([[grp.cosets.normaliser]], [[grp.actions.orbit-stabiliser-index]]).
+  *Method.* Conjugation by $g$ relabels the elements of $H$ ([[grp.permutations.conjugation-relabels]]), so conjugate subgroups contain elements of the same cycle types; and $S_4$ acts by conjugation on its subgroups, with the stabiliser of $H$ equal to $N_{S_4}(H)$, so the class of $H$ has $[S_4 : N_{S_4}(H)]$ members ([[grp.cosets.conjugates-of-subgroup-count]], [[grp.actions.orbit-stabiliser-index]]).
 
   *Classes.* Cyclic subgroups whose chosen generators have the same cycle type are conjugate, since the generators are; this gives the classes of $\langle (1\,2) \rangle$ (six), $\langle d_1 \rangle$ (three), $\langle (1\,2\,3) \rangle$ (four) and $\langle (1\,2\,3\,4) \rangle$ (three). The three subgroups of the form $W$ are conjugate, since a relabelling carries any pairing to any other; so are the four point stabilisers and the three pairing stabilisers. $V$, $A_4$ and $S_4$ are normal. Different rows contain different cycle types or have different orders, so they are not conjugate.
 
@@ -39,6 +39,7 @@ techniques:
 - atom: tech.conjugate-by-relabelling
   citation: '[[tech.act-by-conjugation-on-subgroups]], [[tech.conjugate-by-relabelling]].'
 references:
+- grp.cosets.conjugates-of-subgroup-count
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.normaliser
 - grp.permutations.conjugation-relabels

@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.pgroups.two-groups-of-maximal-class-data
   citation: '[[grp.pgroups.abelian-unique-subgroup-of-order-p]], [[grp.pgroups.cyclic-maximal-subgroup]],
     [[grp.pgroups.modular-group-properties]], [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
-legacy_target: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+proves: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+scope_review: reconciled
 references:
 - grp.pgroups.abelian-unique-subgroup-of-order-p
 - grp.pgroups.cyclic-maximal-subgroup
@@ -48,3 +49,20 @@ annotations:
     [[grp.pgroups.two-groups-of-maximal-class-data]], [[grp.pgroups.subgroups-of-order-p-squared-group]].'
   packaging:
   - 'Direct: inspection of a list.'
+requires:
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: In the abelian case the unique subgroup of order p forces the group to be cyclic.
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: apply
+  reason: The classification lists the possible nonabelian groups having a cyclic subgroup of index p.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: The modular group has elementary abelian p-torsion of order p squared, hence several subgroups
+    of order p.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: Among the two-groups of order at least sixteen only the quaternion one has a unique involution.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Among the two nonabelian order-eight groups, only the quaternion group has a unique involution.

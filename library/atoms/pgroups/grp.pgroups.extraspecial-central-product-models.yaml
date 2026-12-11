@@ -1,0 +1,25 @@
+id: grp.pgroups.extraspecial-central-product-models
+kind: statement
+cluster: pgroups
+status: draft
+body: Fix a prime $p$ and $n\ge 1$. For $p=2$, every extraspecial group of order $p^{1+2n}$ is a central
+  product of either $n$ copies of $D_4$, or $n-1$ copies of $D_4$ and one $Q_8$, identifying centres along
+  the product. A product with an even number of $Q_8$ factors has the first form, and a product with an
+  odd number the second. For odd $p$, the two model products use $n$ copies of $H_p$, or $n-1$ copies
+  of $H_p$ and one modular group of order $p^3$. A product of $H_p$ and modular factors has the first
+  form if it contains no modular factor and the second otherwise. Both model products in each case exist
+  as extraspecial groups of the required order, independently of the chosen identifications of their centres.
+source:
+  path: lessons/groups/pgroups/13-extraspecial.md
+  first: 250
+  last: 259
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.extraspecial-classification
+  reason: This assertion constructs the models and shows that the listed products exhaust the groups of
+    each order.
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The models are iterated central products along the centres of their factors.

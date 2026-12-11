@@ -55,7 +55,8 @@ cited_uses:
   citation: '[[grp.pgroups.order-p-squared]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1, 3,
     5, 6), [[grp.pgroups.units-mod-prime-power]] (the solutions of $r^p \equiv 1$), the sum of the series
     from [[grp.pgroups.modular-group-properties.proof-sum-a-geometric-series]].'
-legacy_target: grp.pgroups.cyclic-maximal-subgroup
+proves: grp.pgroups.cyclic-maximal-subgroup
+scope_review: reconciled
 references:
 - grp.pgroups.cyclic-index-p-normal-form
 - grp.pgroups.cyclic-maximal-subgroup.proof-distinct-by-involutions-and-centre
@@ -75,3 +76,19 @@ relations:
   target: grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
   reason: Both write the action of an outside element on a cyclic subgroup of index p as x -> x^r, cut
     r down by r^p = 1, and then correct the outside element to make its p-th power trivial.
+requires:
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A nonabelian group of prime-power order has order at least p cubed.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The admissible data control the extension and equality of data gives an isomorphism to a model.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: The units of order dividing p constrain the possible actions on the cyclic subgroup.
+- atom: grp.pgroups.modular-group-power-formula
+  capability: apply
+  reason: The geometric series makes it possible to remove the second parameter in the modular case.
+- atom: grp.pgroups.cyclic-index-p-families-distinct
+  capability: apply
+  reason: Counting involutions and centres verifies that distinct listed models are not isomorphic.

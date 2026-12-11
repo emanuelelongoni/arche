@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.pgroups.p-group-iff-prime-power-order
   citation: '[[grp.pgroups.p-group-iff-prime-power-order]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]],
     [[grp.actions.class-equation]].'
-legacy_target: grp.pgroups.centre-nontrivial
+proves: grp.pgroups.centre-nontrivial
+scope_review: reconciled
 references:
 - grp.actions.class-equation
 - grp.actions.orbit-stabiliser-index
@@ -41,3 +42,14 @@ annotations:
     [[grp.actions.class-equation]].'
   packaging:
   - 'Direct: a count reduced modulo $p$.'
+requires:
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: The order of the nontrivial finite p-group is a positive power of p.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The class equation expresses the group order as the centre order plus the noncentral class sizes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Each noncentral centraliser has index greater than one dividing the group order, so its index
+    is divisible by p.

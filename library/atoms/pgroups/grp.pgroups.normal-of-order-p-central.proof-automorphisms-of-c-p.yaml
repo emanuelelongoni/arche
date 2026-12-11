@@ -25,7 +25,8 @@ cited_uses:
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.homs.n-over-c]], [[grp.homs.aut-of-cyclic]], [[grp.cosets.lagrange]]. Not the main
     theorem, and not [[grp.pgroups.centre-nontrivial]].'
-legacy_target: grp.pgroups.normal-of-order-p-central
+proves: grp.pgroups.normal-of-order-p-central
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.homs.aut-of-cyclic
@@ -42,3 +43,14 @@ relations:
   target: grp.actions.smallest-prime-index
   reason: Both bound the image of a homomorphism out of G by the order of a target group (Aut(C_p), of
     order p - 1, here; S_p there) that shares too few prime factors with |G| for the image to be large.
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation identifies the quotient of G by the centraliser of N with a subgroup of the automorphism
+    group of N.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: A cyclic group of prime order has exactly p minus one automorphisms.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The conjugation image has order a power of p dividing p minus one, so it is trivial.

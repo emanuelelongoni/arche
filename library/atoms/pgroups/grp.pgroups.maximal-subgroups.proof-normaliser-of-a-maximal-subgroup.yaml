@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.pgroups.normalisers-grow
   citation: '[[grp.pgroups.normalisers-grow]], [[grp.homs.correspondence]], [[grp.foundations.order-of-power]],
     [[grp.cosets.index-multiplicative]].'
-legacy_target: grp.pgroups.maximal-subgroups
+proves: grp.pgroups.maximal-subgroups
+scope_review: reconciled
 references:
 - grp.cosets.index-multiplicative
 - grp.foundations.order-of-power
@@ -41,3 +42,17 @@ annotations:
     [[grp.cosets.index-multiplicative]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.normalisers-grow
+  capability: apply
+  reason: The normaliser of a proper maximal subgroup must be all of G since it is strictly larger than
+    that subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The quotient by a normal maximal subgroup has no proper nontrivial subgroup.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: A nontrivial finite p-group contains a subgroup of order p.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: An index-p subgroup is maximal because no proper intermediate index can divide p.

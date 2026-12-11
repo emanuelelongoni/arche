@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
 - atom: grp.pgroups.centre-nontrivial
   citation: '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
-legacy_target: grp.pgroups.class-sizes-powers-of-p
+proves: grp.pgroups.class-sizes-powers-of-p
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser
 - grp.cosets.centraliser
@@ -40,3 +41,18 @@ annotations:
   - '[[grp.actions.orbit-stabiliser]], [[grp.cosets.lagrange]], [[grp.cosets.centraliser]], [[grp.pgroups.centre-nontrivial]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: Class sizes are the centraliser indices, and every class other than a central singleton vanishes
+    in the class equation modulo p.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: A noncentral element lies in its own centraliser, along with every element of the centre.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index formula gives prime powers for the class sizes and the strict centre inclusion bounds
+    each noncentral index.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: A nontrivial finite p-group has at least p central elements.

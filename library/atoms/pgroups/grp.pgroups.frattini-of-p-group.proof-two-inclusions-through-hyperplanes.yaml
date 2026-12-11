@@ -78,7 +78,8 @@ cited_uses:
     [[grp.pgroups.elementary-abelian-complements]], [[grp.homs.correspondence]], [[grp.homs.automorphism-group]],
     [[grp.homs.characteristic-subgroup]], [[grp.solvable.commutator]], [[grp.foundations.generated-subgroup]],
     [[grp.cosets.lagrange]].'
-legacy_target: grp.pgroups.frattini-of-p-group
+proves: grp.pgroups.frattini-of-p-group
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.foundations.generated-subgroup
@@ -99,3 +100,23 @@ annotations:
     [[grp.cosets.lagrange]].'
   packaging:
   - Two inclusions; the second by showing that each element outside $N$ is outside some maximal subgroup.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: Every maximal subgroup has prime-order quotient, so it contains every p-th power and commutator.
+- atom: grp.pgroups.homomorphism-onto-c-p
+  capability: apply
+  reason: The preimage of a hyperplane in the elementary quotient is the kernel of a surjection to C_p.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The commutator subgroup lies in every normal subgroup with abelian quotient.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: In the quotient by powers and commutators, subgroup structure becomes vector subspaces.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Taking preimages transports the maximal subgroups of the quotient into maximal subgroups of
+    G.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: Automorphisms preserve p-th powers and commutators and permute the maximal subgroups.

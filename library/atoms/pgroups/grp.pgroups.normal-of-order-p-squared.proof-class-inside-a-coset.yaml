@@ -39,7 +39,8 @@ cited_uses:
   citation: '[[grp.pgroups.normal-meets-centre]], [[grp.pgroups.normal-of-order-p-central]], [[grp.actions.orbit-stabiliser]],
     [[grp.cosets.quotient-group]], [[grp.homs.correspondence]], [[grp.cosets.lagrange]]. Not the classification
     of groups of order $p^2$, and no automorphism group.'
-legacy_target: grp.pgroups.normal-of-order-p-squared
+proves: grp.pgroups.normal-of-order-p-squared
+scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.lagrange
@@ -54,3 +55,22 @@ annotations:
     of groups of order $p^2$, and no automorphism group.'
   packaging:
   - Direct, with two cases.
+requires:
+- atom: grp.pgroups.normal-meets-centre
+  capability: apply
+  reason: A noncentral normal subgroup of order p squared meets the centre in a subgroup of order p.
+- atom: grp.pgroups.normal-of-order-p-central
+  capability: apply
+  reason: After quotienting by the intersection, the image of the normal subgroup is central.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The image of a conjugate of a generator equals that of the original generator in the quotient.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The image of N in the quotient remains normal.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The number of possible conjugates of the generator bounds the index of its centraliser.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup containing the central intersection and an outside element must be all of N.

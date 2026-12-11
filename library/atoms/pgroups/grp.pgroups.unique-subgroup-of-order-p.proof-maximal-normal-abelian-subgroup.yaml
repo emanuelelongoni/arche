@@ -118,7 +118,8 @@ cited_uses:
     [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.cyclic-index-p-normal-form]] (parts 1 and 5),
     [[grp.pgroups.generalised-quaternion-properties]], [[grp.homs.aut-of-cyclic]], [[grp.homs.n-over-c]],
     [[grp.homs.first-isomorphism]], [[grp.homs.correspondence]], [[grp.actions.cauchy]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.pgroups.unique-subgroup-of-order-p
+proves: grp.pgroups.unique-subgroup-of-order-p
+scope_review: reconciled
 references:
 - grp.actions.cauchy
 - grp.foundations.subgroups-of-cyclic
@@ -155,3 +156,26 @@ relations:
   target: grp.pgroups.maximal-normal-abelian-self-centralising
   reason: The proof embeds the quotient by a maximal normal abelian subgroup A in the automorphism group
     of A, which needs that A is its own centraliser.
+requires:
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: apply
+  reason: The maximal normal abelian subgroup is its own centraliser, giving a faithful quotient action
+    on it.
+- atom: grp.pgroups.abelian-unique-subgroup-of-order-p
+  capability: apply
+  reason: The maximal normal abelian subgroup is cyclic by the uniqueness hypothesis.
+- atom: grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+  capability: apply
+  reason: A subgroup extending it by index p is cyclic or quaternion.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The faithful quotient action embeds into the units of the cyclic subgroup order.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: The possible actions of order two or four constrain the size of the quotient.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The data for the quaternion case identify its conjugation action on the cyclic subgroup.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: A generalized quaternion group has a unique involution, which verifies the converse.

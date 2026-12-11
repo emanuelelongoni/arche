@@ -27,7 +27,8 @@ cited_uses:
   citation: '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
 - atom: grp.pgroups.order-p-cubed-models
   citation: '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
-legacy_target: grp.pgroups.c-p-squared-by-c-p-recognition
+proves: grp.pgroups.c-p-squared-by-c-p-recognition
+scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.pgroups.order-p-cubed-models
@@ -36,3 +37,11 @@ annotations:
   - '[[grp.cosets.lagrange]], [[grp.pgroups.order-p-cubed-models]].'
   packaging:
   - 'Direct: a normal form, then an explicit bijection.'
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: apply
+  reason: The semidirect product model has the same exponent action and normal form.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order-p element is outside the cyclic subgroup of order p squared and the resulting normal
+    words exhaust the group.

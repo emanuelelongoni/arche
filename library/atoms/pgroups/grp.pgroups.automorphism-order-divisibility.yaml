@@ -1,0 +1,19 @@
+id: grp.pgroups.automorphism-order-divisibility
+kind: statement
+cluster: pgroups
+status: draft
+body: Let $G$ be a finite $p$-group of order $p^n$ with least generator count $d\ge1$. Then $|\operatorname{Aut}(G)|$
+  divides $p^{d(n-d)} |GL_d(\mathbb{F}_p)|$.
+source:
+  path: lessons/groups/pgroups/14-automorphisms.md
+  first: 174
+  last: 184
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.order-of-aut-divides
+  reason: The assertion is the divisibility conclusion of the generating-tuple formula.
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: read
+  reason: The least generator count is the dimension of the Frattini quotient.

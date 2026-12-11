@@ -75,7 +75,8 @@ cited_uses:
     [[grp.pgroups.order-p-squared-classification]], [[grp.pgroups.elementary-abelian-subgroup-count]],
     [[grp.pgroups.centraliser-sandwich]], [[grp.pgroups.omega-of-order-p-cubed]], [[grp.pgroups.maximal-subgroups]],
     [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
-legacy_target: grp.pgroups.order-p-cubed-invariants
+proves: grp.pgroups.order-p-cubed-invariants
+scope_review: reconciled
 references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroups-of-cyclic
@@ -95,3 +96,27 @@ annotations:
     [[grp.pgroups.non-abelian-order-p-cubed-shape]], [[grp.pgroups.maximal-subgroup-count]].'
   packaging:
   - Direct, group by group.
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: apply
+  reason: The concrete models give the element orders and subgroup generators used in the counts.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: The subgroups of order p squared are precisely the maximal subgroups.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: The Frattini quotient counts the subgroups of index p.
+- atom: grp.pgroups.omega-and-p-th-powers
+  capability: apply
+  reason: In the abelian models, the size of the p-torsion gives the number of elements of order p.
+- atom: grp.pgroups.omega-of-order-p-cubed
+  capability: apply
+  reason: For odd p, the p-torsion subgroup determines the number of elements of orders p and p squared
+    in the nonabelian models.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The centre has order p in each nonabelian case and the quotient controls the maximal subgroup
+    count.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic case has one subgroup for each divisor of its order.

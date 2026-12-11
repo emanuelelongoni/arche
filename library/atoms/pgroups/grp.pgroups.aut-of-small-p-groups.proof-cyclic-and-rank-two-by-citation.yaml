@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.pgroups.units-mod-prime-power
   citation: '[[grp.homs.aut-of-cyclic]], [[grp.pgroups.units-mod-prime-power]], [[grp.pgroups.elementary-abelian-automorphisms]],
     [[grp.homs.aut-of-v4]].'
-legacy_target: grp.pgroups.aut-of-small-p-groups
+proves: grp.pgroups.aut-of-cyclic-and-rank-two-p-groups
+scope_review: reconciled
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.aut-of-v4
@@ -39,3 +40,18 @@ annotations:
     [[grp.homs.aut-of-v4]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Automorphisms of the cyclic factor are units modulo the cyclic order.
+- atom: grp.pgroups.units-mod-prime-power
+  capability: apply
+  reason: The prime-power unit group has the stated structure and cardinality.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: The rank-two elementary abelian group has the automorphism group and order of its invertible
+    matrix group.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: In characteristic two the automorphism group of the Klein four group is the symmetric group
+    on three points.

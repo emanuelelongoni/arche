@@ -38,7 +38,8 @@ cited_uses:
 - atom: grp.pgroups.linear-code-distance-is-weight
   citation: '[[grp.homs.homomorphism]], [[grp.homs.first-isomorphism]], [[grp.pgroups.linear-code-distance-is-weight]],
     [[grp.pgroups.elementary-abelian]].'
-legacy_target: grp.pgroups.hamming-code
+proves: grp.pgroups.hamming-code
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 - grp.homs.homomorphism
@@ -50,3 +51,14 @@ annotations:
     [[grp.pgroups.elementary-abelian]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The binary word spaces are additive groups and the syndrome map is linear.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Surjectivity onto the r-dimensional binary space gives the cardinality of the kernel.
+- atom: grp.pgroups.linear-code-distance-is-weight
+  capability: apply
+  reason: The minimum distance is the least weight of a nonzero codeword, so testing weights one, two
+    and three suffices.

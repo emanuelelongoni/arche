@@ -1,0 +1,19 @@
+id: grp.pgroups.cyclic-p-group-by-maximal-subgroups
+kind: statement
+cluster: pgroups
+status: draft
+body: A finite $p$-group $G$ is cyclic exactly when it has at most one maximal subgroup. A nontrivial
+  cyclic $p$-group has exactly one.
+source:
+  path: lessons/groups/pgroups/07-frattini-and-burnside-basis.md
+  first: 204
+  last: 214
+references: []
+relations:
+- relation: specialises
+  target: grp.pgroups.cyclic-iff-one-maximal
+  reason: This assertion characterises cyclicity using maximal subgroups.
+requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: read
+  reason: A maximal subgroup is a subgroup maximal among the proper subgroups.

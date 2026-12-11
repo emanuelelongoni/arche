@@ -32,7 +32,8 @@ cited_uses:
   citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
 - atom: grp.pgroups.extraspecial-central-product-decomposition
   citation: '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
-legacy_target: grp.pgroups.extraspecial-normal-form
+proves: grp.pgroups.extraspecial-normal-form
+scope_review: reconciled
 references:
 - grp.pgroups.class-two-identities
 - grp.pgroups.extraspecial-central-product-decomposition
@@ -42,3 +43,11 @@ annotations:
   - '[[grp.pgroups.extraspecial-central-product-decomposition]], [[grp.pgroups.class-two-identities]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.pgroups.extraspecial-central-product-decomposition
+  capability: apply
+  reason: The cosets of the symplectic family form a basis, making reduced words unique modulo the centre.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Swapping the generators within each pair contributes central commutator factors to the collected
+    product.

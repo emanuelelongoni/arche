@@ -1,0 +1,45 @@
+id: grp.permutations.finitary-alternating-group
+kind: definition
+cluster: permutations
+status: draft
+body: |-
+  **Definition (even finitary permutations, $\operatorname{FAlt}(X)$).** Let $X$ be a non-empty set. A finitary permutation $\sigma$ of $X$ is *even* if $\operatorname{sgn}(\sigma) = 1$ and *odd* if $\operatorname{sgn}(\sigma) = -1$, where $\operatorname{sgn}$ is the sign on $\operatorname{FSym}(X)$: the sign of $\sigma|_Y$ on any non-empty finite $Y \supseteq \operatorname{supp}(\sigma)$, which does not depend on $Y$ ([[grp.permutations.finitary-sign]]). The *finitary alternating group* on $X$ is
+
+  $$\operatorname{FAlt}(X) = \lbrace \sigma \in \operatorname{FSym}(X) : \operatorname{sgn}(\sigma) = 1 \rbrace ,$$
+
+  the kernel of $\operatorname{sgn}$. For a finite subset $Y \subseteq X$, write $\operatorname{Alt}_Y = \operatorname{FAlt}(X) \cap \operatorname{Sym}_Y$, the even permutations with support in $Y$.
+
+  Equivalently, $\sigma \in \operatorname{FAlt}(X)$ exactly when $\sigma$ is a product of an even number of transpositions of $X$. Indeed a product of $m$ transpositions has sign $(-1)^m$, and a finitary $\sigma$ is a product of transpositions of a finite set $Y \supseteq \operatorname{supp}(\sigma)$ with at least two points ([[grp.permutations.sign-on-a-finite-set]]); if $X$ has only one point, $\sigma = e$ is the empty product.
+
+  *First properties*, all from [[grp.permutations.finitary-sign]].
+
+  - $\operatorname{FAlt}(X)$ is a normal subgroup of $\operatorname{FSym}(X)$, as a kernel ([[grp.homs.kernel-normal]]). If $X$ has at least two points it has index $2$, because a transposition is odd.
+  - For a finite $Y$ with $m \ge 1$ points, $\operatorname{Alt}_Y$ is a subgroup of $\operatorname{FAlt}(X)$ isomorphic to $A_m$. If $Y \subseteq Y'$ then $\operatorname{Alt}_Y \le \operatorname{Alt}_{Y'}$.
+  - $\operatorname{FAlt}(X) = \bigcup_Y \operatorname{Alt}_Y$ over the finite subsets $Y$ of $X$: an even finitary $\sigma$ lies in $\operatorname{Alt}_Y$ for $Y = \operatorname{supp}(\sigma)$, and in $\operatorname{Alt}_{Y'}$ for every finite $Y' \supseteq Y$.
+  - If $X$ is finite with $n$ points, $\operatorname{FAlt}(X) = \operatorname{Alt}_X \cong A_n$.
+
+  So finite alternating groups are the finite pieces of $\operatorname{FAlt}(X)$. For infinite $X$ the group is simple ([[grp.permutations.finitary-alternating-group-simple]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references:
+- grp.homs.kernel-normal
+- grp.permutations.finitary-alternating-group-simple
+- grp.permutations.finitary-sign
+- grp.permutations.sign-on-a-finite-set
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: FAlt(X) is defined inside FSym(X), and Alt_Y inside Sym_Y.
+- atom: grp.permutations.finitary-sign
+  capability: read
+  reason: The definition needs the sign on FSym(X) to be well defined and a homomorphism.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The finite pieces Alt_Y are copies of the alternating groups A_m.
+relations:
+- relation: generalises
+  target: grp.permutations.alternating-group
+  reason: For a finite set X with n points FAlt(X) is the group of even permutations of X, a copy of
+    A_n; the definition also covers infinite X.

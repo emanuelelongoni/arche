@@ -1,0 +1,31 @@
+id: grp.permutations.finitary-alternating-group-simple
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the finitary alternating group is simple).** Let $X$ be an infinite set. Then $\operatorname{FAlt}(X)$, the group of even permutations of $X$ with finite support ([[grp.permutations.finitary-alternating-group]]), is an infinite simple group.
+
+  *What the hypothesis gives.* The proof of simplicity uses only that $X$ has at least five points: for every set $X$ with at least five points, finite or infinite, $\operatorname{FAlt}(X)$ is simple. For finite $X$ with $n \ge 5$ points this is the simplicity of $A_n$ ([[grp.permutations.an-simple]]), which the proof uses and does not prove again. Infinitude of $X$ is what makes the group infinite, and what makes it different from every $A_n$.
+
+  *The full symmetric group.* The theorem is about $\operatorname{FAlt}(X)$, not about all even-looking permutations of $X$: the sign is defined only for finitary permutations ([[grp.permutations.finitary-sign]]).
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml
+  first: 572
+  last: 572
+references:
+- grp.permutations.an-simple
+- grp.permutations.finitary-alternating-group
+- grp.permutations.finitary-sign
+requires:
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: Defines the group FAlt(X) that the theorem is about.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is that the group is simple.
+relations:
+- relation: generalises
+  target: grp.permutations.an-simple
+  reason: With at least five points in place of infinitely many, the same statement for a finite set
+    is the simplicity of A_n; the group on an infinite set is the union of the finite alternating
+    groups on its finite subsets.

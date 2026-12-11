@@ -27,6 +27,16 @@ details:
   - tech.let-the-group-act
   - tech.act-on-itself-by-translation
   - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Provides the set on which the group acts by left multiplication.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Turns the action into a homomorphism to a permutation group.
+- atom: grp.cosets.core
+  capability: read
+  reason: Describes the largest normal subgroup of H and explains the kernel being measured.
 references: []
 relations:
 - relation: catalogue-instance

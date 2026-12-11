@@ -23,6 +23,13 @@ details:
   - tech.count-fixed-points-mod-p
   - tech.interpret-the-fixed-points
   - tech.frattini-argument
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Gives the laws preserved when only the subgroup elements are allowed to act.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Identifies the restricted stabiliser as the original stabiliser intersected with the subgroup.
 references: []
 relations:
 - relation: catalogue-instance

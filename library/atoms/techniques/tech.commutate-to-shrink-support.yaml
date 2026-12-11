@@ -24,6 +24,13 @@ details:
   - tech.catch-one-generator-and-conjugate
   - tech.write-generators-as-commutators
   - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Identifies the element whose action is compared with the support of the original element.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Keeps the commutator in the chosen normal subgroup.
 references: []
 relations:
 - relation: catalogue-instance

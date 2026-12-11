@@ -24,6 +24,13 @@ details:
   - tech.lift-from-a-quotient
   - tech.take-a-minimal-normal-subgroup
   - tech.climb-by-normalisers
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: read
+  reason: Provides a central subgroup to divide out by exhibiting nontrivial centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Explains why quotienting by the chosen central subgroup lowers the group order.
 references: []
 relations:
 - relation: catalogue-instance

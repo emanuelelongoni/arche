@@ -17,6 +17,14 @@ details:
   - grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
   near:
   - tech.iterate-until-the-chain-stabilises
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Explains why containment of all proposed generators in one member would keep the whole generated group
+    in that member.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Ensures that the finitely many members holding the proposed generators have a single largest one.
 references: []
 relations:
 - relation: catalogue-instance

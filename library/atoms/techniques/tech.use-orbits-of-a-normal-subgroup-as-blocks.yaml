@@ -25,6 +25,13 @@ details:
   - tech.frattini-argument
   - tech.supplement-a-maximal-subgroup
   - tech.catch-one-generator-and-conjugate
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Identifies the subsets sent to one another by the ambient group.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: read
+  reason: Explains why the resulting block system of a primitive action has only the trivial possibilities.
 references: []
 relations:
 - relation: catalogue-instance

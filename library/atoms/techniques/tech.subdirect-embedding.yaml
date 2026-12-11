@@ -15,6 +15,13 @@ details:
   - grp.nilpotent.nilpotent-group
   near:
   - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Provides the coordinatewise group in which the two quotient maps combine.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: Explains why trivial intersection of the two kernels makes the combined map injective.
 references: []
 relations:
 - relation: catalogue-instance

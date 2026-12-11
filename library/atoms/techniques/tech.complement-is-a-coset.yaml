@@ -16,6 +16,13 @@ details:
   - grp.cosets.index-two-parity
   near:
   - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset-partitions
+  capability: read
+  reason: Explains why the one coset other than the subgroup consists of all remaining elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: Interprets index two as the exact number of cosets on either side.
 references: []
 relations:
 - relation: catalogue-instance

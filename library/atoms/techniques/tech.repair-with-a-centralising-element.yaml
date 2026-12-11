@@ -18,6 +18,14 @@ details:
   - x.grp.permutations.class-splitting.20
   near:
   - tech.conjugate-by-relabelling
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Identifies the factors that may be inserted into a conjugator without changing its action on the chosen
+    element.
+- atom: grp.cosets.index-two-parity
+  capability: read
+  reason: Explains why multiplying by the other coset flips the coset or parity of the conjugator.
 references: []
 relations:
 - relation: catalogue-instance

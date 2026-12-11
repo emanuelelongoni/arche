@@ -25,6 +25,13 @@ details:
   - tech.realise-inside-a-concrete-group
   - tech.let-the-group-act
   - tech.act-on-normal-forms
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Gives the action laws to verify for translations.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identifies the right cosets that arise as the orbits of restricted left translation.
 references: []
 relations:
 - relation: catalogue-instance

@@ -11,22 +11,22 @@ body: |-
 
   *The action.* $g (z, 1) = (az + b, cz + d)$. This vector is not $0$, because $g$ is invertible. If $cz + d \ne 0$ it spans the point $(az + b)/(cz + d)$; if $cz + d = 0$ it spans $\infty$. Likewise $g (1, 0) = (a, c)$ spans $a/c$ if $c \ne 0$ and $\infty$ if $c = 0$. So the formula is the action on lines, which is an action of $GL_2(F)$ by [[grp.linear.kernel-on-lines]].
 
-  *Faithfulness.* By [[grp.linear.kernel-on-lines]] a matrix fixes every point exactly when it is scalar, so the kernel of the action is $Z$, and the induced action of $PGL_2(F) = GL_2(F)/Z$ is well defined and faithful ([[grp.actions.kernel-of-action]]). Two matrices $g, h$ give the same Möbius map exactly when $h^{-1} g$ fixes every point, that is, lies in $Z$, that is, $g = \lambda h$ with $\lambda \in F^\ast$. The rule for products is the second axiom of an action, $(gh) \cdot z = g \cdot (h \cdot z)$. $\blacksquare$
+  *Faithfulness.* By [[grp.linear.kernel-on-lines]] a matrix fixes every point exactly when it is scalar, so the kernel of the action is $Z$, and the induced action of $PGL_2(F) = GL_2(F)/Z$ is well defined and faithful ([[grp.actions.permutation-representation]]). Two matrices $g, h$ give the same Möbius map exactly when $h^{-1} g$ fixes every point, that is, lies in $Z$, that is, $g = \lambda h$ with $\lambda \in F^\ast$. The rule for products is the second axiom of an action, $(gh) \cdot z = g \cdot (h \cdot z)$. $\blacksquare$
 source:
   path: lessons/groups/linear/06-projective-line.md
   first: 189
   last: 202
 cited_uses:
-- atom: grp.actions.kernel-of-action
-  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+- atom: grp.actions.permutation-representation
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
 - atom: grp.linear.kernel-on-lines
-  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+  citation: '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
 legacy_target: grp.linear.projective-line-action
 references:
-- grp.actions.kernel-of-action
+- grp.actions.permutation-representation
 - grp.linear.kernel-on-lines
 annotations:
   uses_note:
-  - '[[grp.linear.kernel-on-lines]], [[grp.actions.kernel-of-action]].'
+  - '[[grp.linear.kernel-on-lines]], [[grp.actions.permutation-representation]].'
   packaging:
   - Direct.

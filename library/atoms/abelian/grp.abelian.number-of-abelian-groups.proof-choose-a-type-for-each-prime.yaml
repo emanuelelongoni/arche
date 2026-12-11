@@ -37,7 +37,8 @@ cited_uses:
 - atom: grp.products.direct-product
   citation: '[[grp.abelian.finite-structure]], [[grp.abelian.isomorphism-criterion]], [[grp.products.direct-product]],
     and for chains [[grp.abelian.invariant-factors]].'
-legacy_target: grp.abelian.number-of-abelian-groups
+proves: grp.abelian.number-of-abelian-groups
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.abelian.invariant-factors
@@ -51,3 +52,14 @@ annotations:
     and for chains [[grp.abelian.invariant-factors]].'
   packaging:
   - 'Direct: a bijection, then a count.'
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Every group decomposes into prime-power cyclic factors, and any given list determines its isomorphism
+    class.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The unique divisor chain gives the alternate count with a fixed product.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Taking the product of the cyclic groups with chosen prime-power orders realises each list.

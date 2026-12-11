@@ -28,7 +28,8 @@ cited_uses:
   citation: '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.abelian.free-abelian-universal-property]], [[grp.products.internal-product-of-many]].'
-legacy_target: grp.abelian.surjection-onto-free-splits
+proves: grp.abelian.surjection-onto-free-splits
+scope_review: reconciled
 references:
 - grp.abelian.eg-splitting-a-map-onto-z2
 - grp.abelian.free-abelian-universal-property
@@ -42,3 +43,10 @@ annotations:
   packaging:
   - Construction (part 1), then a direct check of the two conditions for an internal direct sum (part
     2).
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: Chosen preimages of the basis vectors extend uniquely to a homomorphism into the domain.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The image of the section and the kernel cover the domain and meet only at zero.

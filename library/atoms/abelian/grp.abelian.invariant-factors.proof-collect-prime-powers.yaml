@@ -44,7 +44,8 @@ cited_uses:
 - atom: grp.products.internal-product-of-many
   citation: '[[grp.abelian.finite-structure]] (existence of a primary cyclic decomposition and uniqueness
     of its orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
-legacy_target: grp.abelian.invariant-factors
+proves: grp.abelian.invariant-factors
+scope_review: reconciled
 references:
 - grp.abelian.finite-structure
 - grp.foundations.subgroups-of-cyclic
@@ -56,3 +57,21 @@ annotations:
     orders), [[grp.products.crt]], [[grp.products.internal-product-of-many]], [[grp.foundations.subgroups-of-cyclic]].'
   packaging:
   - Direct. Existence by construction; uniqueness by reduction to the uniqueness of elementary divisors.
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Existence and uniqueness of elementary divisors allow the prime-power factors to be regrouped
+    and later recovered.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The prime-power parts of a cyclic group are its cyclic subgroups of those orders.
+- atom: grp.products.crt
+  capability: apply
+  reason: A product of cyclic groups of pairwise coprime orders is cyclic, with order the product of the
+    orders.
+- atom: grp.products.internal-product-of-many
+  capability: apply
+  reason: Regrouping factors of an internal direct product preserves uniqueness of component expressions.
+- atom: grp.abelian.exponent-of-a-group
+  capability: apply
+  reason: The largest factor order is the least positive common exponent of the divisor chain.

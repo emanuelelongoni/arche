@@ -7,8 +7,6 @@ body: |-
 
   *Idea.* A Smith normal form of $A$ describes the group $\mathbb{Z}^n / R(A)$, which does not depend on the choice of $P$ and $Q$. The invariants of that group are unique, and they determine the diagonal.
 
-  This proves only the last claim of part 2, that $A$ has exactly one Smith normal form. It does not give part 1 or the formula $\Delta_k(A) = d_1 \cdots d_k$; those come from Proof A.
-
   Let $D = PAQ$ and $D' = P'AQ'$ be Smith normal forms of $A$, with diagonal entries $d_1 \mid \cdots \mid d_r$ and $d'_1 \mid \cdots \mid d'_{r'}$. By part 2 of [[grp.abelian.quotient-from-the-diagonal]],
 
   $$C_{d_1} \times \cdots \times C_{d_r} \times \mathbb{Z}^{n-r} \;\cong\; \mathbb{Z}^n / R(A) \;\cong\; C_{d'_1} \times \cdots \times C_{d'_{r'}} \times \mathbb{Z}^{n-r'} .$$
@@ -23,7 +21,8 @@ cited_uses:
   citation: '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
 - atom: grp.abelian.quotient-from-the-diagonal
   citation: '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
-legacy_target: grp.abelian.smith-normal-form-unique
+proves: grp.abelian.smith-form-diagonal-unique
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-invariants-unique
 - grp.abelian.quotient-from-the-diagonal
@@ -32,3 +31,12 @@ annotations:
   - '[[grp.abelian.quotient-from-the-diagonal]], [[grp.abelian.finitely-generated-invariants-unique]].'
   packaging:
   - Direct, through the group $\mathbb{Z}^n / R(A)$.
+requires:
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: Each proposed diagonal describes the same quotient of the original integer lattice by the original
+    row subgroup.
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: apply
+  reason: The free rank and nontrivial invariant factors recover the diagonal, including how many entries
+    equal one.

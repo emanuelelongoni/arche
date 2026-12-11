@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.abelian.product-of-cyclics-covers
   citation: '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (Proof
     B only).'
-legacy_target: grp.abelian.subgroups-of-n-generated
+proves: grp.abelian.subgroups-of-n-generated
+scope_review: reconciled
 references:
 - grp.abelian.aligned-bases
 - grp.abelian.product-of-cyclics-covers
@@ -34,3 +35,16 @@ annotations:
   - '[[grp.abelian.product-of-cyclics-covers]] (part 3), [[grp.abelian.aligned-bases]] (Proof B only).'
   packaging:
   - A reduction to $\mathbb{Z}^n$, then the theorem on aligned bases.
+requires:
+- atom: grp.abelian.product-of-cyclics-covers
+  capability: apply
+  reason: The chosen generators define a surjection from the integer coordinate group onto the abelian
+    group.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Pulling the given subgroup back along that surjection gives a subgroup of the integer coordinate
+    group.
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: The extremal-homomorphism proof provides at most n generators for the pulled-back subgroup without
+    assuming it finitely generated.

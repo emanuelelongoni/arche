@@ -40,7 +40,8 @@ cited_uses:
     of this one; [[grp.abelian.prufer-group-from-a-chain-of-roots]]; [[grp.abelian.subgroups-of-prufer]];
     [[grp.abelian.divisible-closure]]. Choosing a chain of roots for every $b \in B$ at once is a further
     appeal to the axiom of choice.'
-legacy_target: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+proves: grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+scope_review: reconciled
 references:
 - grp.abelian.divisible-closure
 - grp.abelian.divisible-subgroup-is-summand
@@ -57,3 +58,19 @@ annotations:
   packaging:
   - Directness by contradiction; "everything" by induction on the exponent of the order. The technique
     is [[tech.do-linear-algebra-over-fp]].
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Successive p-th roots can be chosen because multiplication by p is surjective.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A basis of the vector space of elements killed by p indexes the root chains.
+- atom: grp.abelian.prufer-group-from-a-chain-of-roots
+  capability: apply
+  reason: Each compatible root chain extending a nonzero element of order p generates a Prüfer group.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The chosen cyclic subgroup of order p is the p-torsion of its Prüfer group.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The sum of the Prüfer subgroups is divisible, so the corrections can be made inside the sum.

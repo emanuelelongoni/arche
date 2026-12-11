@@ -20,7 +20,8 @@ cited_uses:
 - atom: grp.abelian.free-abelian-universal-property
   citation: '[[grp.abelian.free-abelian-universal-property]] (consequence 1); from linear algebra over
     $\mathbb{Q}$, that $n + 1$ vectors in a space of dimension $n$ are dependent.'
-legacy_target: grp.abelian.rank-well-defined
+proves: grp.abelian.rank-well-defined
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-universal-property
 annotations:
@@ -29,3 +30,11 @@ annotations:
     that $n + 1$ vectors in a space of dimension $n$ are dependent.'
   packaging:
   - Two inequalities, each direct from the bound of Step 2.
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: Finite bases identify the group with an integer lattice inside a rational vector space.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: A basis is independent over the integers and stays independent over the rationals by clearing
+    denominators.

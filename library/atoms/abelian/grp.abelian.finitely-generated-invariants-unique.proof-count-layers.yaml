@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.foundations.order-of-power]], [[grp.homs.first-isomorphism]], [[grp.abelian.finitely-generated-structure]]
     for the last sentence.'
-legacy_target: grp.abelian.finitely-generated-invariants-unique
+proves: grp.abelian.finitely-generated-invariants-unique
+scope_review: reconciled
 references:
 - grp.abelian.finitely-generated-structure
 - grp.foundations.order-of-power
@@ -41,3 +42,14 @@ annotations:
     for the last sentence.'
   packaging:
   - An invariant of isomorphism, computed in each factor and then decoded.
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The images of the successive prime power maps are subgroups preserved by any isomorphism.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The successive power layers of each finite cyclic factor either have one element or p elements.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The sizes of the relevant cyclic factor quotients and free-coordinate quotients give the size
+    of the whole layer.

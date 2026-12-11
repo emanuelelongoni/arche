@@ -27,7 +27,8 @@ cited_uses:
 - atom: grp.abelian.power-and-torsion-subgroups
   citation: '[[grp.abelian.character]], [[grp.abelian.character-extension]], [[grp.abelian.power-and-torsion-subgroups]],
     [[grp.abelian.isomorphism-criterion]].'
-legacy_target: grp.abelian.dual-group
+proves: grp.abelian.dual-group
+scope_review: reconciled
 references:
 - grp.abelian.character
 - grp.abelian.character-extension
@@ -39,3 +40,16 @@ annotations:
     [[grp.abelian.isomorphism-criterion]].'
   packaging:
   - 'Direct: compare invariants, then quote a criterion.'
+requires:
+- atom: grp.abelian.character-group-properties
+  capability: apply
+  reason: The characters killed by n are precisely those trivial on the n-th power subgroup.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: The annihilator of the power subgroup has order equal to its index.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The index of the power subgroup is the size of the n-torsion.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: Equal killed-subgroup sizes for all n imply that the two finite abelian groups are isomorphic.

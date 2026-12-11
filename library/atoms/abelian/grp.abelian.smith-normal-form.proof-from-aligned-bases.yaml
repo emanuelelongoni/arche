@@ -17,7 +17,7 @@ body: |-
 
   $$PAQ = P\,(C D_k \mid 0) = (PC\, D_k \mid 0) = \begin{pmatrix} D_k & 0 \\ 0 & 0 \end{pmatrix},$$
 
-  which is in Smith normal form. $\blacksquare$
+  which is in Smith normal form. Since multiplication by $P$ and $Q$ preserves rational rank, the rank of $A$ equals the number $k$ of nonzero entries of this diagonal. $\blacksquare$
 source:
   path: lessons/groups/abelian/10-smith-normal-form.md
   first: 328
@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.abelian.surjection-onto-free-splits
   citation: '[[grp.abelian.aligned-bases]] (Proof B), [[grp.abelian.bases-and-unimodular-matrices]], [[grp.abelian.surjection-onto-free-splits]],
     [[grp.abelian.rank-well-defined]].'
-legacy_target: grp.abelian.smith-normal-form
+proves: grp.abelian.smith-form-unimodular
+scope_review: reconciled
 references:
 - grp.abelian.aligned-bases
 - grp.abelian.bases-and-unimodular-matrices
@@ -51,3 +52,18 @@ annotations:
     A also shows that every unimodular matrix $U$ is such a product: its Smith normal form $PUQ$ has determinant
     $\pm 1$ and positive diagonal entries, so it is $I$, and $U = P^{-1} Q^{-1}$, a product of elementary
     matrices because the inverse of an elementary matrix is elementary.'
+requires:
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: Applying the extremal-homomorphism argument to the row subgroup aligns its basis with the ambient
+    coordinates.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: Matrices whose rows form integer bases are unimodular, giving both allowed coordinate changes.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The surjection from row coefficients onto the free coordinate group has a section.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: A basis of the kernel together with lifted basis vectors has as many elements as the original
+    integer basis.

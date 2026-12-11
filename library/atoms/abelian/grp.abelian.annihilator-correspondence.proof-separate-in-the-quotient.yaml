@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* An element outside $H$ is not the identity in $G/H$, so a character of $G/H$ sees it; pulled back to $G$, that character lies in $H^\perp$ and is not $1$ at the element.
 
-  Let $g \in G$ with $g \notin H$. Then $gH \ne H$ in the finite abelian group $G/H$, so by part 4 of [[grp.abelian.character-extension]] applied to $G/H$, some $\lambda \in \widehat{G/H}$ has $\lambda(gH) \ne 1$. Then $\chi = \lambda \circ q$ is a character of $G$, trivial on $H$, with $\chi(g) \ne 1$. So $g \notin (H^\perp)_\perp$. This shows $(H^\perp)_\perp \subseteq H$, and the reverse inclusion holds because every element of $H^\perp$ is $1$ on $H$.
+  Let $g \in G$ with $g \notin H$. Then $gH \ne H$ in the finite abelian group $G/H$, so by part 4 of [[grp.abelian.character-extension]] applied to $G/H$, some $\lambda \in \widehat{G/H}$ has $\lambda(gH) \ne 1$. Writing $q:G\to G/H$ for the quotient map, let $\chi = \lambda \circ q$. It is a character of $G$, trivial on $H$, with $\chi(g) \ne 1$. So $g \notin (H^\perp)_\perp$. This shows $(H^\perp)_\perp \subseteq H$, and the reverse inclusion holds because every element of $H^\perp$ is $1$ on $H$.
 
-  For $X \le \widehat{G}$, apply what was just proved to the finite abelian group $\widehat{G}$ and its subgroup $X$: $X$ is the set of $\chi \in \widehat{G}$ on which every element of the annihilator of $X$ in $\widehat{\widehat{G}}$ takes the value $1$. By [[grp.abelian.double-dual]], those elements are the $\mathrm{ev}_g$ with $g \in X_\perp$ (as in Proof A). So $X = \lbrace \chi : \chi(g) = 1 \text{ for all } g \in X_\perp \rbrace = (X_\perp)^\perp$. $\blacksquare$
+  For $X \le \widehat{G}$, apply what was just proved to the finite abelian group $\widehat{G}$ and its subgroup $X$: $X$ is the set of $\chi \in \widehat{G}$ on which every element of the annihilator of $X$ in $\widehat{\widehat{G}}$ takes the value $1$. By [[grp.abelian.double-dual]], those elements are the $\mathrm{ev}_g$ with $g \in X_\perp$. So $X = \lbrace \chi : \chi(g) = 1 \text{ for all } g \in X_\perp \rbrace = (X_\perp)^\perp$. $\blacksquare$
 source:
   path: lessons/groups/abelian/08-characters.md
   first: 492
@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.abelian.character-extension]] (part 4, for the quotient $G/H$ and, in the second paragraph,
     for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
-legacy_target: grp.abelian.annihilator-correspondence
+proves: grp.abelian.double-annihilator
+scope_review: reconciled
 references:
 - grp.abelian.character-extension
 - grp.abelian.double-dual
@@ -35,3 +36,14 @@ annotations:
     for the quotient $\widehat{G}/X$), [[grp.abelian.double-dual]], [[grp.homs.quotient-universal-property]].'
   packaging:
   - 'Contrapositive: an element outside $H$ is shown to lie outside $(H^\perp)_\perp$.'
+requires:
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: A character of the quotient detects any nonidentity coset.
+- atom: grp.abelian.double-dual
+  capability: apply
+  reason: Evaluation identifies annihilating characters of the dual with elements in the reverse annihilator.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: An element outside H gives a nonidentity coset, and composing with the quotient projection gives
+    a character of G.

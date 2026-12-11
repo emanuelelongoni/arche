@@ -1,0 +1,19 @@
+id: grp.abelian.invariant-factor-generator-count
+kind: statement
+cluster: abelian
+status: draft
+body: For a finite abelian group with $r$ invariant factors greater than one, the least number of generators
+  is $r$. In particular the trivial group, whose invariant factor list is empty, needs zero generators.
+source:
+  path: lessons/groups/abelian/07-invariant-factors.md
+  first: 150
+  last: 159
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.generators-and-invariant-factors
+  reason: The minimum number of generators is the first assertion of the generator-count theorem.
+requires:
+- atom: grp.abelian.invariant-factor-chain
+  capability: read
+  reason: The statement counts the cyclic factors in the unique divisor chain.

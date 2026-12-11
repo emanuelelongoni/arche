@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
-legacy_target: grp.abelian.subgroups-and-quotients-match
+proves: grp.abelian.subgroups-and-quotients-match
+scope_review: reconciled
 references:
 - grp.abelian.annihilator-correspondence
 - grp.abelian.dual-group
@@ -35,3 +36,13 @@ annotations:
   - '[[grp.abelian.annihilator-correspondence]], [[grp.abelian.dual-group]], [[grp.homs.first-isomorphism]].'
   packaging:
   - 'Direct: an explicit bijection on the set of subgroups.'
+requires:
+- atom: grp.abelian.annihilator-correspondence
+  capability: apply
+  reason: Annihilators give an inclusion-reversing bijection and identify the dual of the quotient.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: A finite abelian group, its subgroups, and its quotients are each isomorphic to their own duals.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient by the annihilator corresponds to the dual of the original subgroup.

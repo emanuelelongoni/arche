@@ -3,7 +3,7 @@ kind: proof
 cluster: abelian
 status: draft
 body: |-
-  **Proof of parts 1, 2 and 4 of the torsion theorem.**
+  **Proof of the torsion subgroup and quotient properties.**
 
   *Idea.* If $mx = 0$ and $ny = 0$, then $mn$ kills $x + y$; this is where commutativity is used.
 
@@ -19,7 +19,8 @@ source:
 cited_uses:
 - atom: grp.homs.first-isomorphism
   citation: '[[grp.homs.first-isomorphism]].'
-legacy_target: grp.abelian.torsion-subgroup
+proves: grp.abelian.torsion-subgroup-properties
+scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
 annotations:
@@ -27,3 +28,14 @@ annotations:
   - '[[grp.homs.first-isomorphism]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: If a positive multiple of a coset vanishes, that multiple of its representative lies in the
+    torsion subgroup.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A positive integer annihilating an element also annihilates its image under a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: An isomorphism carrying torsion onto torsion induces an isomorphism of the quotients.

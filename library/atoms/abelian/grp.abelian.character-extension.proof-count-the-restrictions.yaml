@@ -11,7 +11,7 @@ body: |-
 
   *The kernel.* Let $q : G \to G/H$ be the quotient map. A character $\chi$ of $G$ that is trivial on $H$ factors as $\chi = \bar\chi \circ q$ for exactly one character $\bar\chi$ of $G/H$ ([[grp.homs.quotient-universal-property]]), and for every character $\lambda$ of $G/H$, $\lambda \circ q$ is a character of $G$ trivial on $H$. So $H^\perp$ is in bijection with $\widehat{G/H}$, and by the count just made for the finite abelian group $G/H$, $|H^\perp| = |G/H| = [G : H]$.
 
-  *The image.* $\operatorname{res}_H$ is a homomorphism with kernel $H^\perp$. By [[grp.homs.first-isomorphism]] its image has $|\widehat{G}| / |H^\perp| = |G| / [G : H] = |H|$ elements ([[grp.cosets.lagrange]]). The image is a subgroup of $\widehat{H}$, which has $|H|$ elements by the count applied to $H$. So the image is all of $\widehat{H}$: every $\psi$ extends. The extensions of $\psi$ form a fibre of $\operatorname{res}_H$, which is a coset of the kernel $H^\perp$, so there are exactly $[G : H]$ of them. This gives parts 1, 2 and 3; part 4 follows from part 1 as in Proof A. $\blacksquare$
+  *The image.* $\operatorname{res}_H$ is a homomorphism with kernel $H^\perp$. By [[grp.homs.first-isomorphism]] its image has $|\widehat{G}| / |H^\perp| = |G| / [G : H] = |H|$ elements ([[grp.cosets.lagrange]]). The image is a subgroup of $\widehat{H}$, which has $|H|$ elements by the count applied to $H$. So the image is all of $\widehat{H}$: every $\psi$ extends. The extensions of $\psi$ form a fibre of $\operatorname{res}_H$, which is a coset of the kernel $H^\perp$, so there are exactly $[G : H]$ of them. For point separation, any $g \ne e$ of order $n$ is detected by the character of $\langle g \rangle$ that sends $g$ to a primitive $n$-th root of unity. Extending that character to $G$ detects $g$, and detecting $gh^{-1}$ separates any two distinct $g,h$. $\blacksquare$
 source:
   path: lessons/groups/abelian/08-characters.md
   first: 376
@@ -35,7 +35,8 @@ cited_uses:
 - atom: grp.homs.quotient-universal-property
   citation: '[[grp.abelian.p-group-product-of-cyclics]], [[grp.abelian.dual-of-product]], [[grp.abelian.dual-of-cyclic]],
     [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
-legacy_target: grp.abelian.character-extension
+proves: grp.abelian.character-extension
+scope_review: reconciled
 references:
 - grp.abelian.dual-of-cyclic
 - grp.abelian.dual-of-product
@@ -49,3 +50,25 @@ annotations:
     [[grp.homs.quotient-universal-property]], [[grp.homs.first-isomorphism]], [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: a count.'
+requires:
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The finite group decomposes into cyclic subgroups.
+- atom: grp.abelian.dual-of-product
+  capability: apply
+  reason: The dual is a product of the duals of the cyclic factors.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: Each cyclic factor has the same size as its dual and has a character detecting its generator.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The characters trivial on H correspond exactly to the characters of the quotient by H.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The order of the restriction image equals the order of its domain divided by that of its kernel.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The extensions of a fixed character form a coset of the restriction kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index of H and the cardinality of the quotient are equal.

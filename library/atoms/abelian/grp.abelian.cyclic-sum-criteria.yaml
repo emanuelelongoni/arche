@@ -1,0 +1,22 @@
+id: grp.abelian.cyclic-sum-criteria
+kind: statement
+cluster: abelian
+status: draft
+body: For an abelian group $A$, the following are equivalent. First, $A$ is the internal direct sum of
+  cyclic subgroups. Second, $A$ is isomorphic to an external direct sum of cyclic groups. Third, $A$ has
+  a generating set $X$ of nonzero elements such that if $x_1,\dots,x_k$ are distinct members and $\sum_{j=1}^k
+  n_jx_j=0$, then every $n_jx_j$ is zero.
+source:
+  path: lessons/groups/abelian/12-not-sums-of-cyclics.md
+  first: 134
+  last: 144
+references: []
+relations:
+- relation: illuminates
+  target: grp.abelian.sum-of-cyclic-groups
+  reason: The equivalence identifies the internal, external and generating-set descriptions of the same
+    class of groups.
+requires:
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The assertion compares three descriptions of a direct sum of cyclic groups.

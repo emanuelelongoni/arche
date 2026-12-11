@@ -1,0 +1,19 @@
+id: grp.abelian.smith-form-diagonal-unique
+kind: statement
+cluster: abelian
+status: draft
+body: If an integer matrix $A$ has two Smith normal forms, then their diagonals agree, including the number
+  of positive entries and their values in order. Consequently the two Smith normal forms are equal.
+source:
+  path: lessons/groups/abelian/10-smith-normal-form.md
+  first: 161
+  last: 172
+references: []
+relations:
+- relation: specialises
+  target: grp.abelian.smith-normal-form-unique
+  reason: Equality of the diagonals is the uniqueness conclusion of the determinantal-divisor theorem.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The allowed diagonals have positive entries, each dividing the next, followed by zeros.

@@ -24,7 +24,8 @@ cited_uses:
 - atom: grp.abelian.relation-matrix
   citation: '[[grp.abelian.relation-matrix]] (parts 2, 4 and 5), and that the determinant is linear in
     each row and vanishes on a matrix with two equal rows.'
-legacy_target: grp.abelian.smith-normal-form-unique
+proves: grp.abelian.smith-normal-form-unique
+scope_review: reconciled
 references:
 - grp.abelian.relation-matrix
 annotations:
@@ -33,3 +34,7 @@ annotations:
     and vanishes on a matrix with two equal rows.'
   packaging:
   - An invariant of the operations, computed once for $A$ and once for $D$.
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The determinantal divisors are gcds of minors and the Smith diagonal is a divisor chain.

@@ -233,10 +233,13 @@
     ]
   },
   "grp.foundations.idempotent-is-identity": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in a group the only solution of x x = x is the identity"
+    "description": "in a group the only solution of x x = x is the identity",
+    "successors": [
+      "grp.foundations.idempotent-is-identity"
+    ]
   },
   "lesson.grp.homs.kernels-and-projections": {
     "state": "source-document",
@@ -285,10 +288,13 @@
     "description": "for n >= 5 a homomorphism from A_n is injective or trivial, and a homomorphism from S_n is injective, trivial, or has image of order 2"
   },
   "grp.foundations.integers-mod-n": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "addition and multiplication of residue classes mod n are well defined; (Z/n, +) is a group of order n and (Z/n, x) is a monoid"
+    "description": "addition and multiplication of residue classes mod n are well defined; (Z/n, +) is a group of order n and (Z/n, x) is a monoid",
+    "successors": [
+      "grp.foundations.eg-residues-under-addition"
+    ]
   },
   "grp.homs.order-of-image": {
     "state": "split-source",
@@ -329,10 +335,13 @@
     "document": "migration/lessons/groups/foundations/09-subgroup-lattice.json"
   },
   "grp.foundations.idempotent-in-finite-semigroup": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "every non-empty finite semigroup contains an element x with x x = x"
+    "description": "every non-empty finite semigroup contains an element x with x x = x",
+    "successors": [
+      "grp.foundations.idempotent-in-finite-semigroup"
+    ]
   },
   "lesson.grp.order.poset": {
     "state": "source-document",
@@ -345,28 +354,40 @@
     "document": "migration/lessons/groups/order/06-chains-and-antichains.json"
   },
   "grp.foundations.order-invariants": {
-    "state": "planned",
-    "incoming_atoms": 4,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "|g^-1| = |g|, |h g h^-1| = |g|, and |ab| = |ba|"
+    "description": "|g^-1| = |g|, |h g h^-1| = |g|, and |ab| = |ba|",
+    "successors": [
+      "grp.foundations.order-of-conjugate"
+    ]
   },
   "grp.foundations.left-axioms-suffice": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a semigroup with a left identity e in which every a has some a' with a' a = e is a group"
+    "description": "a semigroup with a left identity e in which every a has some a' with a' a = e is a group",
+    "successors": [
+      "grp.foundations.one-sided-axioms"
+    ]
   },
   "grp.foundations.false-cancellative-semigroup-is-group": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a semigroup with both cancellation laws is a group"
+    "description": "a semigroup with both cancellation laws is a group",
+    "successors": [
+      "grp.foundations.false-cancellative-semigroup-is-group"
+    ]
   },
   "grp.foundations.finite-cancellative-semigroup": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a non-empty finite semigroup with left and right cancellation is a group"
+    "description": "a non-empty finite semigroup with left and right cancellation is a group",
+    "successors": [
+      "grp.foundations.finite-cancellative-semigroup"
+    ]
   },
   "lesson.grp.order.zorn-equivalents": {
     "state": "source-document",
@@ -374,16 +395,22 @@
     "document": "migration/lessons/groups/order/08-zorn-equivalents.json"
   },
   "grp.foundations.identity-unique": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "if an operation has a left identity e and a right identity f then e = f; so a two-sided identity is unique"
+    "description": "if an operation has a left identity e and a right identity f then e = f; so a two-sided identity is unique",
+    "successors": [
+      "grp.foundations.neutral-element-unique"
+    ]
   },
   "grp.foundations.inverse-in-monoid-unique": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique"
+    "description": "in a monoid, if l a = e and a r = e then l = r; so a two-sided inverse is unique",
+    "successors": [
+      "grp.foundations.inverse-in-a-monoid-unique"
+    ]
   },
   "grp.foundations.finite-group-finite-orders": {
     "state": "resolved",
@@ -647,10 +674,13 @@
     "description": "the groups of order 12 that arise as C_3 x| (order 4) or (order 4) x| C_3 are C_12, C_6 x C_2, D_6, the dicyclic group C_3 x| C_4 and A_4, pairwise non-isomorphic"
   },
   "grp.homs.units-mod-p-cyclic": {
-    "state": "planned",
-    "incoming_atoms": 6,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/groups/homomorphisms/plan.yaml",
-    "description": "the unit group of Z/p is cyclic of order p - 1 for every prime p"
+    "description": "the unit group of Z/p is cyclic of order p - 1 for every prime p",
+    "successors": [
+      "grp.foundations.units-mod-prime-cyclic"
+    ]
   },
   "lesson.grp.products.order-pq-and-metacyclic": {
     "state": "source-reference-only",
@@ -757,16 +787,25 @@
     "description": "the word problem for a finite presentation asks for a procedure deciding whether a word has value e; likewise the conjugacy and the isomorphism problems; stated without proof: there are finite presentations for which no such procedure exists (Novikov, Boone)"
   },
   "grp.foundations.false-latin-square-is-group": {
-    "state": "planned",
-    "incoming_atoms": 3,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a Latin square with an identity row and column is the table of a group"
+    "description": "a Latin square with an identity row and column is the table of a group",
+    "successors": [
+      "grp.foundations.false-latin-square-is-a-group-table"
+    ]
   },
   "grp.foundations.binary-operation": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "a binary operation on a set; closure; associative and commutative operations; the Cayley table"
+    "description": "a binary operation on a set; closure; associative and commutative operations; the Cayley table",
+    "successors": [
+      "grp.foundations.operation",
+      "grp.foundations.associativity",
+      "grp.foundations.commutative-operation",
+      "grp.foundations.cayley-table"
+    ]
   },
   "grp.free.residually-finite": {
     "state": "planned",
@@ -834,10 +873,13 @@
     "description": "the order of an element of GL_2(F_q) divides q^2 - 1 or p(q-1); the exponent of GL_2(F_q) is p(q^2 - 1)"
   },
   "grp.foundations.latin-square": {
-    "state": "planned",
-    "incoming_atoms": 2,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "in the Cayley table of a finite group every element occurs exactly once in each row and each column"
+    "description": "in the Cayley table of a finite group every element occurs exactly once in each row and each column",
+    "successors": [
+      "grp.foundations.cayley-table-latin"
+    ]
   },
   "lesson.grp.free.coset-enumeration": {
     "state": "source-reference-only",
@@ -1090,10 +1132,13 @@
     "description": "if the terms of the lower central series intersect in 1 then the group is nilpotent"
   },
   "grp.foundations.false-power-of-product": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "(ab)^n = a^n b^n in every group"
+    "description": "(ab)^n = a^n b^n in every group",
+    "successors": [
+      "grp.foundations.false-powers-of-a-product-split"
+    ]
   },
   "grp.nilpotent.frattini-of-nilpotent": {
     "state": "planned",
@@ -1527,10 +1572,13 @@
     "description": "the centre of G/N is the image of the centre of G; witness S_3 modulo A_3"
   },
   "grp.foundations.false-inverse-of-product-same-order": {
-    "state": "planned",
-    "incoming_atoms": 1,
+    "state": "resolved",
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
-    "description": "(ab)^-1 = a^-1 b^-1 in every group"
+    "description": "(ab)^-1 = a^-1 b^-1 in every group",
+    "successors": [
+      "grp.foundations.false-inverse-of-product-keeps-the-order"
+    ]
   },
   "grp.cosets.centraliser-normal-in-normaliser": {
     "state": "planned",
@@ -1551,7 +1599,7 @@
   },
   "grp.foundations.general-linear-group": {
     "state": "planned",
-    "incoming_atoms": 2,
+    "incoming_atoms": 0,
     "plan": "migration/source/blueprint/grp.foundations.yaml",
     "description": "GL_n(F), the invertible n by n matrices over a field F; over a commutative ring, the matrices whose determinant is a unit"
   },

@@ -23,7 +23,8 @@ cited_uses:
   citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
 - atom: grp.free.word-monoid
   citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
-legacy_target: grp.free.free-groups-torsion-free
+proves: grp.free.free-groups-torsion-free
+scope_review: reconciled
 references:
 - grp.free.cyclically-reduced-word
 - grp.free.reduced-words-form-a-group
@@ -33,3 +34,14 @@ annotations:
   - '[[grp.free.cyclically-reduced-word]], [[grp.free.reduced-words-form-a-group]], [[grp.free.word-monoid]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Raise the cyclic reduction to a power without cancellation and recover the same conjugating
+    part.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Take formal inverses and count the lengths of concatenation.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: Identify the group inverse with the formal inverse.

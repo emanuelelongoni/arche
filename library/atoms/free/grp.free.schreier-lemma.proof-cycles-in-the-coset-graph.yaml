@@ -13,7 +13,7 @@ body: |-
 
   $$\overline{p_0}\, (w_1 w_2 \cdots w_r)\, \overline{p_r}^{\,-1} = \prod_{i=1}^{r} \overline{p_{i-1}}\, w_i\, \overline{p_i}^{\,-1},$$
 
-  since the inner factors cancel. The $i$-th factor is the element attached to the $i$-th edge if it is traversed forwards, and the inverse of the element attached to it if it is traversed backwards: that is the pairing of $s$ and $s^{-1}$ in Proof A, read off the picture. A closed walk at $H$ has $\overline{p_0} = \overline{p_r} = e$. So every element of $H$ is a product of the elements attached to edges and their inverses. Each attached element lies in $H$ by statement 1, proved in Proof A by one line, so the attached elements generate $H$: statement 2. There are $kn$ edges: statement 3. $\blacksquare$
+  since the inner factors cancel. The $i$-th factor is the element attached to the $i$-th edge if it is traversed forwards, and the inverse of the element attached to it if it is traversed backwards: for a backward step from $Hu$ to $Ht$ the forward label from $Ht$ to $Hu$ contributes $tsu^{-1}$ and the backward factor is $us^{-1}t^{-1}$. A closed walk at $H$ has $\overline{p_0} = \overline{p_r} = e$. So every element of $H$ is a product of the elements attached to edges and their inverses. Each attached element lies in $H$ because $ts$ and $\overline{ts}$ are in the same right coset, so the attached elements generate $H$: statement 2. If $[G:H]=k$ and $|S|=n$ are finite, there are $kn$ edges, giving statement 3. $\blacksquare$
 source:
   path: lessons/groups/free/02-finitely-generated-groups.md
   first: 331
@@ -25,7 +25,8 @@ cited_uses:
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
 - atom: grp.foundations.generated-subgroup
   citation: '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
-legacy_target: grp.free.schreier-lemma
+proves: grp.free.schreier-lemma
+scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.index
@@ -36,3 +37,16 @@ annotations:
   - '[[grp.foundations.generated-subgroup]], [[grp.cosets.coset]], [[grp.cosets.index]].'
   packaging:
   - Direct; induction on the length of a walk.
+requires:
+- atom: grp.free.coset-graph
+  capability: apply
+  reason: Represent words as walks, with each inverse letter traversing the corresponding edge backwards.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Check the two representatives of each right coset give the stated factor in H.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Read every element of H as a word in the chosen alphabet and its inverses.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: Cancel the consecutive representative factors in the product along a walk.

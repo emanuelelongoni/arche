@@ -1,0 +1,19 @@
+id: grp.cosets.normal-coprime-index-unique.proof-measure-order-in-the-quotient
+kind: proof
+cluster: cosets
+status: draft
+body: Lagrange gives xᵐ=e for x in N. Conversely if xᵐ=e then the order of xN divides both m and the order
+  [G:N] of the quotient. Coprimality forces that order to be one, so x belongs to N. Every subgroup of
+  order m consists entirely of such elements and, having the same order as N, equals N.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.lagrange
+  reason: Apply the order divisibility theorem in N, in the quotient and in a competing subgroup.
+  capability: apply
+- atom: grp.foundations.order-of-element
+  reason: An exponent annihilating the element is a multiple of its order.
+  capability: apply
+proves: grp.cosets.normal-coprime-index-unique
+scope_review: reconciled

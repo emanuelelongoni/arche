@@ -30,7 +30,8 @@ cited_uses:
 - atom: grp.solvable.abelianisation-universal-property
   citation: '[[grp.solvable.abelianisation]], [[grp.solvable.abelianisation-universal-property]], [[grp.abelian.free-abelian-group]],
     [[grp.abelian.rank-well-defined]], [[grp.foundations.check-on-generators]].'
-legacy_target: grp.free.rank
+proves: grp.free.isomorphic-free-groups-have-equal-rank
+scope_review: reconciled
 references:
 - grp.abelian.free-abelian-group
 - grp.abelian.rank-well-defined
@@ -49,3 +50,21 @@ relations:
   reason: The abelianisation of F(X) is free abelian on the images of X, so an isomorphism F(X) -> F(Y)
     gives an isomorphism of free abelian groups of ranks |X| and |Y|, and the invariance of the rank of
     free abelian groups finishes the proof.
+requires:
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Factor the map from the free group to the free abelian group through the commutator quotient.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Use its basis to construct the opposite homomorphism.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Identify the two composites as identities because they fix the basis elements or their quotient
+    images.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Use the isomorphism carrying the commutator subgroup onto the commutator subgroup to identify
+    the quotients.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: Conclude equal cardinalities of the original symbol sets from the isomorphic free abelian groups.

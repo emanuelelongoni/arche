@@ -1,0 +1,24 @@
+id: grp.free.finite-generator-elimination-by-tietze-moves
+kind: statement
+cluster: free
+status: draft
+body: |-
+  If the finite relator set $R$ contains $x^{-1}w$, with $w$ omitting $x$, the elimination that substitutes $w$ for $x$ can be performed in at most $2(|R|-1)+1$ Tietze moves. Renaming a generator $x$ to a fresh symbol $x^\prime$ gives an isomorphism sending $x$ to $x^\prime$ and fixing the other generators, realised by finitely many Tietze moves when the relator set is finite.
+source:
+  path: lessons/groups/free/10-tietze.md
+  first: 171
+  last: 184
+references:
+- grp.free.defined-generator-elimination
+- grp.free.tietze-transformations
+requires:
+- atom: grp.free.defined-generator-elimination
+  capability: read
+  reason: The substitution map sends x to the value of w, fixing all remaining generators.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The allowed moves add and remove redundant relators and defined generators.
+relations:
+- relation: specialises
+  target: grp.free.generator-elimination
+  reason: This isolates the move count and renaming construction from the single-occurrence rule.

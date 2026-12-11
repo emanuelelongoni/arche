@@ -1,0 +1,20 @@
+id: grp.free.shortest-schreier-transversal
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Every subgroup of $F(X)$ admits a Schreier transversal in which each representative has least word length in its right coset.
+source:
+  path: lessons/groups/free/13-nielsen-schreier.md
+  first: 199
+  last: 207
+references:
+- grp.free.schreier-transversal
+requires:
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: A Schreier transversal selects one word per right coset and is closed under prefixes.
+relations:
+- relation: specialises
+  target: grp.free.schreier-transversal
+  reason: This isolates existence with shortest representatives from the characterisation by orbit subtrees.

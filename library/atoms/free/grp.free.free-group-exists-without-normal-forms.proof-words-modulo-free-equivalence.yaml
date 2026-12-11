@@ -13,7 +13,7 @@ body: |-
 
   *The group axioms.* Associativity holds because concatenation is associative: $([u][v])[w] = [uvw] = [u]([v][w])$. The class $[\epsilon]$ is an identity. For $u = y_1 \cdots y_k$, the word $u u^{-1}$ has the inverse pair $y_k y_k^{-1}$ in its middle; deleting it and then the next middle pair, $k$ times in all, gives $\epsilon$, so $[u][u^{-1}] = [\epsilon]$. The same applied to $u^{-1}$, whose formal inverse is $u$, gives $[u^{-1}][u] = [\epsilon]$.
 
-  *The universal property.* Let $\varphi \colon X \to G$ and let $\mathrm{val}(w)$ be the value of $w$ under $\varphi$. As shown in the proof of [[grp.free.universal-property]], deleting an inverse pair does not change $\mathrm{val}$, so neither does inserting one, and $\mathrm{val}$ is constant on each class. So $f([w]) = \mathrm{val}(w)$ is well defined, and $f([u][v]) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f([u]) f([v])$, with $f([x]) = \varphi(x)$. For uniqueness: $[y_1 \cdots y_k] = [y_1] \cdots [y_k]$ and $[x^{-1}] = [x]^{-1}$ (as $[x][x^{-1}] = [x x^{-1}] = [\epsilon]$), so the classes $[x]$, $x \in X$, generate $F'$, and two homomorphisms that agree on them are equal ([[grp.foundations.check-on-generators]]). So $F'$ with $i(x) = [x]$ is free on $X$, and by statement 1 of [[grp.free.free-group-unique]] the classes $[x]$ for different $x$ are different. $\blacksquare$
+  *The universal property.* Let $\varphi \colon X \to G$ and let $\mathrm{val}(w)$ be the value of $w$ under $\varphi$. An inverse pair evaluates to the identity, so deleting one does not change $\mathrm{val}$, so neither does inserting one, and $\mathrm{val}$ is constant on each class. So $f([w]) = \mathrm{val}(w)$ is well defined, and $f([u][v]) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f([u]) f([v])$, with $f([x]) = \varphi(x)$. For uniqueness: $[y_1 \cdots y_k] = [y_1] \cdots [y_k]$ and $[x^{-1}] = [x]^{-1}$ (as $[x][x^{-1}] = [x x^{-1}] = [\epsilon]$), so the classes $[x]$, $x \in X$, generate $F'$, and two homomorphisms that agree on them are equal ([[grp.foundations.check-on-generators]]). So $F'$ with $i(x) = [x]$ is free on $X$, and the classes $[x]$ for different $x$ are different because assignments to $\mathbb Z$ can distinguish any pair. $\blacksquare$
 source:
   path: lessons/groups/free/04-free-group.md
   first: 272
@@ -34,17 +34,30 @@ cited_uses:
 - atom: grp.free.word
   citation: '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
     not [[grp.free.reduced-words]].'
-legacy_target: grp.free.free-group-exists-without-normal-forms
+proves: grp.free.free-group-from-free-equivalence-classes
+scope_review: reconciled
 references:
-- grp.foundations.check-on-generators
-- grp.free.elementary-reduction
-- grp.free.free-group-unique
-- grp.free.reduced-words
-- grp.free.universal-property
+- grp.free.free-equivalence
+- grp.free.word-monoid
 - grp.free.word
+- grp.homs.determined-on-generators
 annotations:
   uses_note:
   - '[[grp.free.word]], [[grp.free.elementary-reduction]], [[grp.free.free-group-unique]], [[grp.foundations.check-on-generators]];
     not [[grp.free.reduced-words]].'
   packaging:
   - 'Direct: a quotient construction, with each definition checked against a change of representative.'
+requires:
+- atom: grp.free.free-equivalence
+  capability: apply
+  reason: Pass cancellations and insertions through concatenation and use them to define the equivalence
+    classes.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Inherit associativity and the identity and compute the formal word inverses.
+- atom: grp.free.word
+  capability: apply
+  reason: Evaluate words as products, with inverse letters evaluated as inverses.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Make the homomorphism defined by evaluation unique because the classes of symbols generate.

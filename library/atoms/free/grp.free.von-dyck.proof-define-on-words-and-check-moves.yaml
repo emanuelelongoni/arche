@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.consequence-of-relations]], [[grp.free.word]], [[grp.foundations.generated-subgroup]].'
 - atom: grp.free.word
   citation: '[[grp.free.consequence-of-relations]], [[grp.free.word]], [[grp.foundations.generated-subgroup]].'
-legacy_target: grp.free.von-dyck
+proves: grp.free.von-dyck
+scope_review: reconciled
 references:
 - grp.foundations.generated-subgroup
 - grp.free.consequence-of-relations
@@ -39,3 +40,18 @@ annotations:
   - '[[grp.free.consequence-of-relations]], [[grp.free.word]], [[grp.foundations.generated-subgroup]].'
   packaging:
   - 'Direct: a map defined by choosing a representative, then a check that the choice does not matter.'
+requires:
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Use that two words name the same element precisely when the defined moves connect them.
+- atom: grp.free.word
+  capability: apply
+  reason: Evaluate concatenations and formal inverses in the target to show each allowed move preserves
+    value.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Use the relators vanishing in the presented group and generation by the images of the symbols.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Identify the image of the resulting homomorphism as the values of all words in the supplied
+    images.

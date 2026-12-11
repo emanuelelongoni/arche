@@ -26,7 +26,8 @@ cited_uses:
   citation: '[[grp.free.tree-of-reduced-words]] (only the graph, for the picture), [[grp.free.reduction-order]].'
 - atom: grp.free.tree-of-reduced-words
   citation: '[[grp.free.tree-of-reduced-words]] (only the graph, for the picture), [[grp.free.reduction-order]].'
-legacy_target: grp.free.reduced-words
+proves: grp.free.reduced-words
+scope_review: reconciled
 references:
 - grp.free.reduction-order
 - grp.free.tree-of-reduced-words
@@ -41,3 +42,14 @@ relations:
   reason: The walk proof lets each letter move a reduced word by appending at the right or cancelling
     the last letter, which is the action proof with the letters acting on the other side; the tree only
     draws it.
+requires:
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: Use the graph with edges extending a reduced word by one letter and the labels read in each
+    direction.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Identify each removed inverse pair with a traversal and its immediate reverse.
+- atom: grp.free.reduction-order
+  capability: apply
+  reason: Use a terminating removal sequence to obtain at least one reduced form.

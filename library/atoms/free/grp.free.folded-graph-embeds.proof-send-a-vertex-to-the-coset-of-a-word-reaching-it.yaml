@@ -29,7 +29,8 @@ cited_uses:
   citation: '[[grp.free.walks-in-folded-graphs]], statements 1, 3 and 4; [[grp.free.coset-graph]].'
 - atom: grp.free.walks-in-folded-graphs
   citation: '[[grp.free.walks-in-folded-graphs]], statements 1, 3 and 4; [[grp.free.coset-graph]].'
-legacy_target: grp.free.folded-graph-embeds
+proves: grp.free.folded-graph-embeds
+scope_review: reconciled
 references:
 - grp.free.coset-graph
 - grp.free.walks-in-folded-graphs
@@ -40,3 +41,18 @@ annotations:
   packaging:
   - Direct. The technique is [[tech.check-well-definedness]] for the map and determinism of reading for
     the rest.
+requires:
+- atom: grp.free.labelled-graph
+  capability: apply
+  reason: Compare two paths to the same vertex by following one path and the reverse of the other.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: Use the right-coset equality criterion in both directions.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Identify the images of vertices and edges, prove surjectivity in the complete case and count
+    the vertices.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Read reduced words in the graph and use invariance under cancellation to prove injectivity and
+    uniqueness.

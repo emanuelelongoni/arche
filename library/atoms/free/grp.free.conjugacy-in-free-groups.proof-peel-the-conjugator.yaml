@@ -29,7 +29,7 @@ body: |-
 
   This completes the induction. The rotations of $d$ are exactly the words $qp$ with $d = pq$, so $c$ and $d$ are conjugate exactly when $c$ is a rotation of $d$, and then they have the same length.
 
-  *Statement 2.* Write $g = u c u^{-1}$ and $h = v d v^{-1}$ with $c, d$ the cyclic reductions. Then $g$ is conjugate to $c$ and $h$ to $d$, and conjugacy is an equivalence relation ([[grp.cosets.conjugate]]). So $g$ and $h$ are conjugate exactly when $c$ and $d$ are, which by statement 1 (and its remark on the empty word) is exactly when $d$ is a rotation of $c$.
+  *Statement 2.* Write $g = u c u^{-1}$ and $h = v d v^{-1}$ with $c, d$ the cyclic reductions. Then $g$ is conjugate to $c$ and $h$ to $d$, and conjugacy is an equivalence relation ([[grp.actions.conjugacy-class-properties]]). So $g$ and $h$ are conjugate exactly when $c$ and $d$ are, which by statement 1 (and its remark on the empty word) is exactly when $d$ is a rotation of $c$.
 
   *Statement 3.* Let $K$ be a conjugacy class and $c$ the cyclic reduction of one of its elements. By statement 2 every element $g \in K$ has a cyclic reduction that is a rotation of $c$, of length $\ell(c)$, so $\ell(g) = 2\ell(u_g) + \ell(c) \ge \ell(c)$, where $u_g$ is the conjugating part of $g$, with equality exactly when $u_g = \epsilon$, that is when $g$ is cyclically reduced. A cyclically reduced element is its own cyclic reduction, so the cyclically reduced elements of $K$ are rotations of $c$, and every rotation of $c$ lies in $K$ by statement 1. They are the rotations of any one of them: if $c \ne \epsilon$ and $c' = \mathrm{rot}_k(c)$, then $\mathrm{rot}_j(c') = \mathrm{rot}_{j+k}(c)$ by statement 1 of [[grp.free.rotations-of-a-word]], so as $j$ runs through $\mathbb{Z}$ the rotations of $c'$ run through all the rotations of $c$; if $c = \epsilon$ the class is $\lbrace e \rbrace$.
 
@@ -45,14 +45,35 @@ cited_uses:
   citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
 - atom: grp.free.rotations-of-a-word
   citation: '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
-legacy_target: grp.free.conjugacy-in-free-groups
+proves: grp.free.conjugacy-in-free-groups
+scope_review: reconciled
 references:
-- grp.cosets.conjugate
-- grp.free.cyclically-reduced-word
+- grp.free.cyclic-reduction-properties
+- grp.actions.conjugacy-class-properties
 - grp.free.rotations-of-a-word
+- grp.free.word-monoid
+- grp.free.reduced-words
 annotations:
   uses_note:
   - '[[grp.free.cyclically-reduced-word]], [[grp.free.rotations-of-a-word]], [[grp.cosets.conjugate]].'
   packaging:
   - Induction on the length of the conjugator, with a case split on which end cancels; statements 2 to
     4 are direct consequences.
+requires:
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Use the cancellation forced at the ends of words and preserve cyclic reduction by rotating each
+    peeled word.
+- atom: grp.free.word-monoid
+  capability: apply
+  reason: Cancel the shared prefix or suffix to build the required rotations at each induction step.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: Replace the original elements by their cyclic reductions using transitivity of conjugacy.
+- atom: grp.free.rotations-of-a-word
+  capability: apply
+  reason: Use closure of the rotations under composition to describe all minimal representatives from
+    any one.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Compute the unique reduced forms before the finite cyclic reduction and comparison.

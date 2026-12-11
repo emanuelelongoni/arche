@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A homomorphism out of $G \rtimes_\varphi H$ is a pair of homomorphisms out of $G$ and out of $H$ that are compatible with the action. The maps $\alpha$ and $\beta$ of Proof A are compatible, by the relators in $T$; the homomorphism they define is inverse to $\theta$.
 
-  Keep $P$, $\theta$, $\alpha$, $\beta$ and the identity $(\ast)$ of Proof A, Steps 1 to 3; Steps 4 and 5 are not used. We need the compatibility condition of [[grp.products.semidirect-universal-property]]:
+  Put $P=\langle X\cup Y\mid R\cup S\cup T\rangle$. The standard factors in the semidirect product satisfy the relators and give $\theta:P\to G\rtimes_\varphi H$ by von Dyck. By the same theorem the images of $X,Y$ in $P$ give maps $\alpha:G\to P$, $\beta:H\to P$. The conjugation relators in $P$ yield $\bar y\alpha(g)\bar y^{-1}=\alpha(\varphi_{y_H}(g))$ for each $g=x_G$, hence for all $g\in G$ by equality on generators. Call this identity $(\ast)$. We need the compatibility condition of [[grp.products.semidirect-universal-property]]:
 
   $$\alpha(\varphi_h(g)) = \beta(h)\, \alpha(g)\, \beta(h)^{-1} \qquad \text{for all } g \in G,\ h \in H . \qquad (\ast\ast)$$
 
@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.products.semidirect-universal-property
   citation: '[[grp.products.semidirect-universal-property]], [[grp.foundations.check-on-generators]];
     Steps 1 to 3 of Proof A.'
-legacy_target: grp.free.product-presentations
+proves: grp.free.semidirect-product-presentation
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.products.semidirect-universal-property
@@ -39,3 +40,20 @@ annotations:
     to 3 of Proof A.'
   packaging:
   - 'Direct: mutually inverse homomorphisms.'
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Use the assignments satisfying the two original presentations and the conjugation relators to
+    construct the maps.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: Use the standard embeddings and the formula for the action on the first factor.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: Extend the compatible pair of factor homomorphisms to a homomorphism in the reverse direction.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Reduce comparison of compatible maps to the generators, then check the inverse composites.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Show the elements satisfying compatibility form a subgroup containing the generators.

@@ -48,7 +48,8 @@ cited_uses:
 - atom: tech.mutually-inverse-homs
   citation: '[[grp.free.von-dyck]], [[grp.foundations.check-on-generators]], [[grp.free.consequence-of-relations]].
     Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
-legacy_target: grp.free.generator-elimination
+proves: grp.free.defined-generator-elimination
+scope_review: reconciled
 references:
 - grp.foundations.check-on-generators
 - grp.free.consequence-of-relations
@@ -61,3 +62,18 @@ annotations:
     Techniques: [[tech.define-on-generators-and-check-relations]], [[tech.mutually-inverse-homs]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.word
+  capability: apply
+  reason: Evaluate every substituted word as the same product once the eliminated generator equals its
+    defining word.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Extend the assignments of generators to maps both ways by checking the relators.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Make the two composites identities by checking every generator.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Replace the single-occurrence relator with a conjugate of itself or its inverse without changing
+    the normal closure.

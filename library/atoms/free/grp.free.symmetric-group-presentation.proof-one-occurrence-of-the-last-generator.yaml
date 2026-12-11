@@ -9,7 +9,7 @@ body: |-
 
   Since $s_i^2 = e$ gives $s_i^{-1} = s_i$, every inverse letter may be replaced by the letter, and only words without inverse letters are considered. A *word of level $m$* is a word in $s_1, \dots, s_{m-1}$. The moves are: delete a factor $s_i s_i$; replace $s_i s_j$ by $s_j s_i$ when $\lvert i - j \rvert \ge 2$; replace $s_i s_{i+1} s_i$ by $s_{i+1} s_i s_{i+1}$ or back. All are among the relations of $G_n$ for every $n$ large enough to contain the letters (statement 3, proved at the start of Proof A).
 
-  *Claim $Q_m$ ($m \ge 1$): every word of level $m$ can be turned by moves into a word of level $m$ in which $s_{m-1}$ occurs at most once.* For $m = 1$ the only word is the empty word. Let $m \ge 2$ and assume $Q_{m-1}$. Argue by induction on the number of occurrences of $s_{m-1}$ in the word. If there are at least two, choose two with no $s_{m-1}$ between them, so that the word is $p\, s_{m-1}\, u\, s_{m-1}\, q$ with $u$ of level $m - 1$. By $Q_{m-1}$, moves turn $u$ into a word $u'$ of level $m-1$ with at most one $s_{m-2}$; this does not change the number of letters $s_{m-1}$ in the whole word.
+  *Claim $Q_m$ ($m \ge 1$): every word of level $m$ can be turned by moves into a word of level $m$ in which $s_{m-1}$ occurs at most once.* For $m=1$ the only word is empty. For $m=2$, remove successive pairs $s_1s_1$ to leave at most one letter. Let $m\ge3$ and assume $Q_{m-1}$. Argue by induction on the number of occurrences of $s_{m-1}$ in the word. If there are at least two, choose two with no $s_{m-1}$ between them, so that the word is $p\, s_{m-1}\, u\, s_{m-1}\, q$ with $u$ of level $m - 1$. By $Q_{m-1}$, moves turn $u$ into a word $u'$ of level $m-1$ with at most one $s_{m-2}$; this does not change the number of letters $s_{m-1}$ in the whole word.
 
   - If $u'$ has no letter $s_{m-2}$, all its letters have index at most $m - 3$ and commute with $s_{m-1}$, so $s_{m-1} u' s_{m-1} \to u' s_{m-1} s_{m-1} \to u'$. The number of letters $s_{m-1}$ has dropped by two.
   - If $u' = u_1 s_{m-2} u_2$ with $u_1, u_2$ of level $m - 2$, then $s_{m-1}$ commutes with every letter of $u_1$ and of $u_2$, so
@@ -20,7 +20,7 @@ body: |-
 
   In both cases the induction hypothesis applies to the new word. This proves $Q_m$.
 
-  *Claim $N_m$ ($m \ge 1$): every word of level $m$ can be turned by moves into $u\, \rho_{m,k}$ for some word $u$ of level $m - 1$ and some $1 \le k \le m$.* For $m = 1$ the word is empty. Let $m \ge 2$ and assume $N_{m-1}$. By $Q_m$ we may take the word to have at most one letter $s_{m-1}$. If it has none, it is $u\, \rho_{m,m}$ with $u$ the word itself. Otherwise it is $u\, s_{m-1}\, v$ with $u, v$ of level $m - 1$. By $N_{m-1}$, moves turn $v$ into $v_1\, \rho_{m-1,k}$ with $v_1$ of level $m - 2$ and $1 \le k \le m - 1$. Every letter of $v_1$ has index at most $m - 3$ and commutes with $s_{m-1}$, so
+  *Claim $N_m$ ($m \ge 1$): every word of level $m$ can be turned by moves into $u\, \rho_{m,k}$ for some word $u$ of level $m - 1$ and some $1 \le k \le m$.* For $m=1$ the word is empty. For $m=2$ the only possible words after $Q_2$ are the empty word and $s_1$, which are the required runs. Let $m\ge3$ and assume $N_{m-1}$. By $Q_m$ we may take the word to have at most one letter $s_{m-1}$. If it has none, it is $u\, \rho_{m,m}$ with $u$ the word itself. Otherwise it is $u\, s_{m-1}\, v$ with $u, v$ of level $m - 1$. By $N_{m-1}$, moves turn $v$ into $v_1\, \rho_{m-1,k}$ with $v_1$ of level $m - 2$ and $1 \le k \le m - 1$. Every letter of $v_1$ has index at most $m - 3$ and commutes with $s_{m-1}$, so
 
   $$u\, s_{m-1}\, v_1\, \rho_{m-1,k} \ \to\ u\, v_1\, s_{m-1}\, \rho_{m-1,k} = (u v_1)\, \rho_{m,k},$$
 
@@ -46,7 +46,8 @@ cited_uses:
 - atom: grp.permutations.generators-of-sn
   citation: '[[grp.free.normal-form-set]], [[grp.free.normal-forms-bound-order]], [[grp.free.presentation-recognition]],
     [[grp.permutations.generators-of-sn]]; statement 3, proved in Proof A.'
-legacy_target: grp.free.symmetric-group-presentation
+proves: grp.free.symmetric-presentation-descending-normal-forms
+scope_review: reconciled
 references:
 - grp.free.normal-form-set
 - grp.free.normal-forms-bound-order
@@ -59,3 +60,18 @@ annotations:
   packaging:
   - Two nested inductions (on the level, and inside $Q_m$ on the number of occurrences of the top generator);
     then a model.
+requires:
+- atom: grp.free.symmetric-presentation-by-coset-count
+  capability: apply
+  reason: Use the power, braid and distant-commutation equivalences for the word moves and the independent
+    identification of the model.
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: Rewrite words by bringing repeated occurrences of the largest generator together and collecting
+    descending runs.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Exhaust the presented group using the n-factorial descending words.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: Use the exact order of the model to make the normal forms unique.

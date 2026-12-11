@@ -40,7 +40,8 @@ cited_uses:
 - atom: grp.free.schreier-transversal
   citation: '[[grp.free.schreier-transversal]], statement 1; [[grp.free.schreier-basis]], statements 1,
     3 and 4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
-legacy_target: grp.free.schreier-index-formula
+proves: grp.free.schreier-index-formula
+scope_review: reconciled
 references:
 - grp.free.basis-criterion
 - grp.free.rank
@@ -52,3 +53,16 @@ annotations:
     4; [[grp.free.rank]]; [[grp.free.basis-criterion]].'
   packaging:
   - Direct; a bijection given with its inverse.
+requires:
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Carry the subgroup to the reduced-word model without changing its index or rank.
+- atom: grp.free.schreier-transversal
+  capability: apply
+  reason: Use prefix closure to pair nonempty representative words with the pairs whose generator is trivial.
+- atom: grp.free.schreier-generators-form-a-basis
+  capability: apply
+  reason: Use the other pairs as distinct free basis elements.
+- atom: grp.free.rank
+  capability: apply
+  reason: Compute the rank as the cardinality of the resulting free basis.

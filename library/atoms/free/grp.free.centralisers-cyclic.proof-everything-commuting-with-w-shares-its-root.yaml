@@ -29,7 +29,8 @@ cited_uses:
 - atom: grp.free.roots-in-free-groups
   citation: '[[grp.free.commuting-elements]], [[grp.free.roots-in-free-groups]], [[grp.free.free-groups-torsion-free]],
     [[grp.foundations.cyclic-classification]].'
-legacy_target: grp.free.centralisers-cyclic
+proves: grp.free.centralisers-cyclic
+scope_review: reconciled
 references:
 - grp.foundations.cyclic-classification
 - grp.free.commuting-elements
@@ -41,3 +42,19 @@ annotations:
     [[grp.foundations.cyclic-classification]].'
   packaging:
   - Direct.
+requires:
+- atom: grp.free.commuting-elements
+  capability: apply
+  reason: Express the two commuting elements as powers of one element.
+- atom: grp.free.roots-in-free-groups
+  capability: apply
+  reason: Use uniqueness and the sign of the exponent to identify the common primitive root up to inversion.
+- atom: grp.free.free-group-elements-have-no-nontrivial-finite-order
+  capability: apply
+  reason: Give the nonidentity root infinite order.
+- atom: grp.foundations.cyclic-classification-exponent-map
+  capability: apply
+  reason: Identify the powers with the additive integers.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Use that any two elements commuting with a nonidentity element lie in its centraliser.

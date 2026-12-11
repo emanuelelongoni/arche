@@ -1,0 +1,14 @@
+id: grp.cosets.double-coset-counting
+kind: statement
+cluster: cosets
+status: draft
+body: For a finite group G and subgroups H,K, choose one representative x per double coset. Then |G| is
+  the sum over x of |H||K|/|H∩xKx⁻¹|, and [G:K] is the sum of [H:H∩xKx⁻¹]. The second formula also holds
+  when [G:K] is finite and G may be infinite.
+source:
+  path: migration/source/blueprint/grp.cosets.yaml
+references: []
+requires:
+- atom: grp.cosets.double-coset
+  reason: The summands are indexed by the distinct double cosets.
+  capability: read

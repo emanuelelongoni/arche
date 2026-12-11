@@ -1,0 +1,25 @@
+id: grp.free.conjugators-between-cyclically-reduced-words
+kind: statement
+cluster: free
+status: draft
+body: |-
+  Let $c,d$ be nonempty cyclically reduced words. Then $gcg^{-1}=d$ precisely when $d=pq$ and $c=qp$ as words and $g=d^kp$ for some integer $k$. Thus $c,d$ are conjugate exactly when they are rotations of one another, and conjugate such words have equal lengths. The identity is conjugate only to itself.
+source:
+  path: lessons/groups/free/05-cyclic-reduction.md
+  first: 155
+  last: 164
+references:
+- grp.free.cyclically-reduced-word
+- grp.free.free-group
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: Rotations of nonempty cyclically reduced words are the strings obtained by moving an initial
+    block to the end.
+- atom: grp.free.free-group
+  capability: read
+  reason: The expression for g and the conjugation are group products.
+relations:
+- relation: specialises
+  target: grp.free.conjugacy-in-free-groups
+  reason: This isolates the explicit description of conjugators and rotations for cyclically reduced words.

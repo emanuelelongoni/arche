@@ -33,7 +33,8 @@ cited_uses:
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
 - atom: grp.zoo.z-subgroups
   citation: '[[grp.free.paths-in-the-tree]], [[grp.free.cyclically-reduced-word]], [[grp.zoo.z-subgroups]].'
-legacy_target: grp.free.axis-of-a-cyclically-reduced-word
+proves: grp.free.axis-of-a-cyclically-reduced-word
+scope_review: reconciled
 references:
 - grp.free.cyclically-reduced-word
 - grp.free.paths-in-the-tree
@@ -44,3 +45,19 @@ annotations:
   packaging:
   - 'Statement 2: an extremal choice (the nearest point of the axis), then direct. Statement 3: direct,
     with a contradiction to exclude reflections.'
+requires:
+- atom: grp.free.cyclic-reduction-properties
+  capability: apply
+  reason: Use that repeating or rotating a cyclically reduced word gives reduced strings of the stated
+    lengths.
+- atom: grp.free.paths-in-the-tree
+  capability: apply
+  reason: Read consecutive axis letters as geodesics and compute the displacement of an arbitrary vertex
+    by the length of a conjugate.
+- atom: grp.free.reduced-product-length
+  capability: apply
+  reason: Check that neither junction in the conjugated word can cancel using the first step away from
+    the nearest point of the axis.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Identify the image of the axis translations inside the integers as cyclic.

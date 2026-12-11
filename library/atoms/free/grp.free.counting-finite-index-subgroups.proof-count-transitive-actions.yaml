@@ -42,7 +42,8 @@ cited_uses:
     statement 1 of [[grp.free.finitely-many-subgroups-of-index-n]] for the group $F_n$, proved there for
     any finitely generated group in the language of actions; with it, Step 1 can be quoted instead of
     proved.'
-legacy_target: grp.free.counting-finite-index-subgroups
+proves: grp.free.counting-finite-index-subgroups
+scope_review: reconciled
 references:
 - grp.free.coset-graph
 - grp.free.finitely-many-subgroups-of-index-n
@@ -58,3 +59,14 @@ annotations:
   - 'Direct; the recursion comes from counting one set in two ways. The techniques are [[tech.classify-actions-up-to-equivalence]]
     in Step 1 and [[tech.partition-and-compare-sizes]] in Step 2. Only one proof is given: the lesson
     found no second idea short of generating functions, which the library does not have.'
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: Count the permutations on a labelled vertex set and identify the relabelling action.
+- atom: grp.free.folded-graph-embeds
+  capability: apply
+  reason: Classify the connected tuples by their based labelled graphs, compute the subgroup index and
+    exclude nonidentity based automorphisms.
+- atom: grp.free.coset-graph-properties
+  capability: apply
+  reason: Realise every subgroup of the prescribed index by numbering its coset graph.
